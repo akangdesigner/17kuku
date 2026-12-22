@@ -27,4 +27,5 @@ pull shopping   shopping-sim              HEAD
 pull mail1      hesen-mail                origin/HEAD
 pull mail2      qinghe-mail               origin/HEAD
 pull nightshade nightshade-mercenaries-web origin/HEAD
-pull phone      picked-phone              origin/master
+# phone 還在製作，總站先放「遊戲製作中」頁（phone/index.html 手寫）。做好後把下一行打開
+# pull phone      picked-phone              origin/master

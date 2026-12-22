@@ -49,3 +49,4 @@ footer{background:linear-gradient(#1b57b5,#123f8f);color:#fff;text-align:center;
 @media(min-width:700px){.grid{grid-template-columns:1fr 1fr}.big,.yours{grid-column:1/-1}.yours{flex-direction:row;text-align:left;padding:30px 40px;gap:36px}.yours svg{width:150px}}
 @media(min-width:1040px){.grid{grid-template-columns:repeat(6,1fr)}.game{grid-column:span 2}.big{grid-column:span 4}.screen{aspect-ratio:auto;flex:1;min-height:205px}.big .screen{min-height:360px}.big .stk{width:124px;top:-66px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.soon .screen img{filter:grayscale(.4) brightness(.8)}

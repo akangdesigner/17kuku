@@ -57,7 +57,7 @@ new IntersectionObserver(e => { seen = e[0].isIntersecting; }).observe(top_);
 if (calm) draw(0); else requestAnimationFrame(tick);
 
 // 隨便玩一款
-$('#lucky').onclick = () => { const a = [...document.querySelectorAll('.game')]; location.href = a[Math.floor(Math.random() * a.length)].href; };
+$('#lucky').onclick = () => { const a = [...document.querySelectorAll('.game:not(.soon)')]; location.href = a[Math.floor(Math.random() * a.length)].href; };
 // 遊戲畫面輪播：電腦滑過去才播，手機捲到就播
 const hover = matchMedia('(hover: hover)').matches;
 document.querySelectorAll('.screen').forEach(s => {
