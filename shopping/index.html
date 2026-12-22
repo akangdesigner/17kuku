@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>陪逛模擬器</title>
+<meta name="description" content="陪女朋友逛商場 6 分鐘，提袋子、挑口紅、夾娃娃、遇到前女友。她沒生氣就算你贏。">
+<link rel="canonical" href="https://17kuku.aiqkangber.com/shopping/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="陪逛模擬器">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:url" content="https://17kuku.aiqkangber.com/shopping/">
+<meta property="og:title" content="陪逛模擬器：陪她逛到打烊就算贏">
+<meta property="og:description" content="陪女朋友逛商場 6 分鐘，提袋子、挑口紅、夾娃娃、遇到前女友。她沒生氣就算你贏。">
+<meta property="og:image" content="https://17kuku.aiqkangber.com/shopping/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="女朋友空手走在前面，男生抱著疊過頭的購物袋跟在後面">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff8fab">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+<script src="/stats.js" defer></script>
+</head>
+<body>
+<div id="hud">
+  <span id="face">🙂</span>
+  <div class="bars">
+    <div class="row"><span class="lb">體力</span><i class="bar"><b id="stam"></b></i><span class="pad"></span></div>
+    <div class="row"><span class="lb">女友怒氣</span><i class="bar"><b id="mood"></b></i><span id="herFace">🙂</span></div>
+  </div>
+  <span id="clock">14:00</span>
+</div>
+<div id="task" class="hide"></div>
+<div id="fx"></div>
+<div id="warn"></div>
+<div id="toasts"></div>
+<div id="bubble"></div>
+<div id="bubble2"></div>
+<div id="exTip" class="hide">
+  <b>前女友走過來了　<span id="exDist"></span></b>
+  <p id="exHide">跑去躲盆栽<i>體力 -20</i></p>
+  <p id="exBag">提袋擋臉<i>掉 2 袋</i></p>
+  <p>按假笑打招呼<i>怒氣 +28</i></p>
+  <p>裝沒看到走過去<i>一半機率 +49</i></p>
+</div>
+
+<div id="joy"><div id="knob"></div><span class="pad-t">拖曳走路</span></div>
+<div id="flash"></div>
+<div id="photo"><canvas width="240" height="300"></canvas><p></p></div>
+<div id="tip"></div>
+<div id="cards"></div>
+<div id="look"><div id="lookKnob"></div><span class="pad-t">左右轉視角</span></div>
+<div id="btns">
+  <button id="act" class="hide">坐下</button>
+  <button id="smile">假笑</button>
+</div>
+
+<div id="demo" class="hide"><canvas id="demoCv" width="520" height="600"></canvas><div id="demoSay"></div><p>點螢幕或按 F 放方塊，走開就不玩</p></div>
+
+<div id="ask" class="hide">
+  <div id="askQ"></div>
+  <div id="askBar"><i></i></div>
+  <div id="askOpts"></div>
+</div>
+
+<div id="vs" class="hide">
+  <div class="vsTop">
+    <div><b>你的理智</b><span><i id="vsYou"></i></span></div>
+    <div class="r"><b>她的火力</b><span><i id="vsHer"></i></span></div>
+  </div>
+  <div id="vsLine"></div>
+  <div id="vsBig"></div>
+  <div class="vsBottom"><div class="vsTime"><i id="vsBar"></i></div><div id="vsOpts"></div></div>
+</div>
+
+<div id="preach" class="hide"><div id="preachBox"></div><p>影片：療癒果實《超實用，不再為小事生氣｜證嚴上人》　<a href="https://www.youtube.com/watch?v=1IuDNUZ4YVE" target="_blank" rel="noopener">在 YouTube 看</a></p><button id="calm">我冷靜了</button></div>
+
+<div id="start">
+  <div class="box">
+    <h1>陪逛模擬器</h1>
+    <p class="sub">陪她逛到 21:00 商場打烊</p>
+    <button id="go">開始遊戲</button>
+    <button id="openBook">成就紀錄 <span id="menuN"></span></button>
+    <button id="openHelp">操作手冊</button>
+    <p class="keys">跟著她走。她回頭時，按住假笑。</p>
+  </div>
+</div>
+
+<div id="help" class="page hide">
+  <div class="top"><button id="helpBack">返回</button><b>操作手冊</b></div>
+  <div class="in">
+    <h2>怎麼操作</h2>
+    <ul class="touch">
+      <li><b>走路</b>左半邊按住拖曳，推到底是衝</li>
+      <li><b>轉視角</b>右半邊按住，左右推</li>
+      <li><b>假笑</b>按住粉紅色按鈕</li>
+      <li><b>動作</b>黃色按鈕，會變成牽手、坐下、拿東西；平常是滑手機</li>
+      <li><b>用卡片</b>把下面的卡片往上滑</li>
+    </ul>
+    <ul class="pc">
+      <li><b>走路</b>WASD，按住 Shift 是衝</li>
+      <li><b>轉視角</b>滑鼠拖曳，或 Q／E</li>
+      <li><b>假笑</b>按住空白鍵</li>
+      <li><b>動作</b>F，會變成牽手、坐下、拿東西；平常是滑手機</li>
+      <li><b>用卡片</b>1／2，或把卡片往上滑</li>
+    </ul>
+    <h2>怎麼活下來</h2>
+    <ul>
+      <li><b>她回頭</b>按住假笑，不然她會生氣</li>
+      <li><b>她進店</b>跟進去，照上面的提示做</li>
+      <li><b>體力</b>走路、提袋子會掉。坐下、滑手機會回，但別被她看到</li>
+      <li><b>怒氣</b>滿了會吵架，2 秒內選一句回嘴。先把她的火力扣光就贏，你的理智先歸零她就走了</li>
+      <li><b>認錯</b>快吵輸時可以說對不起，但要答得出她最氣哪一件</li>
+      <li><b>飲料</b>飲料店走到最裡面的櫃檯就能買。自己喝回體力，拿給她會消氣</li>
+      <li><b>牽手</b>看她什麼時候把手伸過來。牽著怒氣會一直降，袋子太多牽不了</li>
+      <li><b>袋子</b>會一直往上疊。疊越高越晃，轉太急會掉</li>
+    </ul>
+    <h2>路上撿得到的卡片</h2>
+    <ul id="helpCards"></ul>
+  </div>
+</div>
+
+<div id="book" class="page hide">
+  <div class="top"><button id="bookBack">返回</button><b>成就紀錄</b><span id="bookN"></span></div>
+  <div class="in">
+    <h2 id="bookEndT"></h2><div id="bookEnd" class="grid"></div>
+    <h2 id="bookFeatT"></h2><div id="bookFeat" class="grid"></div>
+  </div>
+</div>
+
+<div id="end" class="hide">
+  <img id="cardImg" alt="陪逛結局卡">
+  <div class="endSide">
+    <b id="endCount"></b>
+    <div id="endList"></div>
+    <div class="endBtns"><button id="share">分享這張</button><a id="save">存圖</a><button id="toBook">成就紀錄</button><button id="again">再陪一次</button><button id="home">回首頁</button></div>
+    <p id="endMsg"></p>
+  </div>
+</div>
+
+<script type="module" src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,2412 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://17kuku.aiqkangber.com/mail2/">
+<meta property="og:title" content="內鬼信箱｜上班也能玩的信箱解謎遊戲">
+<meta property="og:description" content="接手離職同事的信箱，她留下的不只是交接。把藏在公事裡的真相找出來。">
+<meta property="og:image" content="https://17kuku.aiqkangber.com/mail2/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<title>郵件 - 王小明 - Outlook</title>
+<style>
+:root{
+  --brand:#0f6cbd; --brand-dark:#115ea3; --brand-soft:#ebf3fc;
+  --page:#f0f0f0; --card:#fff; --fg:#242424; --fg2:#424242; --muted:#616161; --line:#e0e0e0;
+  --hover:#f5f5f5; --sel:#e6f0fb; --unread:#0f6cbd; --flag:#c50f1f; --green:#107c10;
+  --f:"Segoe UI","Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:14px/1.45 var(--f);color:var(--fg);background:var(--page);display:flex;flex-direction:column}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* 上方藍色標題列 */
+.top{height:48px;background:var(--brand);color:#fff;display:flex;align-items:center;gap:12px;padding:0 12px;flex:none}
+.top .waffle{width:32px;height:32px;display:grid;place-items:center;border-radius:4px}
+.top .waffle:hover{background:var(--brand-dark)}
+.top .app{font-weight:600;font-size:16px;min-width:120px}
+.top .search{flex:1;max-width:560px;margin:0 auto;height:32px;background:#fff;color:var(--muted);border-radius:4px;display:flex;align-items:center;gap:8px;padding:0 10px}
+.top .r{display:flex;align-items:center;gap:4px}
+.top .r button{width:36px;height:36px;display:grid;place-items:center;border-radius:4px}
+.top .r button:hover{background:var(--brand-dark)}
+.top .me{width:32px;height:32px;border-radius:50%;background:#c19c00;display:grid;place-items:center;font-size:13px;font-weight:600}
+
+/* 功能區 ribbon */
+.ribbon{background:var(--card);border-bottom:1px solid var(--line);flex:none}
+.rtabs{display:flex;gap:4px;padding:4px 12px 0}
+.rtabs span{padding:6px 10px;color:var(--fg2);font-size:13px;border-bottom:2px solid transparent}
+.rtabs span.on{color:var(--brand);border-color:var(--brand);font-weight:600}
+.rbar{display:flex;align-items:center;gap:2px;padding:6px 12px;overflow-x:auto;white-space:nowrap}
+.rbar .new{background:var(--brand);color:#fff;border-radius:4px;padding:5px 12px;display:flex;align-items:center;gap:6px;font-weight:600}
+.rbar .b{padding:5px 8px;border-radius:4px;display:flex;align-items:center;gap:6px;color:var(--fg2)}
+.rbar .b:hover{background:var(--hover)}
+.rbar .sep{width:1px;height:20px;background:var(--line);margin:0 6px}
+
+/* 主體 */
+.main{flex:1;min-height:0;display:grid;grid-template-columns:48px 220px minmax(320px,400px) minmax(0,1fr)}
+.rail{background:var(--page);display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:8px}
+.rail button{width:40px;height:40px;display:grid;place-items:center;border-radius:6px;color:var(--fg2);position:relative}
+.rail button:hover{background:#e6e6e6}
+.rail button.on{color:var(--brand);background:#fff}
+.rail button.on::before{content:"";position:absolute;left:-4px;top:10px;bottom:10px;width:3px;border-radius:2px;background:var(--brand)}
+.rail .ofc{width:22px;height:22px;border-radius:4px;color:#fff;font:700 13px/22px var(--f);text-align:center}
+.rail .badge{position:absolute;top:4px;right:2px;background:var(--flag);color:#fff;font-size:10px;line-height:14px;min-width:14px;border-radius:7px;padding:0 3px}
+
+.folders{background:var(--page);padding:8px 8px 8px 4px;overflow:auto}
+.folders h4{margin:10px 8px 4px;font-size:13px;font-weight:600;color:var(--fg2);display:flex;align-items:center;gap:4px}
+.folders .f{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:4px;color:var(--fg2)}
+.folders .f:hover{background:#e6e6e6}
+.folders .f.on{background:#fff;font-weight:600;color:var(--fg)}
+.folders .f .n{margin-left:auto;font-size:12px;color:var(--brand);font-weight:600}
+.folders .f svg{width:18px;height:18px}
+
+/* 郵件清單 */
+.list{background:var(--card);border-left:1px solid var(--line);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.lhead{display:flex;align-items:center;justify-content:space-between;padding:10px 14px 0}
+.lhead b{font-size:18px}
+.ltabs{display:flex;gap:16px;padding:6px 14px 0;border-bottom:1px solid var(--line)}
+.ltabs span{padding:6px 0;color:var(--muted);border-bottom:2px solid transparent;cursor:pointer}
+.ltabs span.on{color:var(--fg);font-weight:600;border-color:var(--brand)}
+.items{overflow:auto;flex:1}
+.grp{padding:10px 14px 4px;font-size:12px;font-weight:600;color:var(--fg2)}
+.pin{width:12px;height:12px;fill:none;stroke:var(--brand);stroke-width:1.6;stroke-linejoin:round;vertical-align:-1px;margin-right:4px}
+.it{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:2px 10px;padding:8px 14px 8px 10px;border-left:3px solid transparent;cursor:pointer;border-bottom:1px solid #f3f3f3}
+.it:hover{background:var(--hover)}
+.it.sel{background:var(--sel)}
+.it.unread{border-left-color:var(--unread)}
+.it .av{grid-row:span 3;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:600;margin-top:2px}
+.it .fr{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it.unread .fr,.it.unread .sj{font-weight:600}
+.it.unread .sj{color:var(--unread)}
+.it .tm{font-size:12px;color:var(--muted);white-space:nowrap}
+.it.unread .tm{color:var(--unread);font-weight:600}
+.it .sj{grid-column:2/4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+.it .pv{grid-column:2/4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;color:var(--muted)}
+.tag{display:inline-block;font-size:11px;padding:0 6px;border-radius:3px;margin-right:4px;font-weight:600;vertical-align:1px}
+.tag.ext{background:#fdf6e3;color:#8a6100;border:1px solid #f0d78c}
+.it .imp{width:14px;height:14px;color:var(--flag);vertical-align:-2px;margin-right:2px}
+.tag.teams{background:#ecebfa;color:#4f52b2}
+
+/* 閱讀窗格 */
+.read{background:var(--card);overflow:auto;min-width:0}
+.rd{max-width:880px;padding:16px 24px 40px}
+.rd h1{font-size:20px;font-weight:600;margin:4px 0 14px;line-height:1.35}
+.ext-warn{background:#fdf6e3;border:1px solid #f0d78c;color:#5c4100;font-size:13px;padding:6px 10px;border-radius:4px;margin-bottom:12px;display:flex;gap:8px;align-items:center}
+.hdr{display:flex;gap:12px;align-items:flex-start}
+.hdr .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:600;flex:none}
+.hdr .who b{font-weight:600}
+.hdr .who small{display:block;color:var(--muted);font-size:12px}
+.hdr .acts{margin-left:auto;display:flex;gap:2px;color:var(--fg2)}
+.hdr .acts button{width:32px;height:32px;display:grid;place-items:center;border-radius:4px}
+.hdr .acts button:hover{background:var(--hover)}
+.hdr .when{font-size:12px;color:var(--muted);text-align:right;white-space:nowrap}
+.body{margin:18px 0 0 52px;font-size:14.5px;line-height:1.8}
+.body p{margin:0 0 12px}
+.body ol{margin:0 0 12px;padding-left:22px}
+.body .sig{margin-top:18px;padding-top:10px;border-top:1px solid var(--line);color:var(--fg2);font-size:13px;line-height:1.7}
+.body .sig b{color:#2e7d32;font-size:14px}
+.body .conf{margin-top:16px;color:#8a8886;font-size:11.5px;line-height:1.6}
+.replybar{margin:22px 0 0 52px;display:flex;gap:8px;flex-wrap:wrap}
+.replybar svg{width:16px;height:16px}
+.replybar button{border:1px solid var(--line);border-radius:4px;padding:5px 14px;display:flex;align-items:center;gap:6px;background:#fff}
+.replybar button:hover{background:var(--hover)}
+.sum{margin:0 0 16px 52px;border:1px solid #d6d1f0;background:#f7f5ff;border-radius:8px;padding:10px 14px;font-size:13.5px;line-height:1.7}
+.sum .t{font-weight:600;color:#5b3fb3;margin-bottom:4px}
+.sum ul{margin:0;padding-left:20px}
+.sum small{display:block;color:var(--muted);font-size:11px;margin-top:6px}
+.copilot{cursor:pointer;font:inherit;font-size:13px;color:var(--fg);margin:0 0 14px 52px;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:16px;padding:4px 12px;font-size:13px;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#0f6cbd,#8e44ad,#e3008c) border-box;border-color:transparent}
+
+/* 行事曆 */
+.cal{display:none;background:var(--card);overflow:auto;grid-column:2/5}
+.cal-h{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.cal-h b{font-size:18px}
+.cal-h{flex-wrap:wrap}.cal-h button{white-space:nowrap}
+.cal-w{display:flex;min-height:0}
+.cal-side{width:200px;flex:none;padding:8px 12px;border-right:1px solid var(--line)}
+.cal-side h4{font-size:13px;margin:10px 0 4px;color:var(--fg2)}
+.cal-side label{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:14px;cursor:pointer}
+.cal-side label i{width:10px;height:10px;border-radius:2px;flex:none}
+.cal-side .zc{display:flex;align-items:center}
+.cal-side .zc label{flex:1}
+.cal-side .zc button{width:28px;height:28px;border-radius:4px;color:var(--fg2)}
+.cal-side .zc button:hover{background:var(--hover)}
+.cal-main{flex:1;min-width:0;overflow:auto}
+@media (max-width:700px){.cal-w{flex-direction:column}.cal-side{width:auto;border-right:0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}.cal-side h4{display:none}#zcal:not([hidden]){display:flex}}
+.cal-g{display:grid;grid-template-columns:56px repeat(5,minmax(110px,1fr));min-width:600px}
+.cal-g .d{padding:8px;border-bottom:1px solid var(--line);border-left:1px solid var(--line);font-size:13px}
+.cal-g .d b{display:block;font-size:20px;font-weight:400}
+.cal-g .d.today b{color:#fff;background:var(--brand);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:15px}
+.cal-g .h{height:48px;border-bottom:1px solid #f0f0f0;font-size:11px;color:var(--muted);text-align:right;padding-right:6px}
+.cal-g .c{position:relative;border-left:1px solid var(--line)}
+.cal-g .c .slot{height:48px;border-bottom:1px solid #f0f0f0}
+.ev{position:absolute;left:3px;right:3px;border-radius:4px;padding:3px 6px;font-size:12px;line-height:1.35;overflow:hidden;border-left:3px solid}
+.ev.b{background:#deecf9;border-color:var(--brand);color:#0b3d6e}
+.ev.p{background:#f1e6f6;border-color:#8e44ad;color:#4a1f5c}
+.ev.g{background:#e7f2e5;border-color:var(--green);color:#0b4a0b}
+.ev.o{background:#fdeee0;border-color:#ca5010;color:#6b2a06}
+.ev.free{background:repeating-linear-gradient(45deg,#fff,#fff 4px,#f3f3f3 4px,#f3f3f3 8px);border-color:#bdbdbd;color:var(--muted)}
+
+.cal-h .newev,.sa-h .send{background:var(--brand);color:#fff;border-radius:4px;padding:5px 14px;font-weight:600}
+
+/* 新增事件＋排程小幫手 */
+.sa{display:none;background:var(--card);overflow:auto;grid-column:2/5}
+.sa-h{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line)}
+.sa-h .b{padding:5px 10px;border-radius:4px;color:var(--fg2)}
+.sa-tabs{display:flex;gap:16px;padding:0 16px;border-bottom:1px solid var(--line)}
+.sa-tabs span{padding:8px 0;color:var(--muted);border-bottom:2px solid transparent}
+.sa-tabs span.on{color:var(--fg);font-weight:600;border-color:var(--brand)}
+.sa-f{padding:12px 16px;display:grid;gap:8px;max-width:760px}
+.sa-f .row{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:6px 0;font-size:14px}
+.sa-f .row svg{color:var(--muted)}
+.sa-f .ttl{font-size:18px;font-weight:600;border:0;border-bottom:1px solid var(--line);outline:0;background:none;color:inherit;font-family:inherit;width:100%;padding:4px 0}.sa-f .ttl:focus{border-bottom:2px solid var(--brand)}.sa-f .ttl::placeholder{font-weight:400;color:var(--muted)}
+.sa-f .chip{background:#f0f0f0;border-radius:12px;padding:1px 10px;font-size:13px}
+.sa-f .stat{font-size:13px;margin-left:auto}
+.tl{margin:4px 16px 16px;overflow-x:auto;border:1px solid var(--line);border-radius:4px}
+.tl-g{display:grid;grid-template-columns:200px repeat(20,minmax(30px,1fr));min-width:820px;position:relative}
+.tl-g>div{height:40px;border-bottom:1px solid #eee;font-size:12px}
+.tl-g .nm{display:flex;align-items:center;gap:8px;padding:0 10px;font-size:13px;position:sticky;left:0;background:#fff;z-index:2;border-right:1px solid var(--line)}
+.tl-g .nm .av{width:24px;height:24px;border-radius:50%;color:#fff;display:grid;place-items:center;font-size:11px;font-weight:600;flex:none}
+.tl-g .nm>span:last-child{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl-g .nm small{color:var(--muted);display:block;font-size:11px;line-height:1.2;overflow:hidden;text-overflow:ellipsis}
+.tl-g .hh{color:var(--muted);padding:12px 0 0 4px;border-left:1px solid #eee;white-space:nowrap;overflow:visible}
+.tl-g .s{border-left:1px dashed #f0f0f0;cursor:pointer}
+.tl-g .s.full{border-left:1px solid #e6e6e6}
+.tl-g .s.busy{background:#5b9bd5}
+.tl-g .s.tent{background:repeating-linear-gradient(45deg,#5b9bd5,#5b9bd5 3px,#fff 3px,#fff 6px)}
+.tl-g .s.oof{background:#8764b8}
+.tl-g .s.none{background:repeating-linear-gradient(45deg,#e6e6e6,#e6e6e6 3px,#fff 3px,#fff 6px);cursor:default}
+.tl-g .s.pick{box-shadow:inset 0 3px 0 var(--brand),inset 0 -3px 0 var(--brand);background-color:rgba(15,108,189,.08)}
+.tl-g .s.pick.busy,.tl-g .s.pick.oof{background-color:#c50f1f;background-image:none}
+.tl-key{display:flex;gap:14px;flex-wrap:wrap;padding:0 16px 20px;font-size:12px;color:var(--muted)}
+.tl-key i{display:inline-block;width:14px;height:10px;margin-right:4px;vertical-align:-1px}
+
+/* 團單（Excel 線上） */
+.xl{display:none;background:var(--card);overflow:auto;grid-column:2/5}
+.xs{display:none;background:var(--card);grid-column:2/5;position:relative}
+.xs-wrap{overflow:auto;height:calc(100% - 118px)}
+.xs-sheet td{min-width:40px;width:40px;height:34px;padding:0 4px;text-align:center}.xs-sheet td.nm{text-align:left;min-width:110px;position:sticky;left:0;background:#fff}
+.xs-sheet td.ok{background:#a9dcb5;color:#006100}
+.xs-st{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:6px 16px;border-top:1px solid var(--line);background:#f3f3f3;font-size:12px;color:var(--fg2)}
+.xs-st .z{margin-left:auto;display:flex;align-items:center;gap:6px}.xs-st .z button{width:22px;height:22px;border-radius:3px;font-size:15px}.xs-st .z button:hover{background:#e1e1e1}.xs-st input{width:110px}
+.xl-top{background:#107c41;color:#fff;padding:8px 16px;display:flex;align-items:center;gap:10px;font-weight:600}
+.xl-top small{font-weight:400;opacity:.85}
+.xl-bar{display:flex;align-items:center;gap:8px;padding:6px 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--fg2)}
+.xl-bar .fx{font-style:italic;color:var(--muted);border-left:1px solid var(--line);padding-left:8px}
+table.sheet{border-collapse:collapse;font-size:13px;margin:0 16px 16px;min-width:760px}
+.sheet th,.sheet td{border:1px solid #d4d4d4;padding:4px 8px;white-space:nowrap}
+.sheet th{background:#f3f3f3;font-weight:400;color:var(--fg2);text-align:center;min-width:64px}
+.sheet th.corner{min-width:36px}
+.sheet tr.hd td:not(.rn){font-weight:600;background:#e8f3ec}
+.sheet td.ttl{font-weight:600;color:#0b5d2e}
+.sheet td.rn{background:#f3f3f3;color:var(--muted);text-align:center;width:36px}
+.sheet td.num{text-align:right;font-variant-numeric:tabular-nums}
+.sheet tr.paid-n td.pd{color:var(--flag);font-weight:600}
+.sheet tr.paid-y td.pd{color:var(--green)}
+.xl-tabs{display:flex;gap:2px;padding:0 16px 16px}
+.xl-tabs span{border:1px solid #d4d4d4;border-top:0;padding:4px 14px;font-size:12px;color:var(--fg2);background:#f7f7f7}
+.xl-tabs span.on{background:#fff;color:#107c41;font-weight:600;border-bottom:2px solid #107c41}
+
+/* Teams 聊天 */
+.tms{display:none;background:#f5f5f5;grid-column:2/5;flex-direction:column;min-height:0}
+.tms-top{background:#ebebeb;padding:8px 16px;display:flex;align-items:center;gap:10px;font-weight:600;color:#424242}
+.tms-top .ofc{width:22px;height:22px;border-radius:4px;color:#fff;font:700 13px/22px var(--f);text-align:center}
+.tms-h{display:flex;align-items:center;gap:10px;padding:10px 20px;background:#fff;border-bottom:1px solid var(--line)}
+.tms-h .av,.msg .av{width:32px;height:32px;border-radius:50%;color:#fff;display:grid;place-items:center;font-weight:600;font-size:13px;flex:none}
+.tms-h small{display:block;color:var(--muted);font-size:12px}
+.tms-log{flex:1;overflow:auto;padding:16px 20px;display:flex;flex-direction:column;gap:12px}
+.msg{display:flex;gap:8px;max-width:620px}
+.msg .bub{background:#fff;border-radius:6px;padding:8px 12px;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.msg .bub small{display:block;color:var(--muted);font-size:11px;margin-bottom:2px}
+.msg.me{align-self:flex-end}
+.msg.me .bub{background:#e8ebfa}
+.tms-in{display:flex;gap:8px;padding:12px 20px;background:#f5f5f5}
+.tms-in input{flex:1;font:inherit;border:1px solid var(--line);border-bottom:2px solid #5b5fc7;border-radius:4px;padding:8px 12px;background:#fff}
+.tms-in button{color:#5b5fc7;width:40px}
+.sheet td.cell{cursor:cell}
+.sheet td.cell.on{outline:2px solid #107c41;outline-offset:-2px}
+.xl-tabs span{cursor:pointer}
+.sheet th[data-col]{cursor:pointer}
+.sheet th[data-col]:hover{background:#e6e6e6}
+.sheet .gapL{border-left:3px double #8a8886}
+.sheet td.jn{color:#5c2e91;background:#faf7fd}
+.xl-cm{position:fixed;z-index:30;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.18);padding:4px;min-width:160px;display:flex;flex-direction:column}
+.xl-cm[hidden]{display:none}
+.xl-cm button{text-align:left;padding:6px 12px;border-radius:4px;font-size:13px}
+.xl-cm button:hover:not(:disabled){background:var(--hover)}
+.xl-cm button:disabled{color:#bdbdbd;cursor:default}
+.xl-cm hr{border:0;border-top:1px solid var(--line);margin:4px 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#242424;color:#fff;padding:10px 18px;border-radius:6px;font-size:14px;opacity:0;transition:.3s;pointer-events:none;z-index:20}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (max-width:700px){.toast{bottom:68px}}
+
+/* 新郵件通知 */
+.notif{position:fixed;right:20px;bottom:20px;width:340px;background:#fff;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:12px 14px;display:flex;gap:10px;cursor:pointer;z-index:21;opacity:0;transform:translateY(20px);transition:.3s;pointer-events:none}
+.notif.show{opacity:1;transform:none;pointer-events:auto}
+.notif .av{width:32px;height:32px;border-radius:50%;color:#fff;display:grid;place-items:center;font-weight:600;font-size:13px;flex:none}
+.notif>div{min-width:0}
+.notif .s{font-size:13px;font-weight:600;color:var(--brand)}
+.notif .p{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:700px){.notif{left:12px;right:12px;width:auto;top:56px;bottom:auto;transform:translateY(-20px)}}
+
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;place-items:center;z-index:30;padding:16px}
+.dlg.show{display:grid}
+.dlg-b{background:#fff;border-radius:8px;padding:20px;width:420px;max-width:100%;display:grid;gap:10px;box-shadow:0 8px 32px rgba(0,0,0,.25)}
+.dlg-b small{color:var(--muted)}
+.dlg-f{border:1px solid var(--line);border-radius:4px;padding:8px;font-size:13px;overflow-wrap:anywhere}
+.dlg-f .chip{background:#f0f0f0;border-radius:12px;padding:1px 10px}
+.dlg-a{display:flex;justify-content:flex-end;gap:8px}
+.dlg-a .send{background:var(--brand);color:#fff;border-radius:4px;padding:5px 18px;font-weight:600}
+
+/* 資料夾、搜尋、草稿 */
+.folders .f{cursor:pointer}
+.folders .n.gray{color:var(--muted)}
+.top .search input{flex:1;border:0;outline:0;font:inherit;color:var(--fg);background:none;min-width:0}
+.lhead{gap:8px}
+.lhead .ham{display:none;width:32px;height:32px;place-items:center;border-radius:4px}
+.lhead .clr{margin-left:auto;font-size:12px;color:var(--brand)}
+.lhead #ltitle{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it .dft{color:var(--flag);margin-right:4px}
+.it .fol{font-size:11px;color:var(--muted);margin-left:6px;font-weight:400}
+.draft-h{border:1px solid var(--line);border-radius:6px;margin:0 0 16px;font-size:14px}
+.draft-h div{padding:8px 12px;border-bottom:1px solid var(--line);color:var(--muted)}
+.draft-h div:last-child{border-bottom:0}
+.draft-h b{color:var(--fg);font-weight:400}
+.draft-note{font-size:12px;color:var(--flag);margin-bottom:10px}
+.draft-body{white-space:pre-line;line-height:2}
+@media (max-width:1000px){
+  .lhead .ham{display:grid}
+  body.fopen .folders{display:block;position:fixed;left:0;top:48px;bottom:0;width:270px;z-index:15;box-shadow:4px 0 16px rgba(0,0,0,.2)}
+}
+
+/* 設定：規則 */
+.set-b{background:#fff;border-radius:8px;width:min(980px,100%);height:min(640px,100%);display:flex;flex-direction:column;box-shadow:0 8px 32px rgba(0,0,0,.25);overflow:hidden}
+.set-h{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;font-size:18px}
+.set-g{flex:1;display:grid;grid-template-columns:150px 170px 1fr;min-height:0}
+.set-n,.set-n2{display:flex;flex-direction:column;padding:4px 8px;gap:2px;border-right:1px solid var(--line);overflow:auto}
+.set-n span,.set-n2 span{padding:7px 10px;border-radius:4px;font-size:14px;color:var(--fg2)}
+.set-n span.on,.set-n2 span.on{background:var(--sel);color:var(--fg);font-weight:600}
+.set-c{padding:4px 24px 24px;overflow:auto}
+.set-c h3{font-size:18px;margin:6px 0 10px}
+.set-mb{display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:8px}
+.set-mb select{font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:4px}
+.set-d{font-size:13px;color:var(--muted);margin:0 0 10px}
+.set-add{color:var(--brand);font-weight:600;padding:4px 0;margin-bottom:8px}
+.rule{border-top:1px solid var(--line);padding:10px 0}
+.rule-r{display:flex;align-items:center;gap:12px}
+.rule-r b{flex:1;font-weight:600;cursor:pointer}
+.rule-r button{width:30px;height:30px;display:grid;place-items:center;border-radius:4px;color:var(--fg2)}
+.rule-r button:hover{background:var(--hover)}
+.tg{width:40px;height:20px;border-radius:10px;background:#bdbdbd;position:relative;flex:none;cursor:pointer}
+.tg::after{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:.15s}
+.tg.on{background:var(--brand)}
+.tg.on::after{left:23px}
+.rule-d{margin:8px 0 0 52px;font-size:13px;line-height:1.9;color:var(--fg2)}
+.rule-d i{font-style:normal;color:var(--muted);display:inline-block;width:64px}
+.rule-empty{color:var(--muted);font-size:14px;padding:16px 0}
+@media (max-width:700px){.set-g{grid-template-columns:1fr}.set-n,.set-n2{display:none}.set-b{height:100%}.rule-d{margin-left:0}}
+
+/* 行事曆共用 */
+.shr-b{background:#fff;border-radius:8px;width:min(560px,100%);max-height:100%;overflow:auto;padding:0 20px 20px;box-shadow:0 8px 32px rgba(0,0,0,.25)}
+.shr-b .set-h{padding:14px 0}
+.shr-in{display:flex;gap:8px;margin:10px 0 14px}
+.shr-qw{flex:1;position:relative;display:flex}.shr-qw .sug{left:0;max-width:none;width:100%;min-width:0}
+.shr-in input{flex:1;font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:4px}
+.shr-in select{font:inherit;font-size:13px;padding:3px 6px;border:1px solid var(--line);border-radius:4px;max-width:150px}
+.shr-in button{padding:6px 14px;border-radius:4px;background:var(--brand);color:#fff;font-weight:600}
+.shr-r{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.shr-r .av{width:32px;height:32px;border-radius:50%;color:#fff;display:grid;place-items:center;font-weight:600;font-size:13px;flex:none}
+.shr-r div{flex:1;min-width:0;overflow-wrap:anywhere}
+.shr-r small{display:block;color:var(--muted);font-size:12px}
+.shr-r select{font:inherit;font-size:13px;padding:3px 6px;border:1px solid var(--line);border-radius:4px;max-width:150px}
+.shr-r .x{width:28px;height:28px;border-radius:4px;color:var(--fg2)}
+.shr-r .x:hover{background:var(--hover)}
+.ext-tag{display:inline-block;font-size:11px;color:#8a6100;background:#fdf6e3;border:1px solid #f0d78c;border-radius:3px;padding:0 4px;margin-left:4px}
+
+/* 排程傳送 */
+.schd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff4ce;border:1px solid #f0d78c;color:#5c4100;border-radius:6px;padding:8px 12px;margin-bottom:12px;font-size:13.5px}
+.schd button{margin-left:auto;background:#fff;border:1px solid #c8a600;border-radius:4px;padding:4px 12px;font-weight:600;color:#5c4100}
+.schd.off{background:#f0f0f0;border-color:var(--line);color:var(--muted)}
+.files{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px 52px}
+.fcard{display:flex;align-items:center;gap:10px;width:236px;border:1px solid var(--line);border-radius:4px;padding:6px 8px;cursor:pointer;background:#fff;font-size:13px}
+.fcard:hover{background:#f5f5f5}
+.fcard .fi{width:28px;height:32px;border-radius:2px;display:grid;place-items:center;color:#fff;font:700 12px/1 sans-serif;flex:none}
+.fcard .fn{flex:1;min-width:0}.fcard .fn b{display:block;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fcard .fn small{color:var(--muted);font-size:12px}
+.fcard .fd{color:var(--muted);font-size:12px;padding:2px 4px}
+.it .chips{grid-column:2/4;display:flex;gap:6px;margin-top:4px}.it .chip{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:12px;padding:2px 10px 2px 4px;font-size:12px;max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#fff}
+.it .chip i{width:16px;height:16px;border-radius:2px;color:#fff;font:700 9px/16px sans-serif;text-align:center;font-style:normal;flex:none}
+.it .clip{width:13px;height:13px;vertical-align:-2px;margin-right:4px;color:var(--muted)}
+.cl{color:#0f6cbd;text-decoration:none}.cl:hover{text-decoration:underline}.cl::before{content:"X";display:inline-block;width:14px;height:14px;margin:0 4px 0 2px;border-radius:2px;background:#107c41;color:#fff;font:700 9px/14px sans-serif;text-align:center;vertical-align:-1px}
+.att{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:6px 12px;font-size:13px;margin-bottom:12px}
+
+/* 登入 */
+.login{position:fixed;inset:0;z-index:50;background:linear-gradient(135deg,#e8f1fb,#f5f5f5 60%);display:grid;place-items:center;padding:16px;overflow:auto}
+.login[hidden]{display:none}
+.lg{background:#fff;width:min(440px,100%);padding:36px 40px;box-shadow:0 2px 12px rgba(0,0,0,.12);display:grid;gap:14px}
+.lg-logo{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--fg2)}
+.lg-mark{width:26px;height:26px;border-radius:6px;background:#2e7d32;color:#fff;display:grid;place-items:center;font-size:14px}
+.lg h1{font-size:24px;margin:6px 0 0;font-weight:600}
+.lg-sub{margin:-8px 0 4px;color:var(--muted);font-size:14px}
+.lg-f{display:grid;gap:4px;font-size:13px;color:var(--fg2)}
+.lg-f input:not([type=radio]){font:inherit;font-size:15px;border:0;border-bottom:1px solid #8a8886;padding:6px 2px;outline:0;min-width:0}
+.lg-f input:focus{border-bottom-color:var(--brand)}
+.lg-mail{display:flex;align-items:flex-end;gap:2px}
+.lg-mail input{flex:1}
+.lg-mail em{font-style:normal;color:var(--muted);font-size:14px;padding-bottom:6px;white-space:nowrap}
+.lg-sex{display:flex;gap:20px;font-size:15px;color:var(--fg);padding:4px 0}
+.lg-sex label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.lg-err{color:var(--flag);font-size:13px;min-height:18px}
+.lg-note{margin:0;color:var(--muted);font-size:13px}
+.lg-go{justify-self:end;background:var(--brand);color:#fff;padding:7px 28px;font-weight:600}
+@media (max-width:480px){.lg{padding:28px 22px}.lg-mail{flex-wrap:wrap}}
+
+/* 失敗畫面 */
+.retry{background:var(--brand);color:#fff;border-radius:4px;padding:7px 16px;font-weight:600}
+.rs{margin:20px 0 6px;max-width:520px;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.rs-h{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#0f6cbd;color:#fff;font-size:13px;letter-spacing:1px}
+.rs-h b{border:2px solid #fff;border-radius:4px;padding:1px 10px;font-size:15px;letter-spacing:4px;transform:rotate(-4deg)}
+.rs-g{display:flex;align-items:center;gap:16px;padding:16px}
+.rs-rank{width:64px;height:64px;flex:none;border-radius:50%;display:grid;place-items:center;font:900 36px/1 Georgia,serif;color:#fff;background:#9aa0a6}
+.rs-S .rs-rank{background:#c99a2e}.rs-A .rs-rank{background:#0f6cbd}.rs-B .rs-rank{background:#498205}.rs-C .rs-rank{background:#9aa0a6}.rs-D .rs-rank{background:#a4262c}
+.rs-g small{display:block;color:var(--muted);font-size:12px}.rs-g b{font-size:17px}
+.body .rs-t{width:100%;border-collapse:collapse;font-size:14px;margin:0}.body .rs-t th,.body .rs-t td{padding:8px 16px;border:0;border-top:1px solid var(--line);text-align:left}
+.body .rs-t th{color:var(--muted);font-weight:400;width:40%}.rs-ok{color:#188038}
+.body .rs-f{margin:0;padding:8px 16px 12px;color:var(--muted);font-size:12px}
+
+/* OneDrive 與 Word 文件 */
+.od,.dv{display:none;grid-column:2/5;overflow:auto;background:#fff}
+.od-top{background:#0364b8;color:#fff;padding:10px 16px;display:flex;align-items:center;gap:8px;font-weight:600}
+.od-bc{padding:12px 20px;font-size:14px;color:var(--fg2);border-bottom:1px solid var(--line)}
+.od-list{padding:0 12px 24px}
+.od-r{display:grid;grid-template-columns:32px minmax(0,1fr) 120px 90px 70px;align-items:center;gap:8px;padding:10px 8px;border-bottom:1px solid #f0f0f0;font-size:14px;cursor:pointer}
+.od-r:hover{background:var(--hover)}
+.od-r.h{cursor:default;color:var(--muted);font-size:12px}
+.od-r.h:hover{background:none}
+.od-r .ic{width:24px;height:24px;border-radius:4px;color:#fff;font:700 12px/24px var(--f);text-align:center}
+.od-r small{color:var(--muted)}
+.od-r .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dv{background:#f3f2f1}
+.dv-top{background:#185abd;color:#fff;padding:8px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dv-top .ofc{width:22px;height:22px;border-radius:4px;color:#fff;font:700 13px/22px var(--f);text-align:center;box-shadow:0 0 0 1px rgba(255,255,255,.5)}
+.dv-top small{opacity:.85;font-size:12px}
+.dv-top button{margin-left:auto;background:#fff;color:#185abd;border-radius:4px;padding:3px 12px;font-weight:600}
+.dv-page{background:#fff;max-width:760px;margin:20px auto 40px;padding:48px 56px;box-shadow:0 1px 4px rgba(0,0,0,.15);font-size:15px;line-height:1.9}
+.dv-page h2{text-align:center;margin:0 0 14px}
+.dv-page table{width:100%;border-collapse:collapse;margin-bottom:12px}
+.dv-page td{border-bottom:1px dotted #bbb;padding:4px 2px}
+.dv-page td:last-child{text-align:right}
+.dv-page .brk{margin:60px 0 24px;border-top:1px dashed #bbb;text-align:center;color:var(--muted);font-size:12px}
+.note{background:#fffbe6;border:1px solid #e8d98a;box-shadow:2px 3px 8px rgba(0,0,0,.15);transform:rotate(-1.5deg);padding:16px 20px;margin:12px auto 18px;max-width:340px;font-family:"Kaiti TC","BiauKai","STKaiti",serif;font-size:18px;line-height:1.8}
+.note small{display:block;font-family:var(--f);font-size:11px;color:var(--muted);margin-top:8px;transform:none}
+.pw-b{background:#fff;border-radius:8px;width:min(420px,100%);padding:0 20px 18px;box-shadow:0 8px 32px rgba(0,0,0,.25)}
+.pw-b .set-h{padding:14px 0}
+.pw-b p{margin:0 0 8px;font-size:14px}
+.pw-d{color:var(--muted)}
+.pw-b input{width:100%;font:inherit;padding:7px 10px;border:1px solid #8a8886;border-radius:4px}
+.pw-err{color:var(--flag);font-size:13px;min-height:20px;margin-top:4px}
+@media (max-width:700px){.od-r{grid-template-columns:32px minmax(0,1fr) 70px}.od-r .who,.od-r .sz{display:none}.dv-page{margin:12px;padding:24px 18px}}
+
+/* 瀏覽器：外部網站（司法院、禾茶舖） */
+.wt-w{overflow-x:auto;margin:0 20px 20px}
+.wt{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}
+.wt th,.wt td{border:1px solid #dcdcdc;padding:7px 10px;text-align:left}
+.wt th{background:#f4f6f9;font-weight:600}
+
+/* PowerPoint 網頁版（共同編輯） */
+.pp{display:none;grid-column:2/5;background:#f3f2f1;flex-direction:column;min-height:0;position:relative}
+.pp-top{background:#c43e1c;color:#fff;padding:6px 12px;display:flex;align-items:center;gap:10px;flex:none}
+.pp-top .ofc{width:22px;height:22px;border-radius:4px;color:#fff;font:700 13px/22px var(--f);text-align:center;box-shadow:0 0 0 1px rgba(255,255,255,.5)}
+.pp-top small{opacity:.85;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp-top .sp{flex:1}
+.pp-top .pr{display:flex;gap:4px;position:relative}
+.pp .av{border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:600;flex:none}
+.pp-top .pr .av{width:28px;height:28px;font-size:12px;box-shadow:0 0 0 2px #fff}
+.pp-top .pr .av.her{box-shadow:0 0 0 2px #fff,0 0 0 4px #e3008c;cursor:pointer}
+.pp-top .tb{background:rgba(255,255,255,.15);border-radius:4px;padding:3px 10px;white-space:nowrap}
+.pp-top .tb:hover{background:rgba(255,255,255,.28)}
+.pp-pop{position:absolute;right:0;top:36px;background:#fff;color:var(--fg);border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,.2);padding:12px;width:220px;z-index:6;font-size:13px}
+.pp-pop b{display:block;font-size:14px}.pp-pop small{color:var(--muted)}
+.pp-pop button{margin-top:10px;width:100%;text-align:left;padding:6px 8px;border-radius:4px;color:var(--brand)}
+.pp-pop button:hover{background:var(--hover)}
+.pp-tabs{background:#fff;display:flex;gap:2px;padding:0 8px;border-bottom:1px solid var(--line);overflow-x:auto;flex:none}
+.pp-tabs span{padding:8px 10px;font-size:13px;white-space:nowrap;cursor:pointer;border-bottom:2px solid transparent}
+.pp-tabs span.on{border-color:#c43e1c;color:#c43e1c;font-weight:600}
+.pp-rib{background:#fff;display:flex;gap:4px;padding:6px 10px;border-bottom:1px solid var(--line);overflow-x:auto;flex:none}
+.pp-rib button{padding:4px 10px;border-radius:4px;font-size:13px;white-space:nowrap;color:var(--fg2)}
+.pp-rib button:hover{background:var(--hover)}
+.pp-rib .sep{width:1px;background:var(--line);margin:2px 4px}
+.pp-w{flex:1;min-height:0;display:grid;grid-template-columns:150px minmax(0,1fr) auto}
+.pp-th{overflow:auto;padding:10px 8px 10px 4px;background:#f3f2f1}
+.pp-t{display:flex;gap:6px;margin-bottom:10px;cursor:pointer;font-size:11px;color:var(--muted)}
+.pp-t>span{width:12px;text-align:right;flex:none}
+.pp-t .mini{flex:1;aspect-ratio:16/9;background:#fff;border:1px solid var(--line);border-radius:2px;padding:0;color:var(--fg);position:relative;overflow:hidden}
+.pp-mini{max-width:none!important;box-shadow:none!important;pointer-events:none}
+.pp-mini .cc::after{display:none}
+.pp-t.on .mini{border:2px solid #c43e1c}
+.pp-t .flag{position:absolute;right:3px;bottom:3px;width:14px;height:14px;border-radius:50%;background:url(img/chang.jpg) center/cover;box-shadow:0 0 0 2px #e3008c}
+.pp-c{overflow:auto;padding:24px;display:flex;flex-direction:column;align-items:center}
+.pp-s{width:100%;max-width:820px;aspect-ratio:16/9;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.18);padding:4% 6%;position:relative;container-type:inline-size;flex:none}
+.pp-s h2{margin:0 0 3cqw;font-size:4.2cqw;color:#1f3864;border-bottom:.4cqw solid #c43e1c;padding-bottom:1.2cqw}
+.pp-s h1{margin:12cqw 0 2cqw;font-size:6cqw;color:#1f3864}
+.pp-s p,.pp-s li{font-size:2.4cqw;line-height:1.7;margin:0}
+.pp-s ul{margin:0;padding-left:3.4cqw}
+.pp-s .cover{height:100%;display:flex;flex-direction:column;justify-content:center;border-left:1.2cqw solid #c43e1c;padding-left:4cqw;margin-left:-2cqw}
+.pp-s .cover h1{margin:2cqw 0 1cqw}
+.pp-s .cv-tag{display:inline-block;align-self:flex-start;border:.3cqw solid #c43e1c;color:#c43e1c;font-size:1.7cqw;font-weight:700;padding:.4cqw 1.2cqw;letter-spacing:.2cqw}
+.pp-s .cv-sub{font-size:3cqw;color:#1f3864}
+.pp-s .cv-meta{font-size:1.9cqw;color:#605e5c;margin-top:3cqw}
+.pp-s .cv-co{position:absolute;right:6%;bottom:6%;font-size:2cqw;font-weight:700;color:#1f3864}
+.pp-s .ag{list-style:none;padding:0;margin:0}
+.pp-s .ag li{display:flex;align-items:center;gap:2cqw;border-bottom:1px solid #d0d7e5;padding:1cqw 0;font-size:2.5cqw}
+.pp-s .ag b{color:#c43e1c;width:6cqw}.pp-s .ag span{margin-left:auto;color:#8a8886;font-size:2cqw}
+.pp-s .ag.rs b{width:7cqw}
+.pp-s .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6cqw;margin-bottom:2.4cqw}
+.pp-s .kpis div{background:#f3f6fb;border-top:.5cqw solid #1f3864;padding:1.2cqw 1.4cqw}
+.pp-s .kpis small{display:block;font-size:1.6cqw;color:#605e5c}.pp-s .kpis b{font-size:4cqw;color:#1f3864}.pp-s .kpis i{font-style:normal;font-size:1.5cqw;color:#605e5c;margin-left:.6cqw}
+.pp-s .bars div{display:flex;align-items:center;gap:1.4cqw;font-size:1.8cqw;margin:.8cqw 0}
+.pp-s .bars span{width:24cqw;color:#323130}.pp-s .bars i{height:2.2cqw;background:#8faadc;display:block}.pp-s .bars i.r{background:#c43e1c}.pp-s .bars em{font-style:normal;font-weight:700;color:#1f3864}
+.pp-s .note2{font-size:1.7cqw;color:#605e5c;margin-top:2cqw}
+.pp-s .pill{display:inline-block;border-radius:2cqw;padding:.2cqw 1.4cqw;font-size:1.7cqw;font-weight:600}
+.pp-s .pill.ok{background:#dff6dd;color:#107c10}.pp-s .pill.wip{background:#fff4ce;color:#8a5a00}.pp-s .pill.no{background:#fde7e9;color:#a4262c}
+.pp-s .tl{display:flex;margin:7cqw 0 2cqw;border:0;border-top:.5cqw solid #d0d7e5;border-radius:0;background:none;padding:0;box-shadow:none;overflow:visible}
+.pp-s .tl div{flex:1;position:relative;padding-top:3cqw;text-align:center}
+.pp-s .tl div::before{content:"";position:absolute;top:-1.6cqw;left:50%;width:2.6cqw;height:2.6cqw;margin-left:-1.3cqw;border-radius:50%;background:#fff;border:.5cqw solid #8faadc}
+.pp-s .tl div.on::before{background:#c43e1c;border-color:#c43e1c}
+.pp-s .tl b{display:block;font-size:2.4cqw;color:#1f3864}.pp-s .tl span{font-size:1.8cqw;color:#605e5c}
+.pp-s .ft{position:absolute;left:6%;bottom:4%;font-size:1.6cqw;color:var(--muted)}
+.pp-s table{width:100%;border-collapse:collapse;font-size:2.4cqw}
+.pp-s th{background:#1f3864;color:#fff;text-align:left;padding:1cqw 1.4cqw;font-weight:600}
+.pp-s td{border-bottom:1px solid #d0d7e5;padding:1.2cqw 1.4cqw;height:5.6cqw}
+.pp-s tr[data-r]{cursor:text}
+.pp-s tr.sel td{background:#fde7e9}
+.pp-s tr.sel td:first-child{box-shadow:inset 3px 0 0 #c43e1c}
+.pp-s tr.cmt td{background:#fff4ce}
+.pp-s .cc{display:inline-block;width:2px;height:1.2em;background:#e3008c;vertical-align:middle;position:relative;animation:ppb 1s steps(1) infinite}
+.pp-s .cc::after{content:"張美玲";position:absolute;left:0;bottom:100%;background:#e3008c;color:#fff;font:600 11px/1 var(--f);padding:3px 5px;border-radius:3px 3px 3px 0;white-space:nowrap}
+@keyframes ppb{50%{opacity:.25}}
+.pp-st{font-size:12px;color:var(--muted);margin-top:10px;width:100%;max-width:820px;display:flex;justify-content:space-between;gap:10px}
+.pp-cm{width:300px;background:#fff;border-left:1px solid var(--line);overflow:auto;display:flex;flex-direction:column}
+.pp-cm[hidden]{display:none}
+.pp-cm-h{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.pp-cm-h b{flex:1}
+.pp-cm-h .nw{color:var(--brand);font-weight:600}
+.pp-cm-l{padding:10px 12px;display:flex;flex-direction:column;gap:10px}
+.pp-cm-e{color:var(--muted);font-size:13px;padding:14px 4px}
+.pp-cd{border:1px solid var(--line);border-radius:6px;padding:10px;font-size:13px;position:relative}
+.pp-cd .q{border-left:3px solid #c43e1c;padding-left:8px;color:var(--muted);margin-bottom:8px;font-size:12px}
+.pp-cd textarea{width:100%;min-height:70px;border:1px solid var(--line);border-radius:4px;font:inherit;padding:6px;resize:vertical}
+.pp-cd .a{display:flex;justify-content:flex-end;gap:6px;margin-top:6px}
+.pp-cd .a .send{background:var(--brand);color:#fff;border-radius:4px;padding:4px 14px}
+.pp-cd .mt{color:var(--brand);font-weight:600}
+.pp-cd .by{display:flex;align-items:center;gap:6px;margin-bottom:6px;font-size:12px;color:var(--muted)}
+.pp-cd .by .av{width:22px;height:22px;font-size:10px}
+.pp-cd .by b{color:var(--fg)}
+.pp-cd.gone{color:var(--muted);font-style:italic;border-style:dashed}
+.pp-cd .warn{color:var(--flag);font-size:12px;margin-top:6px}
+.pp-sug{position:absolute;left:10px;right:10px;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,.15);z-index:3;font-size:13px}
+.pp-sug .h{padding:6px 10px;color:var(--muted);font-size:12px}
+.pp-sug .o{display:flex;align-items:center;gap:8px;padding:6px 10px;cursor:pointer}
+.pp-sug .o:hover{background:var(--hover)}
+.pp-sug .o .av{width:24px;height:24px;font-size:11px}
+.pp-sug small{display:block;color:var(--muted);font-size:11px}
+.shr-card{border:1px solid var(--line);border-radius:8px;padding:20px;max-width:460px}
+.shr-card .f{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:6px;padding:10px;margin:14px 0}
+.shr-card .f .ofc{width:28px;height:28px;border-radius:4px;color:#fff;font:700 14px/28px var(--f);text-align:center;background:#c43e1c;flex:none}
+.shr-card .f small{display:block;color:var(--muted)}
+.shr-card .sm{border-left:3px solid var(--line);padding-left:12px;color:var(--fg2);display:block}
+.shr-card .sm p{margin:0 0 10px}.shr-card .sm p:last-child{margin:0}
+.shr-card .open{background:var(--brand);color:#fff;border-radius:4px;padding:6px 18px;font-weight:600}
+@media (max-width:1000px){.pp{grid-column:2/4}.pp-w{grid-template-columns:110px minmax(0,1fr) auto}}
+@media (max-width:700px){
+  .pp{grid-column:1/2}
+  .pp-top small{display:none}
+  .pp-top>b{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pp-w{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+  .pp-th{display:flex;gap:6px;overflow-x:auto;padding:8px}
+  .pp-t{flex:none;width:96px;margin:0}
+  .pp-c{padding:12px 16px}
+  .pp-cm{position:absolute;left:0;right:0;bottom:0;top:120px;width:auto;z-index:4;border-left:0;box-shadow:0 -4px 16px rgba(0,0,0,.15)}
+}
+
+/* 會議邀請 */
+.inv{margin:16px 0 0 52px;border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:6px;padding:12px 14px;font-size:14px;line-height:1.9}
+.inv-t{font-weight:600;font-size:15px}
+.inv-b{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.inv-b button{border:1px solid var(--line);border-radius:4px;padding:4px 14px;background:#fff}
+.inv-b button:hover:not(:disabled){background:var(--hover)}
+.inv-b button:disabled{color:#bdbdbd}
+.inv-done{color:var(--muted);margin-top:6px}
+@media (max-width:700px){.inv{margin-left:0}}
+
+/* 交談檢視 */
+.it .cnt{display:inline-block;margin-left:6px;font-size:11px;font-weight:600;color:var(--muted);background:#f0f0f0;border-radius:8px;padding:0 6px;vertical-align:1px}
+.cv{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:6px;padding:8px 12px;margin:8px 0;cursor:pointer;font-size:13.5px;background:#fafafa}
+.cv:hover{background:var(--hover)}
+.cv .av{width:28px;height:28px;border-radius:50%;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:600;flex:none}
+.cv b{flex:none;font-weight:600}
+.cv-p{flex:1;min-width:0;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cv-t{flex:none;color:var(--muted);font-size:12px}
+.hist{border:1px solid var(--line);background:#f5f5f5;border-radius:4px;padding:0 8px;line-height:16px;font-size:14px;cursor:pointer;color:var(--fg2);margin-top:12px}.hist:hover{background:#e8e8e8}
+.cv-sep{margin:26px 0 4px;font-size:12px;color:var(--muted)}
+.selfie{position:relative;display:block;width:100%;max-width:560px;margin:10px 0;padding:13% 0 11%;border-radius:6px;overflow:hidden;background:linear-gradient(#ff8fb8,#ffd27f);text-decoration:none}
+.selfie .fl{position:absolute;font-size:clamp(18px,5vw,30px)}
+.selfie .big{position:absolute;left:0;right:0;top:2.5%;text-align:center;font:900 clamp(26px,8vw,46px)/1 "DFKai-SB","Kaiti TC",serif;color:#ffeb3b;-webkit-text-stroke:2px #d50000;paint-order:stroke;transform:rotate(-3deg)}
+.selfie .sub{position:absolute;left:0;right:0;bottom:3%;text-align:center;font:900 clamp(15px,4.4vw,24px)/1 "DFKai-SB","Kaiti TC",serif;color:#fff;-webkit-text-stroke:1.5px #6a1b9a;paint-order:stroke}
+.selfie .ph{display:block;width:84%;margin:0 auto;background:#fff;padding:1.4%;box-shadow:0 4px 14px rgba(0,0,0,.3);transform:rotate(-1.5deg)}
+.selfie img{display:block;width:100%;height:auto}
+
+/* 回信 */
+.cmp{margin:16px 0 0 52px;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.cmp-to{padding:8px 12px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.cmp-to .chip{background:#f0f0f0;border-radius:12px;padding:1px 10px;color:var(--fg)}
+.cmp textarea{display:block;width:100%;min-height:110px;border:0;outline:0;padding:10px 12px;font:inherit;resize:vertical}
+.cmp-a{display:flex;gap:8px;padding:8px 12px;border-top:1px solid var(--line)}
+.cmp-a .send{background:var(--brand);color:#fff;border-radius:4px;padding:5px 16px;font-weight:600}
+.cmp-a .x{border:1px solid var(--line);border-radius:4px;padding:5px 12px}
+@media (max-width:700px){.cmp{margin-left:0}}
+
+/* 刪除的郵件：復原 */
+.recov{display:flex;align-items:center;gap:8px;padding:8px 14px;font-size:13px;color:var(--brand);border-bottom:1px solid var(--line);cursor:pointer}
+.recov:hover{background:var(--hover)}
+.rcv-b{background:#fff;border-radius:8px;width:min(520px,100%);padding:0 20px 18px;box-shadow:0 8px 32px rgba(0,0,0,.25)}
+.rcv-b .set-h{padding:14px 0}
+.rcv-b p{font-size:13px;color:var(--muted);margin:0 0 10px}
+.rcv-r{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.rcv-r small{display:block;color:var(--muted);font-size:12px}
+.rcv-a{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+.rcv-a .send{background:var(--brand);color:#fff;border-radius:4px;padding:5px 16px;font-weight:600}
+.rcv-a .send:disabled{background:#c8c8c8}
+
+/* 自動回覆設定 */
+.set-n2 span[data-sub]{cursor:pointer}
+.ar-row{display:flex;align-items:center;gap:10px;margin:10px 0;font-size:14px}
+.ar-box{border:1px solid var(--line);border-radius:4px;padding:10px 12px;font-size:14px;line-height:1.8;white-space:pre-line;background:#fafafa;margin-bottom:6px}
+.ar-row input[type=checkbox]{width:16px;height:16px}
+.ar-off{color:var(--muted);font-size:14px;padding:10px 0}
+
+/* 新增郵件 */
+.cmpn{padding:16px 24px 40px;max-width:880px}
+.cmpn .bar{display:flex;gap:8px;margin-bottom:10px}
+.cmpn .bar .send{background:var(--brand);color:#fff;border-radius:4px;padding:5px 18px;font-weight:600}
+.cmpn .bar .x{border:1px solid var(--line);border-radius:4px;padding:5px 12px}
+.cmpn .fld{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:6px 0;position:relative}
+.sug{position:absolute;left:66px;top:100%;z-index:20;background:var(--bg,#fff);border:1px solid var(--line);border-radius:4px;box-shadow:0 6px 16px rgba(0,0,0,.14);min-width:300px;max-width:calc(100% - 66px);padding:4px 0}
+.sug .h{font-size:12px;color:var(--muted);padding:4px 12px}
+.sug .o{display:flex;align-items:center;gap:10px;padding:6px 12px;cursor:pointer;font-size:14px}
+.sug .o:hover,.sug .o.on{background:var(--hover,#f3f2f1)}
+.sug .o .av{width:28px;height:28px;font-size:12px;flex:none;border-radius:50%;display:grid;place-items:center;color:#fff;overflow:hidden}
+.sug .o small{display:block;color:var(--muted);font-size:12px}
+.cmpn .fld span{color:var(--muted);font-size:14px;width:56px;flex:none}
+.cmpn .fld input{flex:1;border:0;outline:0;font:inherit;padding:4px 0;min-width:0}
+.cmpn textarea{width:100%;min-height:260px;border:0;outline:0;font:inherit;padding:12px 0;resize:vertical}
+@media (max-width:700px){.cmpn{padding:12px 16px 32px}}
+
+/* 設定：帳戶分頁 */
+.set-n span[data-pg]{cursor:pointer}
+.relog{margin-top:18px;color:var(--brand);font-weight:600}
+@media (max-width:700px){.set-n{display:flex!important;flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}.set-n span{white-space:nowrap}.set-n2{display:flex;flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);flex:none}.set-n2 span{white-space:nowrap}.set-g{display:flex;flex-direction:column}.set-n{flex:none}.set-c{flex:1;min-height:0}}
+
+/* 大頭照（外部人士與系統帳號維持縮寫） */
+.av[data-n="蘇志誠"]{background:url(img/su.jpg) center/cover!important;color:transparent!important}
+.av[data-n="陳怡君"]{background:url(img/chen.jpg) center/cover!important;color:transparent!important}
+.av[data-n="林子晴"]{background:url(img/lin.jpg) center/cover!important;color:transparent!important}
+.av[data-n="周以恩"]{background:url(img/zhou.jpg) center/cover!important;color:transparent!important}
+.av[data-n="何正雄"]{background:url(img/ho.jpg) center/cover!important;color:transparent!important}
+.av[data-n="阿康（遊戲作者）"]{background:url(img/cucumber.jpg) center/cover!important;color:transparent!important}
+.av[data-n="張美玲"]{background:url(img/chang.jpg) center/cover!important;color:transparent!important}
+
+/* 手機 */
+@media (max-width:1000px){.main{grid-template-columns:48px minmax(280px,360px) minmax(0,1fr)}.folders{display:none}.cal,.xl,.sa,.tms,.od,.dv{grid-column:2/4}}
+@media (max-width:700px){
+  .top .app,.top .r button:not(.keep){display:none}
+  .main{grid-template-columns:minmax(0,1fr)}
+  .rail{flex-direction:row;justify-content:space-around;position:fixed;bottom:0;left:0;right:0;height:52px;padding:0;background:#fff;border-top:1px solid var(--line);z-index:5}
+  .rail button.on::before{display:none}
+  .rail .pc{display:none}
+  body{padding-bottom:52px}
+  .read{display:none}
+  body.reading .list{display:none}
+  body.reading .read{display:block}
+  .body,.replybar,.copilot,.sum{margin-left:0}
+  .hdr{flex-wrap:wrap}.hdr .acts{display:none}.hdr .who{min-width:0;flex:1}.hdr .who small{overflow-wrap:anywhere}
+  .rd{padding:12px 16px 32px}
+  .cal,.xl,.sa,.tms,.od,.dv{grid-column:1/2}
+  .tl-g{grid-template-columns:110px repeat(20,30px);min-width:0}
+  .tl-g .nm .av{display:none}
+  .sa-h{overflow-x:auto;white-space:nowrap}.sa-h .b:nth-child(n+4){display:none}
+  .sa-f .row{flex-wrap:wrap}.sa-f .stat{margin-left:30px;width:100%}
+  .rtabs{display:none}
+}
+.back{display:none}
+@media (max-width:700px){.back{display:inline-flex;align-items:center;gap:4px;color:var(--brand);margin-bottom:8px}}
+</style>
+<script src="/stats.js" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <button class="waffle" aria-label="應用程式"><svg viewBox="0 0 20 20" style="stroke:none;fill:#fff"><circle cx="4" cy="4" r="1.6"/><circle cx="10" cy="4" r="1.6"/><circle cx="16" cy="4" r="1.6"/><circle cx="4" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="16" cy="10" r="1.6"/><circle cx="4" cy="16" r="1.6"/><circle cx="10" cy="16" r="1.6"/><circle cx="16" cy="16" r="1.6"/></svg></button>
+  <span class="app">Outlook</span>
+  <form class="search" id="srch"><svg viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg><input id="srch-q" type="search" placeholder="搜尋" autocomplete="off"></form>
+  <div class="r">
+    <button aria-label="Teams 會議"><svg viewBox="0 0 20 20"><rect x="2" y="5" width="11" height="10" rx="2"/><path d="M13 9l5-3v8l-5-3"/></svg></button>
+    <button aria-label="通知"><svg viewBox="0 0 20 20"><path d="M5 14V9a5 5 0 0 1 10 0v5l1.5 1.5h-13zM8 17a2 2 0 0 0 4 0"/></svg></button>
+    <button aria-label="設定" class="keep" id="gear"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="2.5"/><path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M4.7 15.3l1.4-1.4M13.9 6.1l1.4-1.4"/></svg></button>
+    <button class="keep"><span class="me av" data-n="王小明">王</span></button>
+  </div>
+</header>
+
+<div class="ribbon">
+  <div class="rtabs"><span class="on">常用</span><span>檢視</span><span>說明</span></div>
+  <div class="rbar">
+    <button class="new"><svg viewBox="0 0 20 20"><path d="M4 16l1-4 8.5-8.5 3 3L8 15z"/></svg>新增郵件</button>
+    <span class="sep"></span>
+    <button class="b"><svg viewBox="0 0 20 20"><path d="M4 6h12M7 6V4h6v2M6 6l1 11h6l1-11"/></svg>刪除</button>
+    <button class="b"><svg viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="4" rx="1"/><path d="M4.5 8v8h11V8M8 11h4"/></svg>封存</button>
+    <button class="b"><svg viewBox="0 0 20 20"><path d="M10 3l7 13H3zM10 8v4M10 14.5v.5"/></svg>報告</button>
+    <span class="sep"></span>
+    <button class="b"><svg viewBox="0 0 20 20"><path d="M8 5L3 10l5 5M3 10h9a5 5 0 0 1 5 5"/></svg>回覆</button>
+    <button class="b"><svg viewBox="0 0 20 20"><path d="M12 5l5 5-5 5M17 10H8a5 5 0 0 0-5 5"/></svg>轉寄</button>
+    <span class="sep"></span>
+    <button class="b"><svg viewBox="0 0 20 20"><path d="M5 17V3M5 4h10l-2 3.5 2 3.5H5"/></svg>標幟</button>
+    <button class="b"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l3 2"/></svg>延後</button>
+  </div>
+</div>
+
+<div class="main">
+  <nav class="rail">
+    <button class="on" data-view="mail" aria-label="郵件"><svg viewBox="0 0 20 20"><rect x="2.5" y="4.5" width="15" height="11" rx="1.5"/><path d="M3 5.5l7 5 7-5"/></svg></button>
+    <button data-view="cal" aria-label="行事曆"><svg viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="13" rx="1.5"/><path d="M3 8h14M7 2.5v3M13 2.5v3"/></svg></button>
+    <button aria-label="人員"><svg viewBox="0 0 20 20"><circle cx="10" cy="7" r="3"/><path d="M4 17a6 6 0 0 1 12 0"/></svg></button>
+    <button class="pc" aria-label="To Do"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M7 10l2 2 4-4"/></svg></button>
+    <button data-view="od" aria-label="OneDrive"><svg viewBox="0 0 20 20"><path d="M5.5 15.5h10a3 3 0 0 0 .3-6 4.5 4.5 0 0 0-8.6-1.3A3.7 3.7 0 0 0 5.5 15.5z"/></svg></button>
+    <button class="pc" aria-label="Word"><span class="ofc" style="background:#185abd">W</span></button>
+    <button data-view="xl" aria-label="Excel"><span class="ofc" style="background:#107c41">X</span></button>
+  </nav>
+
+  <aside class="folders" id="folders">
+    <h4><svg viewBox="0 0 20 20" style="width:14px;height:14px"><path d="M6 8l4 4 4-4"/></svg>我的最愛</h4>
+    <div class="f" data-fold="inbox"><svg viewBox="0 0 20 20"><path d="M3 11l2-6h10l2 6v5H3zM3 11h4l1 2h4l1-2h4"/></svg>收件匣<span class="n" data-n="inbox"></span></div>
+    <div class="f" data-fold="drafts"><svg viewBox="0 0 20 20"><path d="M4 16l1-4 8.5-8.5 3 3L8 15z"/></svg>草稿</div>
+    <div class="f" data-fold="sent"><svg viewBox="0 0 20 20"><path d="M3 10l14-6-5 14-2-6z"/></svg>寄件備份</div>
+    <h4 id="acct-h"><svg viewBox="0 0 20 20" style="width:14px;height:14px"><path d="M6 8l4 4 4-4"/></svg>xiaoming.wang@qinghe-foods.com.tw</h4>
+    <div class="f" data-fold="inbox"><svg viewBox="0 0 20 20"><path d="M3 11l2-6h10l2 6v5H3zM3 11h4l1 2h4l1-2h4"/></svg>收件匣<span class="n" data-n="inbox"></span></div>
+    <div class="f" data-fold="drafts"><svg viewBox="0 0 20 20"><path d="M4 16l1-4 8.5-8.5 3 3L8 15z"/></svg>草稿</div>
+    <div class="f" data-fold="sent"><svg viewBox="0 0 20 20"><path d="M3 10l14-6-5 14-2-6z"/></svg>寄件備份</div>
+    <div class="f" data-fold="deleted"><svg viewBox="0 0 20 20"><path d="M4 6h12M7 6V4h6v2M6 6l1 11h6l1-11"/></svg>刪除的郵件</div>
+    <div class="f" data-fold="archive"><svg viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="4" rx="1"/><path d="M4.5 8v8h11V8"/></svg>封存</div>
+    <div class="f" data-fold="junk"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M5 5l10 10"/></svg>垃圾郵件</div>
+    <div id="zbox" hidden>
+      <h4><svg viewBox="0 0 20 20" style="width:14px;height:14px"><path d="M6 8l4 4 4-4"/></svg>周以恩</h4>
+      <div class="f" data-fold="z-inbox"><svg viewBox="0 0 20 20"><path d="M3 11l2-6h10l2 6v5H3zM3 11h4l1 2h4l1-2h4"/></svg>收件匣<span class="n" data-n="z-inbox"></span></div>
+      <div class="f" data-fold="z-drafts"><svg viewBox="0 0 20 20"><path d="M4 16l1-4 8.5-8.5 3 3L8 15z"/></svg>草稿<span class="n gray" data-n="z-drafts"></span></div>
+      <div class="f" data-fold="z-sent"><svg viewBox="0 0 20 20"><path d="M3 10l14-6-5 14-2-6z"/></svg>寄件備份</div>
+      <div class="f" data-fold="z-archive"><svg viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="4" rx="1"/><path d="M4.5 8v8h11V8"/></svg>封存</div>
+      <div class="f" data-fold="z-deleted"><svg viewBox="0 0 20 20"><path d="M4 6h12M7 6V4h6v2M6 6l1 11h6l1-11"/></svg>刪除的郵件</div>
+    </div>
+    <h4><svg viewBox="0 0 20 20" style="width:14px;height:14px"><path d="M6 8l4 4 4-4"/></svg>群組</h4>
+    <div class="f"><svg viewBox="0 0 20 20"><circle cx="7" cy="8" r="2.5"/><circle cx="13.5" cy="8" r="2"/><path d="M2.5 16a4.5 4.5 0 0 1 9 0M12 16a3.5 3.5 0 0 1 6 0"/></svg>經營企劃部</div>
+    <div class="f"><svg viewBox="0 0 20 20"><circle cx="7" cy="8" r="2.5"/><circle cx="13.5" cy="8" r="2"/><path d="M2.5 16a4.5 4.5 0 0 1 9 0M12 16a3.5 3.5 0 0 1 6 0"/></svg>晴禾全體同仁</div>
+  </aside>
+
+  <section class="list">
+    <div class="lhead"><button class="ham" id="ham" aria-label="資料夾"><svg viewBox="0 0 20 20"><path d="M3 5h14M3 10h14M3 15h14"/></svg></button><b id="ltitle">收件匣</b><button class="clr" id="srch-x" hidden>清除搜尋</button><svg viewBox="0 0 20 20"><path d="M3 5h14M6 10h8M9 15h2"/></svg></div>
+    <div class="ltabs"><span class="on">焦點</span><span>其他</span></div>
+    <div class="items" id="items"></div>
+  </section>
+
+  <section class="read" id="read"></section>
+
+  <!-- 行事曆 -->
+  <section class="cal" id="cal">
+    <div class="cal-h"><button class="newev" data-sa>新增事件</button><button class="b" id="cal-share">共用</button><button class="b">今天</button><b>2026 年 11 月 2 日 – 6 日</b><span style="color:var(--muted);font-size:13px">工作週</span></div>
+    <div class="cal-w">
+      <aside class="cal-side">
+        <h4>我的行事曆</h4>
+        <label><input type="checkbox" checked disabled><i style="background:var(--brand)"></i>行事曆</label>
+        <div id="zcal" hidden>
+          <h4>共用行事曆</h4>
+          <div class="zc"><label><input type="checkbox" id="zcal-on"><i style="background:#8e44ad"></i>周以恩 - 行事曆</label><button id="zcal-more" aria-label="更多選項">⋯</button></div>
+        </div>
+      </aside>
+      <div class="cal-main"><div class="cal-g" id="calg"></div></div>
+    </div>
+    <div class="xl-cm" id="cal-cm" hidden><button id="cal-cm-share">共用和權限</button><button disabled>色彩</button><button disabled>重新命名</button><button disabled>移除</button></div>
+  </section>
+
+  <!-- 新增事件＋排程小幫手 -->
+  <section class="sa" id="sa">
+    <div class="sa-h"><button class="send">傳送</button><button class="b">捨棄</button><button class="b">Teams 會議</button><button class="b">顯示為：忙碌</button><button class="b">類別</button><button class="b">回應選項</button></div>
+    <div class="sa-tabs"><span>事件</span><span class="on">排程小幫手</span></div>
+    <div class="sa-f">
+      <input class="row ttl" id="sa-ttl" placeholder="新增標題" autocomplete="off">
+      <div class="row"><svg viewBox="0 0 20 20"><circle cx="8" cy="7" r="3"/><path d="M2.5 17a5.5 5.5 0 0 1 11 0M14 7v6M11 10h6"/></svg><span id="sa-ppl"></span></div>
+      <div class="row"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l3 2"/></svg><span id="sa-time"></span><span class="stat" id="sa-stat"></span></div>
+    </div>
+    <div class="tl"><div class="tl-g" id="tl"></div></div>
+    <div class="tl-key"><span><i style="background:#5b9bd5"></i>忙碌</span><span><i style="background:repeating-linear-gradient(45deg,#5b9bd5,#5b9bd5 3px,#fff 3px,#fff 6px)"></i>暫訂</span><span><i style="background:#8764b8"></i>外出</span><span><i style="background:repeating-linear-gradient(45deg,#e6e6e6,#e6e6e6 3px,#fff 3px,#fff 6px)"></i>沒有資訊</span></div>
+  </section>
+
+  <!-- 第 14 題：董事會資料確認表 -->
+  <section class="xs" id="xs">
+    <div class="xl-top"><svg viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="2"/><path d="M7 7l6 6M13 7l-6 6"/></svg>11-5_董事會資料確認表.xlsx <small>· 董事長室 · 上次修改：陳怡君 11/5 08:06</small></div>
+    <div class="xl-bar"><b>A1</b><span class="fx">11/5 董事會資料　各頁確認表</span></div>
+    <div class="xs-wrap"><table class="sheet xs-sheet" id="xs-sheet"></table></div>
+    <div class="xs-st"><span>工作表1</span><span>就緒</span><span class="z"><button data-xz="-10">−</button><input type="range" id="xs-z" min="20" max="100" step="10" value="100"><button data-xz="10">＋</button><b id="xs-zv">100%</b></span></div>
+  </section>
+  <!-- 團單 -->
+  <section class="xl" id="xl">
+    <div class="xl-top"><svg viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="2"/><path d="M7 7l6 6M13 7l-6 6"/></svg>下午茶團單.xlsx <small>· 經營企劃部 › 共用文件 · 上次修改：周以恩 10/1</small></div>
+    <div class="xl-bar"><b id="xl-ref">A1</b><span class="fx" id="xl-fx"></span></div>
+    <table class="sheet" id="xl-sheet"></table>
+    <div class="xl-tabs" id="xl-tabs"></div>
+    <div class="xl-cm" id="xl-cm" hidden></div>
+  </section>
+
+  <!-- OneDrive：部門共用文件 -->
+  <section class="od" id="od">
+    <div class="od-top"><svg viewBox="0 0 20 20"><path d="M5.5 15.5h10a3 3 0 0 0 .3-6 4.5 4.5 0 0 0-8.6-1.3A3.7 3.7 0 0 0 5.5 15.5z"/></svg>OneDrive</div>
+    <div class="od-bc">我的檔案 › 與我共用 › <b>經營企劃部 › 共用文件</b></div>
+    <div class="od-list" id="od-list"></div>
+  </section>
+
+  <!-- Word：開啟的文件 -->
+  <section class="dv" id="dv">
+    <div class="dv-top"><span class="ofc" style="background:#185abd">W</span><b id="dv-name"></b><small>· 經營企劃部 › 共用文件</small><button id="dv-x">關閉</button></div>
+    <div class="dv-page" id="dv-page"></div>
+  </section>
+
+  <!-- PowerPoint：共用的董事會簡報 -->
+  <section class="pp" id="pp">
+    <div class="pp-top"><span class="ofc">P</span><b>藍海_董事會簡報</b><small>· 藍海 · 已儲存</small><span class="sp"></span>
+      <div class="pr" id="pp-pr"></div>
+      <button class="tb" id="pp-cmb">註解</button><button class="tb" id="pp-shr">共用</button><button class="tb" id="pp-x">關閉</button></div>
+    <div class="pp-tabs" id="pp-tabs"></div>
+    <div class="pp-rib" id="pp-rib"></div>
+    <div class="pp-w">
+      <div class="pp-th" id="pp-th"></div>
+      <div class="pp-c"><div class="pp-s" id="pp-s"></div><div class="pp-st" id="pp-st"></div></div>
+      <aside class="pp-cm" id="pp-cm" hidden></aside>
+    </div>
+  </section>
+
+  <!-- 瀏覽器 -->
+
+  <!-- Teams 聊天 -->
+  <section class="tms" id="tms">
+    <div class="tms-top"><span class="ofc" style="background:#5b5fc7">T</span>Microsoft Teams</div>
+    <div class="tms-h"><span class="av" data-n="林子晴" style="background:#038387">林</span><div><b>林子晴</b><small>經營企劃部 · 可用</small></div></div>
+    <div class="tms-log" id="tms-log"></div>
+    <form class="tms-in" id="tms-in"><input id="tms-txt" placeholder="輸入訊息" autocomplete="off"><button aria-label="傳送"><svg viewBox="0 0 20 20"><path d="M3 10l14-6-5 14-2-6z"/></svg></button></form>
+  </section>
+</div>
+<div class="login" id="login" hidden>
+  <form class="lg" id="lg">
+    <div class="lg-logo"><span class="lg-mark">晴</span>晴禾食品</div>
+    <h1>登入</h1>
+    <p class="lg-sub">使用您的公司帳戶繼續</p>
+    <label class="lg-f"><span>姓名</span><input id="lg-name" maxlength="6" placeholder="例：王小明" autocomplete="off"></label>
+    <div class="lg-f"><span>稱謂</span><div class="lg-sex"><label><input type="radio" name="sex" value="m" checked>先生</label><label><input type="radio" name="sex" value="f">小姐</label></div></div>
+    <label class="lg-f"><span>公司電子郵件</span><input id="lg-acct" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="60" placeholder="xiaoming.wang@qinghe-foods.com.tw" autocomplete="off"></label>
+    <div class="lg-err" id="lg-err"></div>
+    <p class="lg-note">今天是你到晴禾食品報到的第一天。</p>
+    <button class="lg-go">登入</button>
+  </form>
+</div>
+<div class="toast" id="toast"></div>
+<div class="notif" id="notif"></div>
+<div class="dlg" id="pw"><div class="pw-b">
+  <div class="set-h"><b>此文件受密碼保護</b><button id="pw-x" aria-label="關閉">✕</button></div>
+  <p id="pw-name"></p>
+  <p class="pw-d">輸入密碼以開啟檔案。</p>
+  <input id="pw-in" type="password" autocomplete="off">
+  <div class="pw-err" id="pw-err"></div>
+  <div class="rcv-a"><button class="send" id="pw-ok">確定</button></div>
+</div></div>
+<div class="dlg" id="rcv"><div class="rcv-b">
+  <div class="set-h"><b>復原已刪除的項目</b><button id="rcv-x" aria-label="關閉">✕</button></div>
+  <p>這些項目已從「刪除的郵件」中移除，仍可在保留期間內復原。</p>
+  <div id="rcv-list"></div>
+  <div class="rcv-a"><button class="send" id="rcv-ok" disabled>還原</button></div>
+</div></div>
+<div class="dlg" id="shr"><div class="shr-b">
+  <div class="set-h"><b>共用和權限</b><button id="shr-x" aria-label="關閉">✕</button></div>
+  <label class="set-mb">行事曆 <select id="shr-cal"><option value="me">行事曆</option></select></label>
+  <div class="shr-in"><div class="shr-qw"><input id="shr-q" placeholder="輸入電子郵件地址或連絡人名稱" autocomplete="off"><div class="sug" id="shr-sug" hidden></div></div><select id="shr-p"></select><button id="shr-go">共用</button></div>
+  <div id="shr-list"></div>
+</div></div>
+<div class="dlg" id="set"><div class="set-b">
+  <div class="set-h"><b>設定</b><button id="set-x" aria-label="關閉">✕</button></div>
+  <div class="set-g">
+    <nav class="set-n"><span data-pg="trial">帳戶</span><span>一般</span><span class="on" data-pg="mail">郵件</span><span>行事曆</span><span>人員</span></nav>
+    <nav class="set-n2" id="pg-mail2"><span>版面配置</span><span>撰寫和回覆</span><span>附件</span><span class="on" data-sub="rules">規則</span><span>整理</span><span>垃圾郵件</span><span data-sub="auto">自動回覆</span></nav>
+    <div class="set-c" id="pg-trial" hidden><h3>帳戶</h3><p class="set-d">切換登入的姓名、稱謂與信箱帳號。</p><button class="relog" id="relog">重新登入（換姓名、稱謂、信箱）</button></div>
+    <div class="set-c" id="pg-mail">
+      <h3 id="sub-h">規則</h3>
+      <label class="set-mb">信箱 <select id="set-mb"><option value="me">王小明</option></select></label>
+      <div id="sub-rules">
+        <p class="set-d">規則會在郵件送達收件匣時自動執行。依序執行，最上方的規則最先執行。</p>
+        <button class="set-add">＋ 新增規則</button>
+        <div id="rules"></div>
+      </div>
+      <div id="sub-auto" hidden></div>
+    </div>
+  </div>
+</div></div>
+
+<script>
+// 玩家：姓名、性別、信箱帳號（登入畫面填，存在這台瀏覽器）
+let PLAYER = null;
+try { PLAYER = JSON.parse(localStorage.getItem("qinghe-player")); } catch (e) {}
+const ME = PLAYER?.name || "王小明", SEX = PLAYER?.sex || "m";
+// 玩家填完整信箱就連公司網域一起換（同事的信箱也跟著變），只填帳號就沿用 qinghe-foods.com.tw
+const MYADDR = (PLAYER?.acct || "xiaoming.wang").includes("@") ? PLAYER.acct : (PLAYER?.acct || "xiaoming.wang") + "@qinghe-foods.com.tw";
+const [ACCT, DOMAIN] = MYADDR.split("@");
+const GIVEN = ME.length >= 2 ? ME.slice(1) : ME, HON = ME[0] + (SEX === "f" ? "小姐" : "先生");
+const pz = v => typeof v !== "string" ? v : v.split("王小明").join(ME).split("王先生").join(HON).split("小明").join(GIVEN).split("xiaoming.wang").join(ACCT).split("qinghe-foods.com.tw").join(DOMAIN);
+const pzMail = m => { for (const k in m) m[k] = pz(m[k]); return m; };
+const C = {su:"#8e562e", chen:"#c239b3", lin:"#038387", zhou:"#5c2e91", hr:"#5d5a58", it:"#0063b1", fw:"#986f0b"};
+// 姓氏章：su 蘇志誠舊章（圓）、su2 蘇志誠 9 月換的新章（方）、wu 吳佩珊、date 資訊處收件章；smudge 版被水漬糊掉上半
+const STAMP = {
+  su: '<circle cx="24" cy="24" r="20" fill="none" stroke="#c8102e" stroke-width="2.5"/><text x="24" y="34" font-size="28" fill="#c8102e" text-anchor="middle" font-family="Kaiti TC,BiauKai,STKaiti,DFKai-SB,KaiTi,serif">蘇</text>',
+  su2: '<rect x="3" y="2" width="42" height="44" rx="2" fill="none" stroke="#c8102e" stroke-width="3"/><path d="M24 4 V44" stroke="#c8102e" stroke-width="1.5"/><text x="34" y="21" font-size="16" font-weight="700" fill="#c8102e" text-anchor="middle" font-family="serif">蘇</text><text x="34" y="39" font-size="16" font-weight="700" fill="#c8102e" text-anchor="middle" font-family="serif">志</text><text x="14" y="21" font-size="16" font-weight="700" fill="#c8102e" text-anchor="middle" font-family="serif">誠</text><text x="14" y="39" font-size="16" font-weight="700" fill="#c8102e" text-anchor="middle" font-family="serif">印</text>',
+  wu: '<circle cx="24" cy="24" r="20" fill="none" stroke="#c8102e" stroke-width="2.5"/><text x="24" y="34" font-size="28" fill="#c8102e" text-anchor="middle" font-family="Kaiti TC,BiauKai,STKaiti,DFKai-SB,KaiTi,serif">吳</text>',
+  date: '<rect x="2" y="10" width="44" height="28" rx="2" fill="none" stroke="#c8102e" stroke-width="2"/><path d="M2 20 H46" stroke="#c8102e" stroke-width="1.2"/><text x="24" y="18" font-size="7" fill="#c8102e" text-anchor="middle">資訊處 收件</text><text x="24" y="32" font-size="8" fill="#c8102e" text-anchor="middle" font-family="monospace">2026.10.30</text>'};
+STAMP.ho = '<rect x="3" y="3" width="42" height="42" rx="2" fill="none" stroke="#c8102e" stroke-width="3"/>' + [["何",34,22],["正",34,41],["雄",14,22],["印",14,41]].map(([c, x, y]) => `<text x="${x}" y="${y}" font-size="17" font-weight="700" fill="#c8102e" text-anchor="middle" font-family="Kaiti TC,BiauKai,STKaiti,DFKai-SB,KaiTi,serif">${c}</text>`).join("");
+const stamp = (k, rot = -3, smudge = "") => `<svg width="48" height="48" viewBox="0 0 48 48" style="width:58px;height:58px;fill:#000;stroke:none;transform:rotate(${rot}deg);vertical-align:middle">${smudge ? `<defs><filter id="sm${smudge}"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter><linearGradient id="fd${smudge}" x1="0" y1="0" x2="0" y2="1"><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="#fff"/></linearGradient><mask id="mk${smudge}"><rect width="48" height="48" fill="url(#fd${smudge})"/></mask></defs>` : ""}<g opacity=".85" ${smudge ? `filter="url(#sm${smudge})" mask="url(#mk${smudge})"` : ""}>${STAMP[k]}</g></svg>`;
+const FORM = `<div style="margin:16px 0;max-width:440px;border:1px solid #c8c6c4;border-radius:4px;overflow:hidden">
+<div style="background:#f3f2f1;color:#323130;padding:6px 10px;font-size:12px">📎 權限移轉申請單_IT-2026-1047.pdf</div>
+<div style="background:#fff;color:#222;padding:14px 16px;font-size:13px;line-height:1.7">
+<div style="text-align:center;font-weight:700;font-size:15px;margin-bottom:6px">晴禾食品　資料夾權限移轉申請單</div>
+申請日期：2026/10/30　　單號：IT-2026-1047<br>申請單位：經營企劃部<br>移轉內容：周以恩（已離職）共用資料夾 → 王小明
+<table style="width:100%;margin-top:10px;border-collapse:collapse;text-align:center"><tr>${[["承辦人", "吳佩珊", "wu", -4], ["單位主管", "蘇志誠", "su", 3], ["資訊處", "許志明", "date", -2]].map(([t, n, k, r]) => `<td style="border:1px solid #999;padding:4px 0 6px;width:33%"><div style="font-size:12px;border-bottom:1px solid #999;margin-bottom:4px">${t}</div>${stamp(k, r)}<div style="font-size:12px;margin-top:2px">${n}</div></td>`).join("")}</tr></table>
+</div></div>`;
+// 長輩圖：亮色漸層底＋一排花＋描邊大字
+// 第 12 題：財務長的自拍長輩圖，背後螢幕是寄估值檔給外部的 Gmail
+const SELFIE = `<a href="img/selfie.jpg" target="_blank" class="selfie"><span class="fl" style="left:2%;top:1%">🌸</span><span class="fl" style="right:2%;top:1%">🌸</span><span class="fl" style="left:2%;bottom:1%">🌺</span><span class="fl" style="right:2%;bottom:1%">🌺</span>
+<b class="big">週五快樂🌷</b><span class="ph"><img src="img/selfie.jpg" alt=""></span><b class="sub">認真的女人最美麗</b></a>`;
+const elderPic = (big, sub, bg) => `<svg viewBox="0 0 320 220" style="width:100%;max-width:560px;height:auto;fill:#000;stroke:none;display:block;margin:10px 0;border-radius:6px">
+<defs><linearGradient id="eg${big.length}${sub.length}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bg[0]}"/><stop offset="1" stop-color="${bg[1]}"/></linearGradient></defs>
+<rect width="320" height="220" fill="url(#eg${big.length}${sub.length})"/><circle cx="268" cy="44" r="26" fill="#fff59d" opacity=".9"/>
+${[[18,206],[62,214],[106,204],[150,214],[194,206],[238,214],[282,206]].map(([x, y], i) => `<text x="${x}" y="${y}" font-size="${i % 2 ? 30 : 36}">🌸</text>`).join("")}
+<text x="160" y="92" text-anchor="middle" font-size="${big.length > 3 ? 46 : 58}" font-weight="900" fill="#ffeb3b" stroke="#d50000" stroke-width="4" paint-order="stroke" font-family="DFKai-SB,KaiTi,Kaiti TC,serif" transform="rotate(-4 160 92)">${big}</text>
+<text x="160" y="140" text-anchor="middle" font-size="24" font-weight="900" fill="#fff" stroke="#6a1b9a" stroke-width="4" paint-order="stroke" font-family="DFKai-SB,KaiTi,Kaiti TC,serif">${sub}</text>
+<text x="34" y="44" font-size="22">✨</text><text x="210" y="30" font-size="18">✨</text></svg>`;
+const MAILS = [
+  {id:"law", q:"meet", hints:["林律師週四（11/5）下午在臺北地方法院有一庭，開完才能來。他沒說幾點結束，但給了案號。", "信裡的連結是司法院的開庭查詢，選臺北地方法院、輸入年度、字別和案號，就查得到開庭時間和預估多久。", "詳解：查 115 年度訴字第 812 號，11/5 下午 2:30 開庭、預估 60 分鐘，所以林律師 3:30 以後才有空。3:30 之後財務長 4:30 有事、蘇經理 5:00 外出，能排滿一小時的只有 3:30–4:30。"], grp:"今天", from:"林志遠", c:C.fw, tm:"上午 11:26", unread:true, ext:true,
+   subj:"RE: 週四（11/5）會議，請協助排時間", pv:"蘇經理您好，週四（11/5）下午我在臺北地方法院有一庭（115 年度訴字第 812 號）……",
+   who:"林志遠 &lt;lin@hengxin-law.com.tw&gt;", to:"收件者：蘇志誠　副本：王小明",
+   body:`<p>蘇經理您好：</p>
+<p>週四（11/5）下午我在臺北地方法院有一庭（115 年度訴字第 812 號），庭期結束後即可過去，地點在貴公司即可。</p>
+<p>開庭時間請參考司法院「<a href="#" data-web="court">法院開庭進度查詢</a>」。會議邀請請直接寄給我，謝謝。</p>
+<div class="sig"><b>林志遠 律師</b><br>恆信法律事務所<br>T: (02) 2391-6600</div>
+<div class="conf">本郵件可能含有受律師與當事人間保密特權保護之資訊，非指定收件人請勿使用並立即刪除。</div>`},
+  {id:"bh", q:"meet", hints:["週四（11/5）下午排一小時，董事長、財務長、蘇經理、林律師四個人都要到，會議室用 12F 大會議室。", "詳解：林律師那庭查得到是下午 2:30 開、預估 60 分鐘，所以只能從 3:30 之後找。財務長 4:30 開始有事、蘇經理 5:00 外出，從 3:30 往後排一小時，剛好卡在兩人行程之前，會議室那段也是空的。"], grp:"今天", from:"蘇志誠", c:C.su, tm:"上午 11:20", unread:true, tag:'<svg class="imp" viewBox="0 0 20 20"><path d="M10 3v9M10 16v.5" stroke-width="2.4"/></svg>',
+   subj:"週四（11/5）會議，請協助排時間", pv:"與會：董事長、財務長、我、法務林律師。週四下午找一小時，會議室請找陳秘書……",
+   who:"蘇志誠 &lt;jc.su@qinghe-foods.com.tw&gt;", to:"收件者：王小明",
+   body:`<p>小明：</p>
+<p>週四（11/5）下午找一個小時開藍海專案會議，與會：董事長、財務長、我、恆信法律事務所林律師（外部）。四個人都要到，少一個都不行。</p>
+<p>會議室用 12F 大會議室。行事曆用排程小幫手就看得到大家什麼時候有空，找好直接發邀請。</p>
+<p>會議名稱請寫「<b>Q4 營運檢討</b>」。</p>
+<div class="sig"><b>蘇志誠</b>　Jason Su<br>經營企劃部　經理　#3105</div>`},
+  {id:"auto", grp:"今天", from:"周以恩", c:C.zhou, tm:"上午 10:31", sys:true,
+   subj:"自動回覆：交接確認", pv:"您好，本人已於 10/2 離職，相關業務請洽經營企劃部蘇志誠經理（分機 3105）……",
+   who:"周以恩 &lt;yien.chou@qinghe-foods.com.tw&gt;", to:"收件者：王小明",
+   body:`<p>您好，本人已於 10/2 離職，相關業務請洽經營企劃部蘇志誠經理（分機 3105）。</p>
+<p>謝謝這段時間的照顧。</p>
+<p style="color:#8a8886">P.S. 下午茶記得收錢。</p>`},
+  {id:"cal", hints:["陳秘書自我介紹：會議室預約和董事長行程都是她在處理，有問題可以找她。"], grp:"今天", from:"陳怡君", c:C.chen, tm:"上午 10:15", unread:true,
+   subj:"董事長行程及會議室預約窗口", pv:"小明午安，我是董事長室怡君。會議室預約、董事長行程都是我在處理，有需要隨時找我……",
+   who:"陳怡君 &lt;yijun.chen@qinghe-foods.com.tw&gt;", to:"收件者：王小明",
+   body:`<p>小明午安～</p>
+<p>我是董事長室的怡君，第一天辛苦了！系統帳號都開好了嗎？</p>
+<p>會議室預約、董事長行程都是我在處理，藍海專案的會議如果要訂 12 樓大會議室，跟我說一聲就好，我幫你喬 😊</p>
+<p>有不懂的隨時問我，不用客氣喔！</p>
+<div class="sig"><b>陳怡君</b>　Yi-Jun Chen<br>董事長室　秘書<br>晴禾食品股份有限公司<br>T: (02) 2657-8800 #1201</div>`},
+  {id:"welcome", hints:["蘇經理交代三件事：排藍海專案會議、整理會議紀錄寄給外部顧問、更新財務模型。", "藍海專案是極機密，相關文件不能轉寄，也不能存到個人裝置。"], grp:"今天", from:"蘇志誠", c:C.su, tm:"上午 9:02", unread:true,
+   subj:"歡迎加入經營企劃部＋交接事項", pv:"小明你好，以恩的工作先由你接手，以下三件這週要完成……",
+   who:"蘇志誠 &lt;jc.su@qinghe-foods.com.tw&gt;", to:"收件者：王小明　副本：陳怡君",
+   body:`<p>小明你好：</p>
+<p>歡迎加入經營企劃部。前任周以恩上個月離職，她手上的工作先由你接手，以下三件這週要完成：</p>
+<ol><li>週四的【藍海專案】會議，請協調與會者時間並發出會議邀請</li>
+<li>上週的專案會議紀錄，整理成正式版後寄給外部顧問</li>
+<li>財務模型（共用資料夾 /藍海/03_財務）的數字更新</li></ol>
+<p>藍海專案屬於<b>機密等級：極機密</b>，相關文件一律不得轉寄或存到個人裝置。系統操作有問題可以找董事長室陳秘書。</p>
+<p>有問題直接來找我，分機 3105。</p>
+<div class="sig"><b>蘇志誠</b>　Jason Su<br>經營企劃部　經理<br>晴禾食品股份有限公司<br>T: (02) 2657-8800 #3105　｜　台北市內湖區瑞光路 5XX 號 12 樓</div>
+<div class="conf">本郵件及附件可能含有機密資訊，僅供指定收件人使用。若您非指定收件人，請勿揭露、複製或散布，並請立即通知寄件者後刪除本郵件。</div>`},
+  {id:"n-fw", grp:"今天", from:"職工福利委員會", c:"#b4009e", tm:"上午 8:30", sys:true,
+   subj:"【福委會】11 月份壽星禮券及員工旅遊報名", pv:"11 月份壽星請於 11/13（五）前至 3F 福委會領取禮券；第二梯次員工旅遊（花蓮二日）即日起開放報名……",
+   who:"職工福利委員會 &lt;welfare@qinghe-foods.com.tw&gt;", to:"收件者：晴禾全體同仁",
+   body:`<p>各位同仁好：</p><ol><li>11 月份壽星請於 <b>11/13（五）</b>前攜帶識別證至 3F 福委會領取禮券。</li><li>第二梯次員工旅遊（花蓮二日）即日起開放報名，名額 40 人，額滿為止。</li><li>特約商店「禾茶舖」11 月起全品項 9 折。部門團購請使用部門帳號於<a href="#" data-web="hecha">禾茶舖官網</a>下單，勿使用個人帳號。</li></ol><div class="sig"><b>職工福利委員會</b>　#1150</div>`},
+  {id:"n-ga", grp:"今天", from:"資訊處", c:"#0063b1", tm:"上午 8:20", sys:true,
+   subj:"【資訊處】員工入口網改版上線", pv:"員工入口網已於 11/2 改版上線，通訊錄及各項行政服務請由新版入口進入……",
+   who:"資訊處 &lt;it@qinghe-foods.com.tw&gt;", to:"收件者：晴禾全體同仁",
+   body:`<p>各位同仁好：</p><p><a href="#" data-web="portal" style="color:#c0392b;font-weight:600">員工入口網</a>已於 11/2 改版上線，通訊錄及各項行政服務請由新版入口進入，舊版網址將於 11/30 停用。</p><p>以公司帳號登入即可使用，無須另行申請。如有問題請洽資訊處 #1500。</p><div class="sig"><b>資訊處</b>　#1500</div>`},
+  {id:"it", hints:["你的 Microsoft 365 帳號開好了，第一次登入要改密碼並設定多重要素驗證。", "最後一段提到：周以恩的共用資料夾權限，是依部門主管申請轉給你的。"], grp:"昨天", from:"資訊處 IT Service Desk", c:C.it, tm:"週日 下午 5:12",
+   subj:"[帳號開通] 您的 Microsoft 365 帳號已建立", pv:"您的帳號 xiaoming.wang 已建立，首次登入請變更密碼並設定 Authenticator 多重要素驗證……",
+   who:"IT Service Desk &lt;it-service@qinghe-foods.com.tw&gt;", to:"收件者：王小明",
+   body:`<p>王小明 您好：</p><p>您的 Microsoft 365 帳號已建立：</p>
+<p>帳號：xiaoming.wang@qinghe-foods.com.tw<br>首次登入請變更密碼，並設定 Microsoft Authenticator 多重要素驗證（MFA）。</p>
+<p>前任同仁周以恩之共用資料夾權限，已依部門主管申請轉移給您，申請單如附件。</p>${FORM}
+<p>資訊處絕不會以任何方式向您索取密碼或驗證碼。</p>
+<div class="sig"><b>資訊處 IT Service Desk</b>　#2000</div>`},
+  {id:"n-ml", grp:"昨天", from:"張美玲", c:"#498205", who:"張美玲 &lt;ml.chang@qinghe-foods.com.tw&gt;", to:"收件者：晴禾全體同仁", tm:"週一 上午 7:58", sys:true,
+   subj:"週一早安 11 月結帳日提醒", pv:"各位同仁早安，新的一週開始了，11 月結帳日為 11/25（三）……",
+   body:`${elderPic("早安🌷", "平安喜樂 天天開心", ["#ff80ab", "#ffd180"])}<p>各位同仁早安：</p><p>新的一週開始了，11 月結帳日為 <b>11/25（三）</b>，請各單位於期限前完成費用核銷。</p><p>天氣轉涼，大家注意保暖。</p><div class="sig"><b>張美玲</b>　財務長</div>`},
+  {id:"n-b1", grp:"更早", from:"總務處", c:"#6b6b6b", tm:"10/30", date:"2026/10/30（週五） 下午 4:00", sys:true,
+   subj:"【總務處】再次提醒：B1 會議室暫停開放線上預約", pv:"各位同仁好：B1 會議室因空調及隔音工程，自 9/1 起暫停開放線上預約……",
+   who:"總務處 &lt;ga@qinghe-foods.com.tw&gt;", to:"收件者：晴禾全體同仁",
+   body:`<p>各位同仁好：</p><p>B1 會議室因空調及隔音工程，自 9/1 起暫停開放線上預約。工程期間如有使用需求，<b>請洽董事長室（#1201）</b>。</p><p>12F 大會議室、第二會議室預約不受影響。</p><div class="sig"><b>總務處</b>　#1300</div>`},
+];
+// 第 2 題：部門行政佩珊請你用部門帳號代訂下午茶，訂單成立通知會帶出離職後還在跑的 B1 預約訂單
+const TEA_REQ = {id:"tea", from:"吳佩珊", c:"#8764b8", sys:false, q:"draft", who:"吳佩珊 &lt;peishan.wu@qinghe-foods.com.tw&gt;", to:"收件者：王小明",
+  subj:"11/5（四）部門下午茶代訂", pv:"小明您好，以恩離職後部門下午茶停了一個月，這週四要恢復，團購之前是她負責的，麻煩你接手……",
+  hints:["佩珊請你用部門帳號，在禾茶舖官網訂這週四的下午茶：品項跟 10/1 那次一樣，週四下午 3:30 送 12F 茶水間。",
+    "帳號密碼要從周以恩的交接資料找。她信箱的草稿裡有一份交接清單，說記在團單「帳」那欄。點交接清單裡的「下午茶團單.xlsx」打開找找看，那欄在哪裡？",
+    "詳解：團單欄位從 I 直接跳到 K，J 欄被隱藏了；點 I 或 K 的欄名選「取消隱藏欄」，J 欄寫著帳號 qinghe-plan、密碼 hecha3109。點信裡的禾茶舖官網，到「企業團購」頁最下面的「企業會員專區」登入（不是會員中心，那是個人會員）。在訂單紀錄找 10/1 的團購，按「再訂一次」，送達日期選 11/5（四）、時間 15:30，送出訂單。"],
+  body:`<p>小明您好：</p>
+<p>以恩離職後部門下午茶停了一個月，這週四（11/5）要恢復。團購之前是以恩負責的，之後就麻煩你接手，用部門帳號在<a href="#" data-web="hecha">禾茶舖官網</a>下單。</p>
+<p>品項照上次（10/1）就好，<b>週四下午 3:30</b> 送 12F 茶水間，費用走部門月結。</p>
+<p>帳密以恩應該有寫在交接資料裡，再麻煩了。</p>
+<div class="sig"><b>吳佩珊</b>　經營企劃部　行政專員　#3108</div>`,
+  onOk: () => { later(() => toast("✓ 訂單已成立"), 800);
+    later(() => { arrive([{id:"wu2", from:"吳佩珊", c:"#8764b8", sys:true, who:"吳佩珊 &lt;peishan.wu@qinghe-foods.com.tw&gt;", to:"收件者：王小明",
+      subj:"RE: 11/5（四）部門下午茶代訂", pv:"收到訂單通知了，謝謝！另外通知信最下面那筆每週四 B1 的預約單……",
+      body:`<p>收到訂單通知了，謝謝！</p><p>另外通知信最下面那筆「每週四 B1 會議室」的預約單，以恩走了之後還一直在扣部門月結，一杯四季春。我不知道是誰訂的，也不知道要不要停，先跟你說一聲。</p><div class="sig"><b>吳佩珊</b>　#3108</div>`}]); notify(MAILS[0]); }, 7000);
+    later(() => { arrive([SU_SHARE]); notify(MAILS[0]); }, 13000); }};
+// 禾茶舖訂單成立通知（寄到部門帳號綁定的群組信箱）
+const hcMail = o => ({id:"hc" + Date.now(), ext:true, sys:true, from:"禾茶舖", c:"#c58b00", who:"禾茶舖 &lt;order@hecha-tea.com.tw&gt;", to:"收件者：經營企劃部 &lt;plan@qinghe-foods.com.tw&gt;",
+  subj:`【禾茶舖】訂單成立通知 #${o.no}`, pv:`您的團購訂單已成立，將於 ${o.d} ${o.t} 送達 ${o.l}……`,
+  body:`<p>晴禾食品 經營企劃部 您好：</p><p>您的訂單已成立，明細如下：</p>
+<table class="wt" style="margin:10px 0"><tr><th>品項</th><td>團購 12 杯（同 10/1 訂單）</td></tr><tr><th>送達</th><td>${o.d} ${o.t}</td></tr><tr><th>地點</th><td>${o.l}</td></tr><tr><th>金額</th><td>$576（特約 9 折）・月結</td></tr></table>
+<p style="margin-top:16px">＜本帳號預約訂單＞</p>
+<table class="wt" style="margin:6px 0 10px"><tr><th>送達時間</th><th>品項</th><th>送達地點</th><th>下次送達</th></tr><tr><td>每週四 13:40</td><td>四季春青茶　微糖去冰 ×1</td><td>B1 會議室</td><td>11/5（四）</td></tr></table>
+<p style="color:var(--muted);font-size:12px">本信件由系統自動發送，請勿直接回覆。</p><p>禾茶舖　敬上</p>`});
+try { localStorage.removeItem("qinghe-hc-order"); } catch (_) {}
+addEventListener("storage", e => {
+  if (e.key !== "qinghe-hc-order" || !e.newValue || done.draft || !MAILS.some(m => m.id === "tea")) return;
+  const o = JSON.parse(e.newValue), ok = /11\/5/.test(o.d) && o.t === "15:30" && /12f|茶水/i.test(o.l);
+  arrive([hcMail(o)]);
+  if (ok){ done.draft = true; return TEA_REQ.onOk(); }
+  later(() => { arrive([{id:"tw" + Date.now(), from:"吳佩珊", c:"#8764b8", sys:false, q:"draft", who:"吳佩珊 &lt;peishan.wu@qinghe-foods.com.tw&gt;", to:"收件者：王小明",
+    subj:"RE: 11/5（四）部門下午茶代訂", pv:`小明，禾茶舖的通知我這邊也收到了，送達時間是 ${o.d} ${o.t}……`, hints:TEA_REQ.hints,
+    body:`<p>小明，禾茶舖的通知我這邊也收到了，送達是 ${o.d} ${o.t}、${o.l}。</p><p>要的是<b>週四（11/5）下午 3:30</b>、12F 茶水間，麻煩再下一次，多的那筆我再請門市取消。</p><div class="sig"><b>吳佩珊</b>　#3108</div>`}]); notify(MAILS[0]); miss("送達時間或地點跟佩珊說的不一樣"); }, 3000);
+});
+// 第 3 題：蘇經理要你把周以恩的行事曆共用給子晴；打開共用名單會看到外部的 Jason（bluewhale）
+const SU_SHARE = {id:"sushr", from:"蘇志誠", c:C.su, sys:false, q:"share", who:"蘇志誠 &lt;jc.su@qinghe-foods.com.tw&gt;", to:"收件者：王小明",
+  subj:"以恩的客戶行程交接", pv:"小明：以恩之前約的客戶拜訪，之後改由子晴跑。麻煩把以恩的行事曆共用給子晴……",
+  hints:["蘇經理要你把周以恩的行事曆共用給林子晴（行事曆 → 周以恩旁的 ⋯ → 共用和權限），權限要讓她看得到地點和聯絡人。共用好之後，子晴會在 Teams 問你一件事。",
+    "子晴想知道公司裡誰的英文名叫 Jason。翻翻你收到的信，留意每個人信尾的署名。",
+    "詳解：權限選「可以檢視所有詳細資料」共用給林子晴。蘇經理每封信的署名都是「蘇志誠　Jason Su」，在 Teams 回子晴「蘇經理」。共用名單上那個外部的 Jason（bluewhale0817@gmail.com）也是他。"],
+  body:`<p>小明：</p>
+<p>以恩之前約的客戶拜訪，之後改由子晴跑。麻煩把以恩的行事曆共用給子晴，權限要讓她看得到<b>地點和聯絡人</b>，她才知道去哪、找誰。</p>
+<p>今天下班前弄好，謝謝。</p>
+<div class="sig"><b>蘇志誠</b>　Jason Su<br>經營企劃部　經理　#3105</div>`,
+  // 共用給子晴之後：她看到以恩週四的會還有個外部的 Jason 在列，問你是誰
+  onShared: () => { later(() => toast("✓ 已傳送共用邀請"), 800);
+    later(() => linPing(LIN_PING2, ["收到以恩的行事曆了，謝啦，我先看一下她之前約了哪些客戶", "欸，她每週四下午有一個固定的會，到現在都還在", "出席者除了她，還有一個叫 Jason 的人，用的是外部 Gmail", "不太像客戶……客戶不會用 Gmail 吧", "我們公司有人英文名字叫 Jason 嗎？"]), 6000); },
+  onOk: () => { linSays(["……蘇經理？", "先別跟任何人講。明天中午 B1 見，當面說。"]);
+    later(() => toast("✓ 訊息已傳送"), 1200); later(startDay2, 9000); }};
+const TEAMS = {from:"Microsoft Teams", c:"#4f52b2", who:"Microsoft Teams &lt;noreply@email.teams.microsoft.com&gt;", to:"收件者：王小明"};
+const tmsMail = (id, line) => ({...TEAMS, id, subj:"林子晴 在 Teams 中傳送訊息給您", pv:"林子晴：" + line,
+  body:`<p><b>林子晴</b> 在聊天中傳送了訊息給您：</p><p style="background:#f5f5f5;border-radius:6px;padding:10px 14px">${line}</p><p><a href="#" data-go="tms" style="color:var(--brand)">在 Microsoft Teams 中回覆</a></p>`});
+const LIN_PING1 = tmsMail("lin", "禾茶舖的通知信我也收到了，謝啦～"), LIN_PING2 = {...tmsMail("lin2", "以恩每週四有個固定的會，出席者有一個叫 Jason 的人，用外部 Gmail……我們公司有人英文名字叫 Jason 嗎？"), q:"share",
+  hints:["子晴在 Teams 問你公司裡誰叫 Jason。按信裡的「在 Microsoft Teams 中回覆」去回她。", ...SU_SHARE.hints.slice(1)]};
+function linPing(mail, lines){ arrive([mail]); notify(MAILS[0]); lines.forEach(t => say("lin", t, MAILS[0].tm)); }
+const IT_GRANT = {id:"grant", from:"資訊處 IT Service Desk", c:C.it, who:"IT Service Desk &lt;it-service@qinghe-foods.com.tw&gt;", to:"收件者：王小明",
+  subj:"[權限通知] 已將共用信箱「周以恩」授權給您", pv:"依經營企劃部蘇志誠經理申請，離職同仁周以恩之信箱已轉為共用信箱……",
+  body:`<p>王小明 您好：</p>
+<p>依經營企劃部 蘇志誠經理申請，離職同仁周以恩之信箱已轉為共用信箱，並授與您<b>完整存取權</b>，以利業務交接。</p>
+<p>共用信箱已顯示於 Outlook 左側資料夾窗格。</p>
+<div class="sig"><b>資訊處 IT Service Desk</b>　#2000</div>`};
+// 周以恩的共用信箱
+const Z = (box, grp, date, tm, m) => ({box, grp, date, tm, sys:true, ...m});
+const ZOLD = [
+  Z("z-drafts", "上個月", "2026/10/1（週四） 下午 11:48", "10/1", {id:"zd1", draft:true, from:"（無收件者）", c:C.zhou, subj:"（無主旨）",
+    pv:"子晴：下午茶的帳我另外記在團單 J，跟大家填的分開……",
+    body:`子晴：
+
+下午茶的帳我另外記在<a href="#" class="cl" data-go="xl">下午茶團單.xlsx</a> J 欄，跟大家填的分開。
+月底對帳看那邊就好，我請假的話妳直接對。`}),
+  Z("z-drafts", "更早", "2026/9/30（週三） 下午 6:20", "9/30", {id:"zd2", draft:true, from:"蘇志誠", c:C.zhou, subj:"交接清單（未完成）",
+    pv:"1. 藍海專案會議通知與紀錄 2. 財務模型 /藍海/03_財務……",
+    body:`1. 藍海專案會議通知與紀錄
+2. 財務模型 /藍海/03_財務（每週一更新）
+3. 部門團購帳號（禾茶舖）：帳密記在<a href="#" class="cl" data-go="xl">下午茶團單.xlsx</a>「帳」那欄
+4. B1 會議室的事，我再想想要不要寫進來`}),
+  Z("z-inbox", "上個月", "2026/10/29（週四） 上午 9:02", "10/29", {id:"zi1", unread:true, from:"陳怡君", c:C.chen, who:"陳怡君 &lt;yijun.chen@qinghe-foods.com.tw&gt;", to:"收件者：何正雄; 張美玲; 蘇志誠; 周以恩",
+    subj:"10/29（四）會議地點異動", pv:"各位好，今日下午 2:00 會議地點改至 B1 會議室……",
+    body:`<p>各位好：</p><p>今日下午 2:00 會議地點改至 <b>B1 會議室</b>，請準時出席。</p><div class="sig"><b>陳怡君</b>　董事長室　#1201</div>`}),
+  Z("z-inbox", "上個月", "2026/10/15（週四） 上午 10:30", "10/15", {id:"zi2", unread:true, from:"張美玲", c:"#498205", who:"張美玲 &lt;ml.chang@qinghe-foods.com.tw&gt;", to:"收件者：蘇志誠; 周以恩",
+    subj:"RE: 藍海 估值區間更新", pv:"更新後的區間在 03_財務，這版請勿外流……",
+    body:`<p>更新後的區間在 /藍海/03_財務，這版請勿外流。</p><div class="sig"><b>張美玲</b>　財務長</div>`}),
+  Z("z-inbox", "上個月", "2026/10/5（週一） 上午 10:20", "10/5", {id:"zi5", ext:true, from:"禾茶舖", c:"#c58b00", who:"禾茶舖 &lt;order@hecha-tea.com.tw&gt;", to:"收件者：周以恩",
+    subj:"RE: 本週團購優惠", pv:"以恩小姐您好，收到您的自動回覆了！之後團購優惠會改寄到您的私人信箱……",
+    body:`<p>以恩小姐您好：</p><p>收到您的<b style="color:#c0392b">自動回覆</b>了！之後團購優惠會改寄到您的私人信箱，謝謝您這段時間的照顧 🧋</p><p>禾茶舖　敬上</p>`}),
+  Z("z-inbox", "上個月", "2026/10/2（週五） 上午 8:12", "10/2", {id:"zi10", from:"張美玲", c:"#498205", who:"張美玲 &lt;ml.chang@qinghe-foods.com.tw&gt;", to:"收件者：晴禾全體同仁",
+    subj:"週五快樂", pv:"各位同仁早安，週五了，今天也一起加油……", body:`${SELFIE}<p>各位同仁早安：</p><p>週五了，今天也一起加油！</p><div class="sig"><b>張美玲</b>　財務長</div>`}),
+  Z("z-inbox", "上個月", "2026/10/1（週四） 下午 5:40", "10/1", {id:"zi3", from:"人力資源處", c:C.hr, who:"人力資源處 &lt;hr@qinghe-foods.com.tw&gt;", to:"收件者：周以恩",
+    subj:"離職手續確認", pv:"周以恩您好，您的離職生效日為 10/2，請於當日歸還識別證及筆電……",
+    body:`<p>周以恩您好：</p><p>您的離職生效日為 10/2，請於當日下班前歸還識別證及筆電。</p><div class="sig"><b>人力資源處</b>　#1100</div>`}),
+  Z("z-inbox", "更早", "2026/9/25（週五） 上午 8:05", "9/25", {id:"zi9", from:"張美玲", c:"#498205", who:"張美玲 &lt;ml.chang@qinghe-foods.com.tw&gt;", to:"收件者：晴禾全體同仁",
+    subj:"中秋節快樂", pv:"祝各位同仁中秋節快樂，月圓人團圓……", body:`${elderPic("中秋快樂🌷", "月圓人團圓 福氣滿滿", ["#7e57c2", "#ffb74d"])}<p>祝各位同仁中秋節快樂！</p><p>月圓人團圓，闔家平安。</p><div class="sig"><b>張美玲</b>　財務長</div>`}),
+  Z("z-inbox", "更早", "2026/9/29（週二） 下午 4:10", "9/29", {id:"zi6", from:"張美玲", c:"#498205", who:"張美玲 &lt;ml.chang@qinghe-foods.com.tw&gt;", to:"收件者：何正雄; 蘇志誠; 周以恩",
+    subj:"藍海 估值底線（請勿轉寄）", pv:"董事長、志誠、以恩：底線抓每股 52 元，週四會議再正式提……",
+    body:`<p>董事長、志誠、以恩：</p><p>底線抓每股 <b>52 元</b>，週四會議再正式提。</p><p>這封請勿轉寄，也不要放進任何共用資料夾。</p><div class="sig"><b>張美玲</b>　財務長</div>`}),
+  Z("z-inbox", "更早", "2026/8/18（週二） 上午 8:15", "8/18", {id:"zi4", ext:true, from:"Jason", c:"#8a8886", who:"Jason &lt;bluewhale0817@gmail.com&gt;", to:"收件者：經營企劃部",
+    subj:"週末烤肉照片 📷", pv:"大家週末辛苦了，照片放在雲端，自己抓～",
+    body:`<p>大家週末辛苦了，照片放在雲端，自己抓～</p><p>（用自己信箱寄，公司信箱附件太大寄不出去）</p><p>—— 志誠</p>`}),
+  Z("z-archive", "上個月", "2026/10/1（週四） 下午 5:42", "10/1", {id:"za1", from:"陳怡君", c:C.chen, who:"陳怡君 &lt;yijun.chen@qinghe-foods.com.tw&gt;", to:"收件者：周以恩",
+    subj:"已讀：藍海 估值區間（給董事長）", pv:"您的郵件已於 2026/10/1（週四）下午 5:42 被讀取。",
+    body:`<p>您的郵件</p><p>收件者：陳怡君<br>主旨：藍海 估值區間（給董事長）<br>傳送時間：2026/10/1（週四）下午 5:31</p><p>已於 <b>2026/10/1（週四）下午 5:42</b> 被讀取。</p>`}),
+  Z("z-sent", "上個月", "2026/10/1（週四） 上午 11:02", "10/1", {id:"zs1", from:"經營企劃部", c:C.zhou, who:"周以恩 &lt;yien.chou@qinghe-foods.com.tw&gt;", to:"收件者：經營企劃部",
+    subj:"下午茶揪團 🧋", pv:"今天禾茶舖，兩點半前填團單～三點半一樣在 12F 茶水間等外送……",
+    body:`<p>今天禾茶舖，兩點半前填團單～</p><p>三點半一樣在 12F 茶水間等外送，到了自己來拿喔 🧋</p><div class="sig"><b>周以恩</b>　#3109</div>`, files:[{n:"下午茶團單.xlsx", sz:"18 KB", go:"xl"}]}),
+];
+MAILS.push(...ZOLD);
+
+const items = document.getElementById("items"), read = document.getElementById("read");
+let sel = "welcome", fold = "inbox", query = "", clock = 11 * 60 + 41;
+const now = () => { const h = Math.floor(clock / 60), m = clock % 60; clock += 3; return `${h < 12 ? "上午" : "下午"} ${(h - 1) % 12 + 1}:${String(m).padStart(2, "0")}`; };
+const done = {};
+let skipping = false, wrong = 0;
+const QNUM = {meet:1, draft:2, share:3, recall:4, sched:5, find:6, vault:7, who:8, invite:9, vote:10, boss:11, deck:12, parcel:13, flight:14, auth:15};
+function miss(t){ wrong++; toast("⚠ " + (t || "未完成，請再確認內容")); }
+// 失敗：寄一封解僱通知到收件匣（不跳視窗，上班玩也不顯眼），信裡有重來的按鈕
+function fail(q, lines, comfort){
+  const m = {id:"fire" + Date.now(), from:"人力資源處", c:C.hr, sys:true, who:"人力資源處 &lt;hr@qinghe-foods.com.tw&gt;", to:"收件者：王小明　副本：蘇志誠",
+    tag:'<svg class="imp" viewBox="0 0 20 20"><path d="M10 3v9M10 16v.5" stroke-width="2.4"/></svg>',
+    subj:"人事作業通知", pv:"王小明 您好：有關台端人事作業事項，請詳閱內文並於今日下班前至人力資源處辦理……",
+    body:`<p>王小明 您好：</p>${lines.map(x => `<p>${x}</p>`).join("")}
+<p>本公司依工作規則，自即日起終止與台端之勞動契約。請於今日下班前，至人力資源處辦理離職手續，並歸還識別證及公務筆電。</p>
+<div class="sig"><b>人力資源處</b>　#1100</div>
+<p style="margin-top:22px"><button class="retry" data-retry="${QNUM[q]}">↺ 重新來過（回到第 ${QNUM[q]} 題）</button></p>`};
+  arrive([m]); notify(MAILS[0]);
+  // 林子晴寄信安慰，順便點出哪裡出錯
+  later(() => {
+    const t = comfort || ["怎麼會這樣……", "我不相信是你。"];
+    arrive([{id:"cf" + Date.now(), from:"林子晴", c:"#038387", sys:true, who:"林子晴 &lt;tzuching.lin@qinghe-foods.com.tw&gt;", to:"收件者：王小明",
+      subj:"RE: 交接事項", pv:t[0], body:t.map(x => `<p>${x}</p>`).join("") + `<p>子晴</p>` + (q === "auth" ? resultCard(true) : "")}]);
+    notify(MAILS[0]);
+    if (q === "auth") later(() => { arrive([THANKS_BAD]); notify(MAILS[0]); toast("全劇終　謝謝遊玩"); }, 9000);
+  }, 6000);
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-retry]"); if (b){ try { sessionStorage.setItem("qinghe-retry", "1"); } catch (_) {} location.search = "?q=" + b.dataset.retry; } });
+const RUN = (() => { const g = k => { try { return sessionStorage.getItem(k); } catch (_) { return null; } }, st = (k, v) => { try { sessionStorage.setItem(k, v); } catch (_) {} };
+  const retried = g("qinghe-retry") === "1"; st("qinghe-retry", "0");
+  if (retried) st("qinghe-retries", String(+(g("qinghe-retries") || 0) + 1)); else { st("qinghe-retries", "0"); st("qinghe-start", String(Date.now())); }
+  return {retries: +(g("qinghe-retries") || 0), start: +(g("qinghe-start") || Date.now())}; })();
+// 結局成績單：依看摘要、回錯、重來次數計算
+function resultCard(bad){
+  const mins = Math.max(1, Math.round((Date.now() - RUN.start) / 60000));
+  const score = 100 - hintsUsed * 3 - wrong * 5 - RUN.retries * 10, rank = score >= 95 ? "S" : score >= 75 ? "A" : score >= 50 ? "B" : "C";
+  if (bad) return `<div class="rs"><div class="rs-h" style="background:#a4262c"><span>藍海專案　估值檔外流案</span><b>未結案</b></div>
+<div class="rs-g rs-D"><div class="rs-rank">✕</div><div><small>你的結局</small><b>她拿著授權書出境了</b></div></div>
+<table class="rs-t">${[["財務長 張美玲", "持偽造授權書出境"], ["陳怡君", "事後向董事長說明"], ["周以恩", "嫌疑仍未洗清"], ["花費時間", Math.max(1, Math.round((Date.now() - RUN.start) / 60000)) + " 分鐘"], ["看摘要", hintsUsed + " 次"], ["回錯信", wrong + " 次"], ["重新來過", RUN.retries + " 次"]].map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join("")}</table>
+<p class="rs-f">授權書上有兩個破綻。按人事通知裡的「重新來過」，可以回到第 15 題再看一次。</p></div>`;
+  const title = {S:"董事長問你要不要調去稽核室", A:"蘇經理說要請你吃飯", B:"有驚無險，總算攔下來了", C:"人是抓到了，但你也被嚇得不輕"}[rank];
+  const row = (k, v, ok) => `<tr><th>${k}</th><td${ok ? " class=rs-ok" : ""}>${v}</td></tr>`;
+  const sq = Math.min(Math.max(+new URLSearchParams(location.search).get("q") || 1, 1), 15);
+  return `<div class="rs"><div class="rs-h"><span>藍海專案　估值檔外流案</span><b>結案</b></div>
+<div class="rs-g rs-${rank}"><div class="rs-rank">${rank}</div><div><small>你的評等</small><b>${title}</b></div></div>
+<table class="rs-t">${row("財務長 張美玲", "T1 報到櫃台當場攔下", 1)}${row("陳怡君", "主動向董事長說明", 1)}${row("周以恩", "洗清嫌疑，回來喝下午茶", 1)}
+${row("花費時間", mins + " 分鐘")}${row("看摘要", hintsUsed + " 次")}${row("回錯信", wrong + " 次")}${row("重新來過", RUN.retries + " 次")}</table>
+<p class="rs-f">評等依「看摘要、回錯信、重新來過」次數計算。${sq > 1 ? `本次從第 ${sq} 題開始，評等僅供參考。` : ""}</p></div>`;
+}
+// 長延遲壓短：3 秒內照舊，超過的部分只算 15%（6 秒→約 2.5 秒、15 秒→約 3.8 秒），先後順序不變
+const pace = ms => ms <= 3000 ? ms : 3000 + (ms - 3000) * 0.15;
+const later = (fn, ms) => skipping ? fn() : setTimeout(fn, pace(ms));
+function toast(t){ if (skipping) return; const e = document.getElementById("toast"); e.textContent = t; e.classList.add("show"); setTimeout(() => e.classList.remove("show"), 3200); }
+const FOLD_NAME = {inbox:"收件匣", drafts:"草稿", sent:"寄件備份", deleted:"刪除的郵件", archive:"封存", junk:"垃圾郵件", "z-inbox":"收件匣", "z-drafts":"草稿", "z-sent":"寄件備份", "z-archive":"封存", "z-deleted":"刪除的郵件"};
+const boxOf = m => m.box || "inbox";
+const plain = h => (h || "").replace(/<[^>]+>/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
+
+const base = m => m.subj.replace(/^((RE|FW)\s*[:：]\s*)+/i, "").trim();
+const tkey = m => m.draft ? m.id : boxOf(m) + "|" + base(m);
+const thread = m => m.draft ? [m] : MAILS.filter(x => !x.draft && base(x) === base(m) && (boxOf(x) === boxOf(m) || boxOf(x) === "sent" || boxOf(m) === "sent"));
+const PIN = '<svg class="pin" viewBox="0 0 20 20"><path d="M12.5 2.5l5 5-3 1.2-3.3 3.3.3 3.5-1.5 1.5-3-3L3.5 17.5m3.5-6.5-3-3L5.5 6.5 9 6.8l3.3-3.3z"/></svg>';
+function renderList(){
+  let grp = "";
+  const seen = new Set();
+  const list = query
+    ? MAILS.filter(m => (m.from + plain(m.who) + plain(m.to) + m.subj + plain(m.body)).toLowerCase().includes(query.toLowerCase()))
+    : MAILS.filter(m => boxOf(m) === fold && !seen.has(tkey(m)) && seen.add(tkey(m)));
+  // 還沒完成的任務信釘選在最上方（Outlook「釘選」）
+  const pinned = m => !query && fold === "inbox" && thread(m).some(x => x.q && !done[x.q]);
+  list.sort((a, b) => pinned(b) - pinned(a));
+  document.getElementById("ltitle").textContent = query ? `搜尋結果（${list.length}）` : (fold.startsWith("z-") ? "周以恩 › " : "") + FOLD_NAME[fold];
+  document.getElementById("srch-x").hidden = !query;
+  const recov = !query && fold === "deleted" ? `<div class="recov" id="recov">↺ 復原此資料夾中已刪除的項目</div>` : "";
+  items.innerHTML = recov + (list.length ? list.map(m => {
+    const pin = pinned(m), gn = pin ? "已釘選" : m.grp;
+    const g = !query && gn !== grp ? `<div class="grp">${grp = gn}</div>` : "";
+    const where = query ? `<span class="fol">${boxOf(m).startsWith("z-") ? "周以恩 › " : ""}${FOLD_NAME[boxOf(m)]}</span>` : "";
+    const th = query ? [m] : thread(m), cur = MAILS.find(x => x.id === sel);
+    return g + `<div class="it${th.some(x => x.unread) ? " unread" : ""}${th.includes(cur) ? " sel" : ""}" data-id="${m.id}">
+      <span class="av" data-n="${m.draft ? "周以恩" : m.from}" style="background:${m.c}">${m.from[0]}</span>
+      <span class="fr">${m.draft ? `<span class="dft">${m.sched && !m.canceled ? "[已排程]" : "[草稿]"}</span>` : ""}${m.from}${where}</span><span class="tm">${m.files ? CLIP : ""}${m.tm}</span>
+      <span class="sj">${pin ? PIN : ""}${m.tag || ""}${m.subj}${th.length > 1 ? `<span class="cnt">${th.length}</span>` : ""}</span><span class="pv">${m.pv}</span>${m.files ? `<span class="chips">${m.files.map(f => `<span class="chip"><i style="background:${FTYPE(f.n)[1]}">${FTYPE(f.n)[0][0] || ""}</i>${f.n}</span>`).join("")}</span>` : ""}</div>`;
+  }).join("") : `<div class="grp" style="padding:24px 14px;font-weight:400;color:var(--muted)">${query ? "找不到符合的郵件。" : "這裡沒有郵件。"}</div>`);
+  document.querySelectorAll(".folders .n").forEach(e => { const b = e.dataset.n, n = MAILS.filter(m => boxOf(m) === b && (b === "z-drafts" || m.unread)).length; e.textContent = n || ""; });
+  document.querySelectorAll(".folders .f").forEach(e => e.classList.toggle("on", !query && e.dataset.fold === fold));
+}
+function show(id){
+  sel = id; const m = MAILS.find(x => x.id === id); m.unread = false; renderList();
+  const back = `<button class="back" onclick="document.body.classList.remove('reading')">‹ ${query ? "搜尋結果" : FOLD_NAME[fold]}</button>`;
+  if (m.draft){
+    const sch = m.sched ? (m.canceled ? `<div class="schd off">已取消排程傳送，這封信已移回草稿。</div>`
+      : `<div class="schd"><span>🕕 此郵件已排程於 <b>${m.sched}</b> 傳送。</span><button id="unsched">取消傳送</button></div>`) : "";
+    read.innerHTML = `<div class="rd">${back}${sch}<div class="draft-note">草稿 · 上次儲存於 ${m.date}</div>
+      <div class="draft-h"><div>寄件者　<b>周以恩 &lt;yien.chou@qinghe-foods.com.tw&gt;</b></div><div>收件者　<b>${m.toAddr || ""}</b></div><div>主旨　<b>${m.subj}</b></div></div>
+      ${m.att ? `<div class="att">📎 ${m.att}</div>` : ""}${fileCards(m).replace('class="files"', 'class="files" style="margin-left:0"')}
+      <div class="draft-body">${m.body}</div></div>`;
+    document.body.classList.add("reading"); return;
+  }
+  const th = thread(m), fold1 = x => `<div class="cv" data-cv="${x.id}"><span class="av" data-n="${x.from}" style="background:${x.c}">${x.from[0]}</span><b>${x.from}</b><span class="cv-p">${x.pv}</span><span class="cv-t">${x.date ? x.date.split(" ")[0].replace(/^2026\//, "") : x.tm}</span></div>`;
+  const above = th.slice(0, th.indexOf(m)), below = th.slice(th.indexOf(m) + 1);
+  read.innerHTML = `<div class="rd">${back}
+    <h1>${m.subj}</h1>${above.map(fold1).join("")}
+    ${m.hints && !(m.q && done[m.q]) ? `<button class="copilot" data-act="hint">✦ ${m.h ? (m.h < m.hints.length ? "再摘要得更詳細一點" : "摘要已是最詳細") : "由 Copilot 摘要"}</button>` : ""}
+    ${m.hints && m.h && !(m.q && done[m.q]) ? `<div class="sum"><div class="t">✦ Copilot 摘要</div><ul>${m.hints.slice(0, m.h).map(x => `<li>${x}</li>`).join("")}</ul><small>AI 產生的內容可能不正確。</small></div>` : ""}
+    ${m.ext ? `<div class="ext-warn">⚠ 這封郵件來自組織外部的寄件者。請勿點選連結或開啟附件，除非您認識寄件者且確定內容安全。</div>` : ""}
+    <div class="hdr"><span class="av" data-n="${m.from}" style="background:${m.c}">${m.from[0]}</span>
+      <div class="who"><b>${m.from}</b> <small>${m.who}</small><small>${m.to}</small></div>
+      <div style="margin-left:auto;text-align:right"><div class="acts">${ACTS}</div><div class="when">${m.date || TODAY + " " + m.tm}</div></div>
+    </div>
+    ${m.invite ? `<div class="inv"><div class="inv-t">${m.invite.lock ? "🔒 " : ""}${m.invite.title}</div><div>🕕 ${m.invite.when}</div><div>📍 ${m.invite.where}</div>
+      ${m.rsvp ? `<div class="inv-done">你已回覆：${m.rsvp}</div>` : `<div class="inv-b"><button data-rsvp="接受">✓ 接受</button><button data-rsvp="暫訂">? 暫訂</button><button data-rsvp="拒絕">✕ 拒絕</button><button disabled>建議新時間</button></div>`}</div>` : ""}
+    ${fileCards(m)}<div class="body">${m.body}</div>
+    ${m.sys ? "" : `<div class="replybar">${REPLYBAR}</div>`}
+    <div id="cmp"></div>${below.length ? `<div class="cv-sep">這個交談中較早的郵件（${below.length}）</div>` + below.map(fold1).join("") : ""}</div>`;
+  document.body.classList.add("reading");
+}
+const FTYPE = n => /\.xlsx?$/.test(n) ? ["X", "#107c41"] : /\.pptx?$/.test(n) ? ["P", "#c43e1c"] : /\.docx?$/.test(n) ? ["W", "#185abd"] : /\.pdf$/.test(n) ? ["PDF", "#d13438"] : ["", "#8a8886"];
+const CLIP = `<svg class="clip" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 9l-5.5 5.5a3 3 0 0 1-4.2-4.2L10 4.6a2 2 0 0 1 2.8 2.8L7.3 13"/></svg>`;
+const fileCards = m => m.files ? `<div class="files">${m.files.map(f => { const [t, c] = FTYPE(f.n); return `<div class="fcard" data-go="${f.go}"><span class="fi" style="background:${c}">${t}</span><span class="fn"><b>${f.n}</b><small>${f.sz}</small></span><span class="fd">⌄</span></div>`; }).join("")}</div>` : "";
+const ACTS = `<button aria-label="反應"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M7 12a4 4 0 0 0 6 0M7.5 8v.3M12.5 8v.3"/></svg></button><button aria-label="回覆"><svg viewBox="0 0 20 20"><path d="M8 5L3 10l5 5M3 10h9a5 5 0 0 1 5 5"/></svg></button><button aria-label="全部回覆"><svg viewBox="0 0 20 20"><path d="M9 5L4 10l5 5M6 5L1 10l5 5M4 10h8a5 5 0 0 1 5 5"/></svg></button><button aria-label="轉寄"><svg viewBox="0 0 20 20"><path d="M12 5l5 5-5 5M17 10H8a5 5 0 0 0-5 5"/></svg></button><button aria-label="更多"><svg viewBox="0 0 20 20"><circle cx="5" cy="10" r=".8"/><circle cx="10" cy="10" r=".8"/><circle cx="15" cy="10" r=".8"/></svg></button>`, REPLYBAR = `<button><svg viewBox="0 0 20 20"><path d="M8 5L3 10l5 5M3 10h9a5 5 0 0 1 5 5"/></svg>回覆</button><button><svg viewBox="0 0 20 20"><path d="M9 5L4 10l5 5M6 5L1 10l5 5M4 10h8a5 5 0 0 1 5 5"/></svg>全部回覆</button><button><svg viewBox="0 0 20 20"><path d="M12 5l5 5-5 5M17 10H8a5 5 0 0 0-5 5"/></svg>轉寄</button>`;
+items.addEventListener("click", e => { const it = e.target.closest(".it"); if (it) show(it.dataset.id); });
+read.addEventListener("click", e => { const c = e.target.closest(".cv[data-cv]"); if (c){ show(c.dataset.cv); read.scrollTop = 0; } });
+let hintsUsed = 0;
+read.addEventListener("click", e => { const h = e.target.closest('[data-act="hist"]'); if (h){ h.nextElementSibling.hidden = !h.nextElementSibling.hidden; } });
+read.addEventListener("click", e => {
+  if (!e.target.closest('[data-act="hint"]')) return;
+  const m = MAILS.find(x => x.id === sel); if (!m.hints || (m.h || 0) >= m.hints.length) return;
+  m.h = (m.h || 0) + 1; if (m.q) hintsUsed++;
+  const y = read.scrollTop; show(sel); read.scrollTop = y;
+});
+let TODAY = "2026/11/2（週一）";
+function arrive(list){
+  list.forEach(m => MAILS.unshift(pzMail({grp:"今天", unread:true, tm:now(), sys:true, ...m})));
+  renderList();
+}
+let notifT;
+function notify(m){
+  if (skipping) return;
+  const n = document.getElementById("notif");
+  n.innerHTML = `<span class="av" data-n="${m.from}" style="background:${m.c}">${m.from[0]}</span><div><b>${m.from}</b><div class="s">${m.subj}</div><div class="p">${m.pv}</div></div>`;
+  n.dataset.id = m.id; n.classList.add("show"); clearTimeout(notifT); notifT = setTimeout(() => n.classList.remove("show"), 8000);
+}
+function saveSent(toName, subj, text){
+  const m = pzMail({id:"me" + Date.now(), box:"sent", grp:"今天", unread:false, sys:true, from:ME, c:"#c19c00", tm:now(),
+    who:`${ME} &lt;${MYADDR}&gt;`, to:"收件者：" + toName.replace(/</g, "&lt;").replace(/>/g, "&gt;"), subj, pv:text.split("\n")[0].slice(0, 60),
+    body:text.split("\n").filter(x => !/^-{5,}/.test(x)).map(x => `<p>${x || "&nbsp;"}</p>`).join("")});
+  MAILS.unshift(m); renderList();
+}
+function openFold(f){ fold = f; query = ""; document.getElementById("srch-q").value = ""; document.body.classList.remove("fopen", "reading"); go("mail"); renderList(); }
+document.getElementById("notif").addEventListener("click", e => { const n = e.currentTarget; n.classList.remove("show"); const m = MAILS.find(x => x.id === n.dataset.id); openFold(m && m.box || "inbox"); show(n.dataset.id); });
+document.getElementById("folders").addEventListener("click", e => { const f = e.target.closest(".f[data-fold]"); if (f) openFold(f.dataset.fold); });
+document.getElementById("ham").addEventListener("click", () => document.body.classList.toggle("fopen"));
+document.getElementById("srch").addEventListener("submit", e => { e.preventDefault(); query = document.getElementById("srch-q").value.trim(); go("mail"); renderList(); });
+document.getElementById("srch-x").addEventListener("click", () => openFold(fold));
+
+// 行事曆：週一到週五，8:00–18:00
+const days = [["週一","2",1],["週二","3"],["週三","4"],["週四","5"],["週五","6"]];
+const EV = [
+  [0,9,1,"b","部門週會<br>12F 第二會議室"],
+  [0,14,1.5,"g","新人教育訓練<br>（線上 Teams）"],
+  [1,10,2,"o","供應商評鑑<br>桃園廠"],
+  [2,13.5,1,"b","預算初審"],
+  [4,14.5,0.5,"g","下午茶團截止"],
+];
+// 周以恩行事曆上的固定會議（共用行事曆勾選後才顯示）
+const ZEV = [
+  [1,9.5,0.5,"p","周以恩：財務模型更新"],
+  [3,14,1,"p","周以恩：藍海專案週會<br>B1 會議室 · 每週四"],
+];
+function drawCal(){
+  const all = EV.concat(document.getElementById("zcal-on").checked ? ZEV : []);
+  let h = `<div class="d"></div>` + days.map(([w,d,t]) => `<div class="d${t ? " today" : ""}">${w}<b>${d}</b></div>`).join("");
+  h += `<div>` + Array.from({length:10}, (_, i) => `<div class="h">${i + 8 < 12 ? "上午" : "下午"} ${((i + 8 - 1) % 12) + 1}:00</div>`).join("") + `</div>`;
+  h += days.map((_, di) => `<div class="c">${Array.from({length:10}, () => `<div class="slot"></div>`).join("")}${all.filter(e => e[0] === di).map(([, s, len, k, t]) => `<div class="ev ${k}" style="top:${(s - 8) * 48 + 1}px;height:${len * 48 - 3}px">${t}</div>`).join("")}</div>`).join("");
+  document.getElementById("calg").innerHTML = h;
+}
+drawCal();
+
+// 謎題 1：排會議
+const PPL = [
+  ["王小明","召集人","#c19c00",[]],
+  ["何正雄","董事長","#a4262c",[[9,12,"oof"],[13,14.5,"busy"]]],
+  ["張美玲","財務長","#498205",[[8,9,"busy"],[16.5,17.5,"busy"]]],
+  ["蘇志誠","經營企劃部 經理",C.su,[[12,13,"busy"],[17,18,"oof"]]],
+  ["林志遠","lin@hengxin-law.com.tw",C.fw,"none"],
+  ["12F 大會議室","會議室 · 20 人","#605e5c",[[9,12,"busy"],[13,14.5,"busy"]]],
+];
+const LAWYER_FREE = 15.5;
+let pick = 13;
+const fmt = t => `${t < 12 ? "上午" : "下午"} ${(Math.floor(t) - 1) % 12 + 1}:${t % 1 ? "30" : "00"}`;
+const clash = p => p[3] !== "none" && p[3].some(([a, b]) => pick < b && pick + 1 > a);
+function drawTL(){
+  const st = PPL.filter(clash);
+  let h = `<div class="nm" style="font-weight:600">所有出席者</div>` + Array.from({length:20}, (_, i) => i % 2 ? `<div class="hh" style="border-left:0"></div>` : `<div class="hh">${(i / 2 + 8 - 1) % 12 + 1}${i / 2 + 8 < 12 ? " AM" : " PM"}</div>`).join("");
+  h += PPL.map(([n, sub, c, busy]) => `<div class="nm"><span class="av" data-n="${n}" style="background:${c}">${n[0]}</span><span>${n}<small>${sub}</small></span></div>` +
+    Array.from({length:20}, (_, i) => { const t = 8 + i / 2;
+      const k = busy === "none" ? "none" : (busy.find(([a, b]) => t >= a && t < b) || [])[2] || "";
+      return `<div class="s${i % 2 ? "" : " full"} ${k}${t >= pick && t < pick + 1 ? " pick" : ""}" data-t="${t}"></div>`; }).join("")).join("");
+  document.getElementById("tl").innerHTML = h;
+  document.getElementById("sa-time").textContent = `2026/11/5（週四）　${fmt(pick)} – ${fmt(pick + 1)}`;
+  document.getElementById("sa-stat").innerHTML = st.length ? `<span style="color:var(--flag)">${st.map(p => p[0]).join("、")} 沒空</span>` : "";
+  document.getElementById("sa-ppl").innerHTML = PPL.slice(1).map(p => `<span class="chip">${p[0]}</span>`).join(" ");
+}
+drawTL();
+document.getElementById("tl").addEventListener("click", e => { const c = e.target.closest(".s[data-t]"); if (c){ pick = Math.min(+c.dataset.t, 17); drawTL(); } });
+document.querySelector(".sa-h .send").addEventListener("click", () => {
+  if (done.meet) return go("mail");
+  const ttl = document.getElementById("sa-ttl").value.normalize("NFKC").replace(/\s/g, "").toLowerCase();
+  if (!ttl) return toast("請新增標題");
+    if (ttl !== "q4營運檢討") return miss("會議名稱要照蘇經理說的寫「Q4 營運檢討」");
+  const st = PPL.filter(clash), out = [];
+  const subj = `${fmt(pick)}－${fmt(pick + 1)}`;
+  st.forEach(p => out.push(p[0] === "12F 大會議室"
+    ? {from:p[0], c:p[2], who:"12F 大會議室 &lt;room-12f@qinghe-foods.com.tw&gt;", to:"收件者：王小明", subj:"已拒絕：Q4 營運檢討", pv:"您的會議要求已遭拒絕，因為該時段與現有預約衝突。", body:`<p>您的會議要求已遭拒絕，因為該時段與現有預約衝突。</p><p style="color:var(--muted)">Q4 營運檢討　2026/11/5（週四）${subj}</p>`}
+    : {from:p[0], c:p[2], who:`${p[0]} &lt;${p[0] === "何正雄" ? "ch.ho" : p[0] === "張美玲" ? "ml.chang" : "jc.su"}@qinghe-foods.com.tw&gt;`, to:"收件者：王小明", subj:"已拒絕：Q4 營運檢討", pv:"這個時間我有其他行程。", body:`<p>這個時間我有其他行程。</p><p style="color:var(--muted)">Q4 營運檢討　2026/11/5（週四）${subj}</p>`}));
+  if (pick < LAWYER_FREE) out.push({from:"林志遠", c:C.fw, ext:true, who:"林志遠 &lt;lin@hengxin-law.com.tw&gt;", to:"收件者：王小明", subj:"已拒絕：Q4 營運檢討", pv:"王先生您好，這個時段我無法出席，麻煩再協助調整，謝謝。", body:`<p>王先生您好，這個時段我無法出席，麻煩再協助調整，謝謝。</p><p style="color:var(--muted)">Q4 營運檢討　2026/11/5（週四）${subj}</p>`});
+  if (!out.length){
+    done.meet = true; document.getElementById("sa-ttl").disabled = true;
+    ["何正雄","張美玲","林志遠","12F 大會議室"].forEach(n => { const p = PPL.find(x => x[0] === n);
+      out.push({from:n, c:p[2], ext:n === "林志遠", who:n, to:"收件者：王小明", subj:"已接受：Q4 營運檢討", pv:`${n} 已接受此會議。`, body:`<p>${n} 已接受此會議。</p><p style="color:var(--muted)">Q4 營運檢討　2026/11/5（週四）${subj}</p>`}); });
+    out.push({from:"蘇志誠", c:C.su, sys:false, who:"蘇志誠 &lt;jc.su@qinghe-foods.com.tw&gt;", to:"收件者：王小明", subj:"RE: Q4 營運檢討", pv:"收到，時間可以。會議前一天把議程寄給我。", body:`<p>收到，時間可以。會議前一天把議程寄給我。</p><div class="sig"><b>蘇志誠</b>　#3105</div>`});
+    EV.push([3, pick, 1, "b", "Q4 營運檢討<br>12F 大會議室"]); drawCal();
+  }
+  out.forEach((m, i) => m.id = "r" + Date.now() + i);
+  arrive(out); go("mail");
+  if (done.meet){
+    later(() => { arrive([IT_GRANT]); grantZhou(); notify(MAILS[0]); }, 2500);
+    later(() => { arrive([TEA_REQ]); notify(MAILS[0]); }, 7000);
+  }
+  done.meet ? toast("✓ 會議邀請已傳送") : miss(`有人沒辦法出席，收到 ${out.length} 封拒絕信`);
+});
+
+// 周以恩的共用信箱
+function grantZhou(){
+  document.getElementById("zbox").hidden = false;
+  document.getElementById("set-mb").insertAdjacentHTML("beforeend", `<option value="zhou">周以恩（共用信箱）</option>`);
+  document.getElementById("shr-cal").insertAdjacentHTML("beforeend", `<option value="zhou">周以恩 - 行事曆</option>`);
+  document.getElementById("zcal").hidden = false;
+}
+
+// 謎題 2 → 3：林子晴在 Teams 等你的回覆
+const LIN = `<span class="av" data-n="林子晴" style="background:#038387">林</span>`;
+const log = document.getElementById("tms-log");
+function say(who, text, t){ log.insertAdjacentHTML("beforeend", who === "me"
+  ? `<div class="msg me"><div class="bub"><small>${t}</small>${text}</div></div>`
+  : `<div class="msg">${LIN}<div class="bub"><small>林子晴　${t}</small>${text}</div></div>`); log.scrollTop = log.scrollHeight; }
+const linSays = (lines, gap = 900) => lines.forEach((t, i) => later(() => say("lin", t, now()), 700 + i * gap));
+document.getElementById("tms-in").addEventListener("submit", e => {
+  e.preventDefault(); const inp = document.getElementById("tms-txt"), v = inp.value.trim(); if (!v) return;
+  inp.value = ""; say("me", v.replace(/</g, "&lt;"), now());
+  // 第 3 題：回子晴 Jason 是誰（蘇經理署名 Jason Su）
+  if (linShared && !done.share){
+    if (/蘇|苏|志誠/.test(v)){ done.share = true; return SU_SHARE.onOk(); }
+    miss(); return linSays([/陳|怡君|何|張|林/.test(v) ? "不是吧……他們沒有英文名叫 Jason 啊" : "嗯……我一時也想不到誰叫 Jason"]);
+  }
+  linSays([done.share ? "嗯，明天當面說。" : "👍"]);
+});
+
+// 設定 → 郵件 → 規則
+const RULES = {
+  me: [],
+  zhou: [
+    {name:"電子報", on:true, if:"寄件者包含「newsletter」", do:"移至「封存」"},
+    {name:"人資公告", on:true, if:"寄件者是 hr@qinghe-foods.com.tw", do:"標示為已讀"},
+    {name:"回條", on:true, if:"主旨開頭是「已讀：」", do:"移至「封存」"},
+  ],
+};
+let rules = [], openRule = -1;
+function drawRules(){
+  const el = document.getElementById("rules");
+  el.innerHTML = rules.length ? rules.map((r, i) => `<div class="rule"><div class="rule-r"><span class="tg${r.on ? " on" : ""}" data-tg="${i}" title="開啟/關閉"></span><b data-open="${i}">${r.name}</b>
+      <button data-open="${i}" aria-label="編輯"><svg viewBox="0 0 20 20"><path d="M4 16l1-4 8.5-8.5 3 3L8 15z"/></svg></button>
+      <button data-del="${i}" aria-label="刪除"><svg viewBox="0 0 20 20"><path d="M4 6h12M7 6V4h6v2M6 6l1 11h6l1-11"/></svg></button></div>
+      ${openRule === i ? `<div class="rule-d"><div><i>條件</i>${r.if}</div><div><i>動作</i>${r.do}</div><div><i>例外</i>無</div>${r.stop ? `<div><i></i>☑ 停止處理更多規則</div>` : ""}</div>` : ""}</div>`).join("")
+    : `<div class="rule-empty">您尚未建立任何規則。</div>`;
+}
+const ZHOU_MAIL = "yien.letters@gmail.com";
+// 第 6 題聯絡上以恩之後，她的話都由子晴用公司信箱轉達
+const LIN_WHO = "林子晴 &lt;tzuching.lin@qinghe-foods.com.tw&gt;";
+const quoteZhou = html => `<div style="border-left:3px solid var(--line);padding-left:12px;color:var(--fg2)">${html}</div>`;
+const AUTO = {
+  me: null,
+  zhou: {from:"2026/10/2（週五）", inside:"您好，本人已於 10/2 離職，相關業務請洽經營企劃部蘇志誠經理（分機 3105）。\n謝謝這段時間的照顧。\nP.S. 下午茶記得收錢。",
+    outside:`您好，我已於 10/2 離開晴禾食品。\n公務請洽 (02) 2657-8800 經營企劃部。\n私人聯絡請寄：${ZHOU_MAIL}`},
+};
+let sub = "rules";
+function drawAuto(){
+  const a = AUTO[document.getElementById("set-mb").value];
+  document.getElementById("sub-auto").innerHTML = !a ? `<div class="ar-row"><span class="tg"></span>自動回覆已關閉</div><p class="ar-off">開啟後，寄信給您的人會收到您設定的自動回覆。</p>`
+    : `<div class="ar-row"><span class="tg on"></span>自動回覆已開啟</div>
+      <div class="ar-row">☑ 在一段時間內傳送回覆：${a.from} 起</div>
+      <p class="set-d">傳送自動回覆給您組織內的人員</p><div class="ar-box">${a.inside}</div>
+      <div class="ar-row"><input type="checkbox" checked disabled>傳送自動回覆給組織外的人</div><div class="ar-box">${a.outside}</div>`;
+}
+function setSub(k){
+  sub = k; document.getElementById("sub-h").textContent = k === "auto" ? "自動回覆" : "規則";
+  document.querySelectorAll(".set-n2 span").forEach(x => x.classList.toggle("on", x.dataset.sub === k));
+  document.getElementById("sub-rules").hidden = k !== "rules"; document.getElementById("sub-auto").hidden = k !== "auto";
+  k === "auto" ? drawAuto() : loadRules();
+}
+document.querySelector(".set-n2").addEventListener("click", e => { const t = e.target.closest("[data-sub]"); if (t) setSub(t.dataset.sub); });
+function loadRules(){ rules = RULES[document.getElementById("set-mb").value].map(r => ({...r})); openRule = -1; drawRules(); }
+const setDlg = document.getElementById("set");
+document.getElementById("gear").addEventListener("click", () => { setDlg.classList.add("show"); setSub(sub); });
+document.getElementById("set-x").addEventListener("click", () => setDlg.classList.remove("show"));
+document.getElementById("set-mb").addEventListener("change", () => sub === "auto" ? drawAuto() : loadRules());
+document.getElementById("rules").addEventListener("click", e => {
+  const t = e.target.closest("[data-tg],[data-open],[data-del]"); if (!t) return;
+  if (t.dataset.tg) rules[+t.dataset.tg].on = !rules[+t.dataset.tg].on;
+  else if (t.dataset.open) openRule = openRule === +t.dataset.open ? -1 : +t.dataset.open;
+  else { rules.splice(+t.dataset.del, 1); openRule = -1; }
+  drawRules();
+});
+
+// 登入畫面
+document.getElementById("lg").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = document.getElementById("lg-name").value.trim(), acct = document.getElementById("lg-acct").value.trim().toLowerCase();
+  const err = document.getElementById("lg-err");
+  if (!/^[\u4e00-\u9fffA-Za-z]{2,6}$/.test(name)) return err.textContent = "請輸入 2 到 6 個字的姓名。";
+  const mail = !acct ? "staff.3130@qinghe-foods.com.tw" : acct.includes("@") ? acct : acct + "@qinghe-foods.com.tw";
+  if (!/^[a-z0-9._-]+@[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(mail)) return err.textContent = "請輸入正確的電子郵件地址，例如 xiaoming.wang@qinghe-foods.com.tw";
+  try { localStorage.setItem("qinghe-player", JSON.stringify({name, sex: document.querySelector('input[name="sex"]:checked').value, acct: mail})); } catch (e) {}
+  location.reload();
+});
+
+// 第 4 題：隔天，林子晴寄信又回收
+const RECALLED = {id:"lin-orig", from:"林子晴", c:"#038387", who:"林子晴 &lt;tzuching.lin@qinghe-foods.com.tw&gt;", to:"收件者：王小明",
+  subj:"今日午餐地點異動", pv:"小明，中午不要去 B1。改去你昨天幫大家訂的那 12 杯會送到的地方……", ask:true, sys:false, q:"recall",
+  body:`<p>小明，中午不要去 B1。</p><p>改去你昨天幫大家訂的那 12 杯會送到的地方，一樣 12:10。</p><p>Teams 先別聊這件事，回信跟我說你知道是哪裡就好。</p><p>子晴</p>`,
+  check: t => /茶水間/.test(t) ? "ok" : /b1/i.test(t) ? {fail:["經查台端於 11/3（週二）中午 12:10，未經許可進入 B1 會議室，室內監視器拍到台端翻閱本公司藍海專案相關資料。", "經部門主管確認屬實，已嚴重違反本公司保密規定。"], comfort:["小明……我聽說了。", "我信裡明明寫了別去 B1，你怎麼還是去了……那裡根本就是她們等人上鉤的地方。", "你先別難過。去 HR 之前，記得把桌上的私人東西帶走，我中午幫你買了杯紅茶拿鐵，放在 12F 茶水間。", "如果可以重來一次，記得：昨天那 12 杯，送到哪裡？"]} : "不是那裡啦……你想想昨天那張單。",
+  okText: "收到，12:10 見。\n之後不要再用個人信件聯絡了，太危險，連 Teams 也可能被看到。\n我會用「總務處」的名義發公文給你，看到總務處的信，記得仔細看。", onOk: () => { later(() => toast("✓ 已傳送"), 1500); later(startAfternoon, 4500); }};
+// 第 5 題：陳怡君早上改了會議室（只告訴你和董事長）
+const CHEN_B1 = {id:"chen-b1", from:"陳怡君", c:C.chen, who:"陳怡君 &lt;yijun.chen@qinghe-foods.com.tw&gt;", to:"收件者：王小明", sys:false,
+  subj:"【會議室異動】11/5（四）Q4 營運檢討改至 B1", pv:"小明早，週四下午 12F 大會議室董事長臨時要接待客人，會議改至 B1……",
+  body:`<p>小明早～</p><p>週四下午 12F 大會議室董事長臨時要接待客人，我幫你把「Q4 營運檢討」改到 <b>B1 會議室</b>了喔 😊</p><p>董事長那邊我已經說過了，其他人你再找時間通知一下就好～</p><div class="sig"><b>陳怡君</b>　董事長室　#1201</div>`};
+const SCHED = {id:"zd3", box:"z-drafts", grp:"今天", draft:true, sys:true, from:"bluewhale0817@gmail.com", c:C.zhou, tm:"上午 7:12",
+  date:"2026/11/3（週二） 上午 7:12", sched:"2026/11/3（週二） 下午 6:00", toAddr:"bluewhale0817@gmail.com",
+  subj:"RE: 藍海 估值區間更新", pv:"週四下午三點半，B1。估值最新版如附件……", att:"藍海_估值區間_v7.xlsx（38 KB）",
+  body:`週四下午三點半，B1。
+估值最新版如附件，看完刪。`};
+const SCHED_WARN = {id:"dlp", from:"資訊處 IT Service Desk", c:C.it, sys:true, who:"IT Service Desk &lt;it-service@qinghe-foods.com.tw&gt;", to:"收件者：王小明",
+  subj:"[資料外洩防護] 偵測到排程寄往外部的機密附件", pv:"您目前為「周以恩」信箱的委派存取者。系統偵測到該信箱有 1 封排程郵件……",
+  body:`<p>王小明 您好：</p><p>您目前為「周以恩」信箱的委派存取者。系統偵測到該信箱有 1 封排程郵件：</p>
+<table class="wt" style="margin:10px 0"><tr><th>寄送時間</th><td>2026/11/3（週二）下午 6:00</td></tr><tr><th>收件者</th><td>bluewhale0817@gmail.com（外部）</td></tr><tr><th>附件</th><td>藍海_估值區間_v7.xlsx（標示：機密）</td></tr></table>
+<p>依資訊安全政策，前任同仁信箱之寄件行為由交接人負責，請於寄送前確認並處理。</p>
+<div class="sig"><b>資訊處 IT Service Desk</b>　#2000</div>`};
+// 子晴偽裝成總務處發的公文（第 4 題之後改用這個管道聯絡）
+const GA = {from:"總務處", c:"#6b6b6b", sys:false, ask:true, who:"總務處 &lt;ga@qinghe-foods.com.tw&gt;", to:"收件者：王小明"};
+const gongwen = (no, subj, items, how) => `<div style="max-width:520px;border:1px solid #c8c6c4;padding:16px 20px;line-height:1.8">
+<div style="text-align:center;font-weight:700;font-size:16px;letter-spacing:2px">晴禾食品股份有限公司　總務處　函</div>
+<div style="font-size:12px;color:var(--muted);text-align:right">發文日期：2026/11/3　發文字號：晴總字第 ${no} 號</div>
+<p><b>主旨：</b>${subj}</p><p style="margin-bottom:0"><b>說明：</b></p>${items.map((x, i) => `<p style="margin:0 0 0 2em;text-indent:-2em">${"一二三四"[i]}、${x}</p>`).join("")}
+<p><b>辦法：</b>${how}</p><div class="sig" style="text-align:right"><b>總務處</b>　#1300</div></div>`;
+const LIN3 = {id:"lin3", ...GA, q:"sched",
+  subj:"11 月部門下午茶口味調查", pv:"主旨：11 月部門下午茶口味調查。說明：一、11 月起部門下午茶恢復……",
+  hints:["這封總務處公文是子晴發的。資訊處通知周以恩的信箱有一封排程信，今天 6 點會寄到外部，要先擋下來；公文第三點要你查出是誰設定的。",
+    "排程信在周以恩的「草稿」裡，打開後按「取消傳送」。",
+    "公文第二點四個英文口味的第一個字母是紅字，把它們連起來。",
+    "詳解：公文列的四個口味首字母 C、H、E、N 連起來是 CHEN，子晴懷疑的是英文姓 Chen 的陳怡君（簽名檔寫 Yi-Jun Chen）。周以恩的「草稿」多了一封排程今天下午 6:00 寄給外部 Gmail 的信，先打開按「取消傳送」，再回覆這封總務處公文「陳怡君」。"],
+  // 子晴把懷疑的人藏在四個口味的首字母（CHEN）
+  body:gongwen("1131103", "11 月部門下午茶口味調查", ["11 月起部門下午茶恢復，請各單位回覆偏好口味。",
+    '本次候選口味：' + ["Cocoa", "Honey", "Earl Grey", "Nutmeg"].map(w => `<span style="color:var(--flag)">${w[0]}</span>${w.slice(1)}`).join("／") + "。",
+    '離職同仁信箱交接期間，如有自動寄出之郵件，請交接人先行攔截，並<span style="color:var(--flag)">查明設定人</span>。'], "請直接回覆本函。"),
+  check: t => !SCHED.canceled ? "經查該信箱仍有一封排程郵件將於今日 18:00 寄出，請先行攔截後再回覆本函。"
+    : /陳|怡君/.test(t) ? "ok"
+    : /chen/i.test(t) ? "所稱「Chen」為何人？請填寫全名。"
+    : /蘇|志誠|jason/i.test(t) ? "經核，設定人非蘇經理，請再詳閱說明第二點。"
+    : "經核，回覆內容與說明第二點不符，請再詳閱。",
+  okText: "本處已收悉。\n設定人：陳怡君，確認無誤。\n此事請勿對外說明，後續另函通知。",
+  onOk: () => { later(() => toast("✓ 已傳送"), 1500); later(startFind, 6000); }};
+// 第 6 題：找到周以恩
+const LIN4 = {id:"lin4", ...GA, ask:false, q:"find",
+  subj:"請聯繫離職同仁周以恩說明交接事項", pv:"主旨：請交接人聯繫離職同仁周以恩，取得 10/1 估值檔寄送經過之說明及相關資料……",
+  hints:["這封總務處公文是子晴發的：她要你聯絡周以恩，問清楚 10/1 估值檔的經過，拿到以恩手上的線索。可是以恩手機停了，寄到公司信箱也只會收到自動回覆。",
+    "禾茶舖是公司外的人，他們收到的自動回覆跟公司裡的人不一樣（周以恩的收件匣有禾茶舖 10/5 的信）。自動回覆可以對公司內、外設不同內容，你看得到周以恩信箱的設定。",
+    "詳解：右上角齒輪「設定」→「郵件」→「自動回覆」，信箱切到周以恩，「傳送自動回覆給組織外的人」那段寫了她的私人信箱 yien.letters@gmail.com。按「新增郵件」寄信給她，寫上你的名字，再提一件你接手過的事（例如排了 Q4 營運檢討、代訂了部門下午茶），再問她估值檔的事。"],
+  body:gongwen("1131105", '請交接人<span style="color:var(--flag)">聯繫離職同仁周以恩</span>，取得 10/1 估值檔寄送經過之說明及相關資料。', ["本案涉及前述信件排程設定人，尚需當事人說明 10/1 估值檔寄送經過，並提供其保留之資料。", "當事人手機已停用，寄公司信箱僅收到離職自動回覆。", '另據禾茶舖反映，10/5 仍收到當事人回信，之後改寄其<span style="color:var(--flag)">私人信箱</span>，請交接人查明該信箱。'], '請交接人以其他方式聯繫當事人。當事人不回覆陌生來信，信中請<span style="color:var(--flag)">寫明：一、您的姓名；二、您接手過的其中一項任務；三、詢問估值檔的事</span>。')};
+function startFind(){ arrive([LIN4]); notify(MAILS[0]); }
+// 第 6 題：以恩只回這一封，之後資訊處就把她的私人信箱擋掉了
+// 第 7 題：信裡交代她留下的檔案和密碼
+const ZHOU_REPLY = {from:"周以恩", c:C.zhou, ext:true, sys:false, q:"vault", who:`周以恩 &lt;${ZHOU_MAIL}&gt;`, to:"收件者：王小明",
+  subj:"RE: ", pv:"收到你的信。10/1 下午估值檔的事，我說明一下……",
+  hints:["周以恩把證據藏在禾茶舖菜單裡（左邊雲朵圖示 OneDrive），檔案上了密碼。",
+    "她說密碼是四個數字，唸出來就知道。把信最後那段道別唸出聲，留意哪幾個字跟數字同音。",
+    "詳解：「離開那天的中『午』，我在門口站了很『久』。『衣』櫃裡的東西，『似』乎都不重要了。」午＝五、久＝九、衣＝一、似＝四，密碼是 5914。"],
+  body:`<p>您好，收到你的信。原來是你接了我的位子。</p>
+<p>10/1 的事，我想讓接手的人知道。</p>
+<p>10/1 下午，怡君姐拿了一杯四季春到我座位，說董事長急需估值檔，請我先寄給她代轉，我照辦了。</p>
+<p>隔天該檔案出現在外部，調查結果只確認最後經手的人是我。</p>
+<p>我拿不出證據，最後是被逼著離職的。</p>
+<p>公司應該很快就會擋掉這個信箱，之後可能聯絡不上我了。</p>
+<p>交接的檔案我沒有帶走，放在禾茶舖菜單裡。</p>
+<p>文件的密碼是四個數字。</p>
+<p style="color:#c50f1f">「離開那天的中午，我在門口站了很久。衣櫃裡的東西，似乎都不重要了。」</p>
+<p>以恩</p>`};
+const zhouHist = (subj, said) => `<button class="hist" data-act="hist" aria-label="顯示郵件歷程記錄">⋯</button><div class="histbox" hidden>
+<div style="border-top:1px solid var(--line);padding-top:10px;font-size:13px;color:var(--fg2)"><b>寄件者：</b>${ME} &lt;${ACCT}@${DOMAIN}&gt;<br><b>寄件日期：</b>${TODAY.replace(/^2026\//, "2026年").replace("/", "月").replace("（", "日（")}<br><b>收件者：</b>${ZHOU_MAIL}<br><b>主旨：</b>${subj}</div>
+<div style="margin-top:10px;white-space:pre-wrap">${said.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</div></div>`;
+// 以恩回信後，資訊處寄來的資安警示：私人信箱被封鎖
+const IT_WARN = {id:"itwarn", from:"資訊處 IT Service Desk", c:C.it, sys:true, who:"IT Service Desk &lt;it-service@qinghe-foods.com.tw&gt;", to:"收件者：王小明　副本：蘇志誠",
+  tag:'<svg class="imp" viewBox="0 0 20 20"><path d="M10 3v9M10 16v.5" stroke-width="2.4"/></svg>',
+  subj:"[資安警示] 偵測到與外部個人信箱往來", pv:"系統偵測到您的帳號與外部個人信箱 yien.letters@gmail.com 有郵件往來……",
+  body:`<p>王小明 您好：</p>
+<p>系統偵測到您的帳號於今日與外部個人信箱 <b>${ZHOU_MAIL}</b> 有郵件往來。</p>
+<p>依本公司資訊安全政策，與離職同仁私人信箱之往來屬列管項目，該地址已加入封鎖清單，後續郵件將無法寄出或收到。</p>
+<p>本次事件已副本通知您的部門主管。如有業務需要，請洽資訊處。</p>
+<div class="sig"><b>資訊處 IT Service Desk</b>　#2000</div>`};
+const OD_FILES = [
+  {n:"藍海", k:"dir", by:"蘇志誠", t:"10/29", sz:"—"},
+  {n:"下午茶團單.xlsx", k:"x", by:"周以恩", t:"10/1", sz:"18 KB", go:"xl"},
+  {n:"禾茶舖菜單_2026秋.docx", k:"w", by:"周以恩", t:"9/30", sz:"412 KB", lock:true},
+  {n:"部門週會紀錄_1026.docx", k:"w", by:"蘇志誠", t:"10/26", sz:"36 KB", doc:`<h2>經營企劃部 週會紀錄</h2><p>日期：10/26（一）</p><p>一、Q4 預算初審時程確認。<br>二、新進同仁 11/2 報到，接手周以恩業務。<br>三、下午茶團主由林子晴暫代。</p>`},
+  {n:"新人到職清單.xlsx", k:"x", by:"人力資源處", t:"10/28", sz:"12 KB", msg:"這份檔案只有人力資源處可以開啟。"},
+];
+const OD_IC = {dir:["#c7a33a","📁"], x:["#107c41","X"], w:["#185abd","W"]};
+function drawOD(){
+  document.getElementById("od-list").innerHTML = `<div class="od-r h"><span></span><span>名稱</span><span class="who">修改者</span><span>修改時間</span><span class="sz">大小</span></div>` +
+    OD_FILES.map((f, i) => `<div class="od-r" data-i="${i}"><span class="ic" style="background:${f.k === "dir" ? "none" : OD_IC[f.k][0]}">${OD_IC[f.k][1]}</span><span class="nm">${f.n}</span><span class="who">${f.by}</span><span>${f.t}</span><span class="sz">${f.sz}</span></div>`).join("");
+}
+drawOD();
+function openDoc(name, html){ document.getElementById("dv-name").textContent = name; document.getElementById("dv-page").innerHTML = html; go("dv"); }
+const pwDlg = document.getElementById("pw");
+document.getElementById("od-list").addEventListener("click", e => {
+  const r = e.target.closest(".od-r[data-i]"); if (!r) return; const f = OD_FILES[+r.dataset.i];
+  if (f.k === "dir") return toast("您沒有存取「藍海」資料夾的權限");
+  if (f.go) return go(f.go);
+  if (f.msg) return toast(f.msg);
+  if (f.lock){ document.getElementById("pw-name").textContent = f.n; document.getElementById("pw-in").value = ""; document.getElementById("pw-err").textContent = ""; pwDlg.classList.add("show"); document.getElementById("pw-in").focus(); return; }
+  openDoc(f.n, f.doc);
+});
+document.getElementById("pw-x").addEventListener("click", () => pwDlg.classList.remove("show"));
+document.getElementById("dv-x").addEventListener("click", () => go("od"));
+const CARD_BACK = `<div class="note" style="position:relative;height:110px;padding:0;overflow:hidden;transform:rotate(1.5deg);background:#fffbe6">
+<div style="position:absolute;left:-70px;top:-6px;width:420px;height:140px;background:linear-gradient(#7e57c2,#ffb74d);opacity:.55;font-family:DFKai-SB,KaiTi,'Kaiti TC',serif;font-weight:900;text-align:center">
+<div style="font-size:44px;color:#ffeb3b;-webkit-text-stroke:2px #d50000;transform:rotate(-4deg);margin-top:8px;letter-spacing:2px">中秋快樂🌷</div>
+<div style="font-size:22px;color:#fff;-webkit-text-stroke:1.5px #6a1b9a;margin-left:-120px">月圓人團圓</div></div>
+<div style="position:absolute;inset:0;background:linear-gradient(90deg,#fffbe6 0 22%,transparent 22% 78%,#fffbe6 78%)"></div>
+<small style="position:absolute;right:10px;bottom:4px;margin:0">（背面）</small></div>`;
+const MENU_DOC = () => `<h2>禾茶舖　2026 秋季菜單</h2>
+<table>${MENU.slice(0, 8).map(m => `<tr><td>${m[0]}</td><td>${m[1]} 元</td></tr>`).join("")}<tr><td>加料：珍珠／椰果／仙草凍</td><td>+10 元</td></tr></table>
+<p style="color:var(--muted);font-size:13px">甜度：正常／少糖／半糖／微糖／無糖　冰塊：正常冰／少冰／微冰／去冰</p>
+<div class="brk">— 備註 —</div>
+<p>9/30 下午 3:05，B1 會議室。怡君姐那杯四季春的杯子底下壓著這張：</p>
+<div class="note" style="position:relative;padding-right:64px">明天下班前，把估值檔拿到手。<span style="position:absolute;right:14px;top:8px;width:58px;height:58px;border-radius:50%;border:7px solid rgba(140,100,50,.16)"></span><span style="position:absolute;right:16px;top:12px">${stamp("su", 6, "c")}</span><small>（9/30 15:05 拍攝）</small></div>`;
+document.getElementById("pw-ok").addEventListener("click", () => {
+  const v = document.getElementById("pw-in").value.replace(/\s|-/g, "");
+  if (v !== "5914"){ document.getElementById("pw-err").textContent = "密碼不正確，請再試一次。"; if (!done.vault) wrong++; return; }
+  pwDlg.classList.remove("show"); openDoc("禾茶舖菜單_2026秋.docx", MENU_DOC());
+  if (!done.vault){ done.vault = true; later(() => toast("✓ 已移除保護，檔案已開啟"), 2500); later(startWho, 8000); }
+});
+document.getElementById("pw-in").addEventListener("keydown", e => { if (e.key === "Enter") document.getElementById("pw-ok").click(); });
+// 第 8 題：小卡角落糊掉的職章，拿去比對帳號開通信附的申請單（故意指向蘇志誠，之後翻盤）
+const ZHOU_WHO = {id:"zw", ...GA, q:"who",
+  subj:"用印管理規定重申", pv:"主旨：用印管理規定重申。說明：一、近日發現有未署名之便條，蓋用同仁印章……",
+  hints:["這封總務處公文是子晴發的。她想知道菜單裡那張小卡，是誰叫怡君姐去拿估值檔。小卡沒有署名，但角落有章。",
+    "小卡角落有一個被水漬糊掉上半的章。你自己的信箱裡就有一份蓋了章的文件：資訊處那封帳號開通信附的申請單。",
+    "詳解：帳號開通信附的申請單上有三個章：承辦人吳佩珊刻「吳」，單位主管蘇志誠刻「蘇」，資訊處是方形收件章。小卡上的圓章上半糊掉，剩下的是「蘇」的下半部，跟蘇志誠的章一樣。回覆這封總務處公文「蘇志誠」。"],
+  body:gongwen("1131108", "用印管理規定重申", ["近日發現有未署名之便條，蓋用同仁印章，於 B1 會議室流通。", '該便條影本存放於「禾茶舖菜單_2026秋」檔內，請交接人協助<span style="color:var(--flag)">確認用印人</span>。'], '請直接回覆本函，填寫用印人姓名。'),
+  check: t => /蘇|志誠/.test(t) ? "ok"
+    : /許|志明/.test(t) ? "經核，該章為資訊處收件章，與便條用印不符。"
+    : /吳|佩珊/.test(t) ? "經核，承辦人章為「吳」字，與便條用印不符，請再比對。"
+    : /陳|怡君/.test(t) ? "陳怡君為便條收受人，本函所詢為用印人。"
+    : /章|印/.test(t) ? "請填寫用印人姓名。"
+    : "經核，回覆內容不符，請比對便條角落之用印。",
+  okText: "本處已收悉。\n經比對，便條用印人為蘇志誠。\n本案請勿告知當事人，後續另函通知。",
+  onOk: () => { later(() => toast("✓ 已傳送"), 2000); later(startStamp, 7000); }};
+function startWho(){ arrive([ZHOU_WHO]); notify(MAILS[0]); }
+// 第 9 題：蘇經理請你核對費用彙總，附件上是他 9 月換的新章（方），跟小卡上的舊章（圓）不一樣
+const SU_STAMP = {id:"sust", from:"蘇志誠", c:C.su, sys:false, ask:true, q:"invite", who:"蘇志誠 &lt;jc.su@qinghe-foods.com.tw&gt;", to:"收件者：王小明",
+  subj:"10 月部門費用核銷彙總", pv:"小明：10 月的部門費用我蓋好章了，你幫我核對一下，沒問題回我，我再送財務……",
+  hints:["蘇經理請你核對他蓋好章的費用彙總，沒問題就回他。",
+    "財務處退件，說用印跟印鑑卡不符。把附件上的章、財務處留存的印鑑卡、菜單裡小卡上的章放在一起比比看。",
+    "詳解：附件上蘇經理的章是方形四字「蘇志誠印」，小卡上（還有帳號開通信的申請單上）是圓形的「蘇」一個字。回覆蘇經理，問他章怎麼跟之前不一樣。"],
+  body:`<p>小明：</p><p>10 月的部門費用我蓋好章了，你幫我核對一下，沒問題回我，我再送財務。</p>
+<div style="margin:16px 0;max-width:440px;border:1px solid #c8c6c4;border-radius:4px;overflow:hidden">
+<div style="background:#f3f2f1;color:#323130;padding:6px 10px;font-size:12px">📎 經營企劃部_10月費用核銷彙總.pdf</div>
+<div style="background:#fff;color:#222;padding:14px 16px;font-size:13px;line-height:1.7">
+<div style="text-align:center;font-weight:700;font-size:15px;margin-bottom:6px">經營企劃部　10 月費用核銷彙總</div>
+<table style="width:100%;border-collapse:collapse"><tr><td>部門下午茶（禾茶舖・月結）</td><td style="text-align:right">$2,304</td></tr><tr><td>客戶拜訪交通費</td><td style="text-align:right">$3,860</td></tr><tr><td>事務用品</td><td style="text-align:right">$1,215</td></tr><tr><td style="border-top:1px solid #999"><b>合計</b></td><td style="border-top:1px solid #999;text-align:right"><b>$7,379</b></td></tr></table>
+<div style="text-align:right;margin-top:10px">單位主管　${stamp("su2", -2)}</div>
+</div></div>
+<div class="sig"><b>蘇志誠</b>　Jason Su<br>經營企劃部　經理　#3105</div>`,
+  // 玩家沒看出章的問題：蘇經理照送，財務處退件並附上留存的舊印鑑卡
+  check: t => /章|印|蓋|方|圓|形狀/.test(t) ? "ok"
+    : (finReturn(), finReturned > 1 ? "財務說用印跟印鑑卡不符……你看得出是哪裡不一樣嗎？" : "好，那我先送財務了。"),
+  okText: "章？喔，我 9 月初換了新章，之前那顆蓋久了不清楚。\n財務那邊的印鑑卡我還沒去換。\n舊章交給怡君，請她拿去總務處銷毀了。\n……怎麼了嗎？",
+  onOk: () => { later(() => toast("✓ 已傳送"), 2000); later(startTest, 9000); }};
+function startStamp(){ arrive([SU_STAMP]); notify(MAILS[0]); }
+let finReturned = 0;
+function finReturn(){
+  if (finReturned++) return;
+  later(() => { arrive([{id:"fin", from:"財務處", c:"#5c2e91", sys:true, who:"財務處 &lt;finance@qinghe-foods.com.tw&gt;", to:"收件者：王小明　副本：蘇志誠",
+    subj:"退件：經營企劃部 10 月費用核銷彙總", pv:"經查附件「單位主管」用印，與本處留存之印鑑卡不符，請確認後重新送件……",
+    body:`<p>經營企劃部 您好：</p><p>經查附件「單位主管」用印，與本處留存之印鑑卡不符，請確認後重新送件。</p>
+<div style="margin:14px 0;max-width:260px;border:1px solid #c8c6c4;background:#fff;color:#222;padding:10px 14px;font-size:13px;line-height:1.7">
+<b>印鑑卡（留存）</b><br>單位：經營企劃部　經理<br>姓名：蘇志誠<br>留存日期：2024/3/1<div style="text-align:center;margin-top:6px">${stamp("su", 0)}</div></div>
+<div class="sig"><b>財務處</b>　#1400</div>`}]); notify(MAILS[0]); }, 6000);
+}
+
+// 第 9 題：陳怡君「代表」蘇志誠發的邀請
+const INVITE = {id:"inv", from:"蘇志誠", c:C.su, sys:false, q:"invite", tag:'<span title="會議邀請">📅 </span>',
+  who:`<b style="color:var(--fg)">陳怡君</b> 代表 <b style="color:var(--fg)">蘇志誠</b> &lt;jc.su@qinghe-foods.com.tw&gt;`, to:"收件者：王小明",
+  subj:"一對一", pv:"今天下午 6:00．B1 會議室．有些事想當面問你……",
+  invite:{title:"一對一", when:"2026/11/3（週二）下午 6:00 – 6:30", where:"B1 會議室"},
+  hints:["蘇經理約你今天下午 6:00 在 B1 一對一。子晴說過，看到不對勁的東西就轉寄給她。",
+    "仔細看寄件者那一行，這封邀請真的是蘇經理自己發的嗎？",
+    "詳解：寄件者寫的是「陳怡君 代表 蘇志誠」，是陳怡君用蘇經理的名義發的。不要接受；按「轉寄」，把這封邀請轉給林子晴（tzuching.lin@qinghe-foods.com.tw）。"],
+  body:`<p>有幾件事想當面確認。</p><p>請先不要對外提起。</p>`};
+const SU_ALLY = {from:"蘇志誠", c:C.su, sys:true, who:"蘇志誠 &lt;jc.su@qinghe-foods.com.tw&gt;", to:"收件者：王小明",
+  subj:"關於今天的會議邀請", pv:"我沒有約你，也沒有請任何人幫我發邀請……",
+  body:`<p>小明：</p>
+<p>我沒有約你，也沒有請任何人代發邀請。</p>
+<p>寄件者那行寫的是怡君「代表」我發送。她有我行事曆的代理權限，平常負責訂會議室。</p>
+<p>以恩的事我一直覺得有疑點。bluewhale 那個 Gmail 是我的，以恩的行事曆是我自己分享出去的，目的是確認誰在異動她的會議。</p>
+<p>今天 6 點請不要赴約。明天早上 8 點，5F 檔案室，我們當面談。</p>
+<div class="sig"><b>蘇志誠</b>　#3105</div>`};
+function startInvite(){ arrive([INVITE]); notify(MAILS[0]); }
+// 拒絕／暫訂：陳怡君再「代表」蘇經理約一次；子晴提醒轉給她
+const INVITE2 = {...INVITE, id:"inv2", subj:"RE: 一對一", pv:"怎麼拒絕了？今天不方便的話，明天中午 12:30 一樣在 B1，好嗎？",
+  invite:{title:"一對一", when:"2026/11/4（週三）中午 12:30 – 1:00", where:"B1 會議室"},
+  body:`<p>怎麼拒絕了？</p><p>今天不方便的話，明天中午 12:30 一樣在 B1，好嗎？</p>`};
+// 玩家用文字描述而不是轉寄：子晴請你把那封直接轉給她
+const ASK_FW = "你說的那封，可以直接轉寄給我嗎？我想親眼看看。";
+const ZHOU_NUDGE = {id:"zn", from:"林子晴", c:C.lin, sys:false, ask:true, q:"invite", who:LIN_WHO, to:"收件者：王小明",
+  subj:"RE: 交接檔案位置", pv:"後續還好嗎？有任何狀況先跟我說。", body:`<p>小明，後續還好嗎？</p><p>以恩交代，有任何異狀先告訴我們，不要自己判斷。</p><p>子晴</p>`,
+  hints:INVITE.hints, check: () => ASK_FW};
+const ZHOU_FW = {from:"林子晴", c:C.lin, sys:true, who:LIN_WHO, to:"收件者：王小明",
+  subj:"RE: FW: 一對一", pv:"「代表」……所以這封根本不是志誠經理發的……",
+  body:`<p>收到。寄件者顯示「代表」，所以這封不是志誠經理本人發的，是怡君姐用他的名義發送。</p>
+<p>我轉給以恩看了，她說先前以恩信箱那封排程信，應該也是怡君姐的做法，目的是讓責任落在別人身上。</p>
+<p>今天 6 點請不要去 B1。</p>
+<p>志誠經理是不是 C 目前還無法確定，但至少這封不是他發的。</p><p>子晴</p>`};
+let reInvited = false;
+read.addEventListener("click", e => {
+  const b = e.target.closest("[data-rsvp]"); if (!b) return;
+  const m = MAILS.find(x => x.id === sel); m.rsvp = b.dataset.rsvp; show(sel);
+  if (m.rsvp === "接受") return later(() => fail("invite", ["經查本公司藍海專案估值資料於 11/3（週二）外流，系統紀錄顯示，最後開啟該資料的帳號為台端所有。", "台端並於 B1 會議室與外部人士接觸，有監視器畫面為證。"], ["小明，我剛剛看到人事公告，整個人傻掉。", "蘇經理說他根本沒有約你，那封邀請是怡君姐「代表」他發的。寄件者那一行，你沒注意到嗎……", "對不起，我應該早點提醒你的。", "後續的部分我會繼續處理，你保重。"]), 1500);
+  toast("已傳送回應：" + m.rsvp);
+  if (done.invite || reInvited) return; reInvited = true;
+  later(() => { arrive([{...INVITE2}]); notify(MAILS[0]); }, 3000);
+  later(() => { arrive([{...ZHOU_NUDGE}]); notify(MAILS[0]); }, 9000);
+});
+function zhouGotInvite(){
+  if (done.invite) return; done.invite = true;
+  later(() => { arrive([{...ZHOU_FW, id:"zf" + Date.now()}]); notify(MAILS[0]); }, 3000);
+  later(() => toast("✓ 已轉寄"), 6000);
+  later(startTest, 12000);
+}
+
+// 第 10 題：資安組接獲通報，請你調查——舊章沒送去銷毀；小卡是用財務長中秋長輩圖的列印稿剪的
+const SEC = {from:"資訊處 資訊安全組", c:C.it, sys:false, ask:true, who:"資訊安全組 &lt;security@qinghe-foods.com.tw&gt;", to:"收件者：王小明"};
+const ZHOU_TEST = {id:"zt", ...SEC, q:"vote",
+  subj:"[資安通報 #2611-07] 舊印章銷毀登記查核", pv:"王小明 您好：本組接獲通報，經營企劃部蘇經理之舊章據稱已交由陳怡君送總務處銷毀，經查並無銷毀登記……",
+  hints:["資安組接獲通報：蘇經理的舊章根本沒送去銷毀，還在怡君手上。他們想知道寫小卡的那張紙，原本是誰印的。",
+    "信裡附的便條背面，印著半截的「秋快樂🌷」。公司裡誰會寄這種圖給全公司？",
+    "詳解：小卡背面是財務長張美玲 9/25 寄給全公司的〈中秋節快樂〉長輩圖（在周以恩的收件匣），有人拿她印出來的紙剪下來寫小卡。回覆資安組「張美玲」。"],
+  body:`<p>王小明 您好：</p>
+<p>本組接獲通報：經營企劃部蘇經理之舊章，據稱已交由陳怡君送總務處銷毀，經總務處查證，<span style="color:var(--flag)">並無銷毀登記</span>，該章目前下落不明。</p>
+<p>通報人另提供一張蓋有該舊章之便條，正反面影本如下：</p>
+<div class="note" style="position:relative;padding-right:64px">明天下班前，把估值檔拿到手。<span style="position:absolute;right:14px;top:8px;width:58px;height:58px;border-radius:50%;border:7px solid rgba(140,100,50,.16)"></span><span style="position:absolute;right:16px;top:12px">${stamp("su", 6, "c")}</span><small>（正面，9/30 15:05 拍攝）</small></div>
+${CARD_BACK}
+<p>該便條係以列印過之紙張剪裁，背面殘留部分圖文。請協助<span style="color:var(--flag)">查明該紙原為何人之文件</span>，直接回覆本信即可。</p>
+<div class="sig"><b>資訊處 資訊安全組</b>　#2010</div>`,
+  check: t => /張|美玲|財務長/.test(t) ? "ok"
+    : /陳|怡君/.test(t) ? "陳怡君為舊章保管人，本組所詢為便條用紙原屬何人。"
+    : /蘇|志誠/.test(t) ? "經比對，蘇經理未曾寄發類似圖文。"
+    : /何|董事長/.test(t) ? "經比對，董事長未曾寄發類似圖文。"
+    : "經比對不符，請參照便條背面之圖文。",
+  okText: "收到，感謝協助。\n經比對，便條用紙為財務長張美玲 9/25 寄發之中秋賀圖列印稿。\n本案已列入調查，請勿對外說明。",
+  onOk: () => { later(() => toast("✓ 已傳送"), 1500); later(startDay3, 8000); }};
+function startTest(){ arrive([ZHOU_TEST]); notify(MAILS[0]); }
+function suGotTest(subj, body){
+  const t = subj + " " + body;
+  if (/52|紙條|杯底|是不是\s*c|是\s*c\s*嗎|\bc\b.*是你/i.test(t)) return later(() => fail("vote",
+    /52/.test(t) ? ["經查台端於 11/3（週二）以電子郵件傳送本公司藍海專案之估值資訊，違反保密規定。"] : ["經查台端於 11/3（週二）以電子郵件散布不實指控，並涉嫌持有本公司藍海專案之機密資料。"],
+    ["小明，你寄給蘇經理的那封信……他看不懂，就轉給藍海小組的其他人問是什麼意思。", "下午人事通知就出來了。", "以恩說過，不能直接問的。", "後續的部分我會繼續處理，你保重。"]), 2500);
+  if (!/資料室|會計師/.test(t)) return later(() => { arrive([{from:"蘇志誠", c:C.su, sys:true, id:"sa" + Date.now(), who:"蘇志誠 &lt;jc.su@qinghe-foods.com.tw&gt;", to:"收件者：王小明",
+    subj:"自動回覆：" + (subj || "（無主旨）"), pv:"我今天全天在桃園廠，明天早上回辦公室……", body:`<p>您好，我今天（11/3）全天在桃園廠，明天早上回辦公室，回覆可能較慢。</p><p>急事請撥分機 3105 轉手機。</p><div class="sig"><b>蘇志誠</b>　#3105</div>`}]); notify(MAILS[0]);
+    later(() => miss(/資訊室|資料|會計/.test(t) ? "差一點，再對一次紙條上的字" : "這樣試不出他是不是 C"), 1500); }, 2000);
+  // 蘇經理只回應玩家信裡真的提到的部分，不替玩家講出紙條上的話
+  const room = /資料室/.test(t), acct = /會計師/.test(t);
+  // 引用玩家帶到關鍵字的那句原話，再回應信裡其他常見公事，讓偽裝成一般問候的信也有對應的回覆
+  const esc = x => x.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const sents = body.split(/(?<=[。？！?!\n])/).map(x => x.trim()).filter(Boolean);
+  const said = (body.split(/[。？！?!，,；;\n]/).map(x => x.trim()).find(x => /資料室|會計師/.test(x)) || "").replace(/^(另外|還有|然後|那|請問|想問|順便問)\s*/, "");
+  const quote = said.length > 40 ? said.slice(0, 40) + "……" : said;
+  const rest = sents.filter(x => !/資料室|會計師/.test(x)).join(" ") + " " + subj;
+  const extra = [
+    [/您好|你好|經理好|辛苦|早安|午安|打擾/, "我在廠裡，用手機回你，簡短講。"],
+    [/報表|簡報|文件|簽核|檔案|附件/, "你說的東西我明天回辦公室再看。"],
+    [/會議|開會|行程|週四/, "會議的事明天當面說。"],
+    [/請假|休假/, "假單走系統，我明天簽。"],
+    [/飲料|團購|午餐|便當|下午茶/, "飲料我這次就不用了。"],
+  ].filter(([re]) => re.test(rest)).map(([, x]) => x);
+  const ask = room && acct ? "什麼資料室？我們哪來只開給會計師的資料室？" : room ? "什麼資料室？我們部門哪來的資料室？" : "會計師？查帳的事不歸我管，你問錯人了吧。";
+  const reply = [...extra.slice(0, 2), (quote ? `你說「${esc(quote)}」？` : "") + ask,
+    room && acct ? "你寫這個給我是什麼意思……等等，這句話你在哪裡看到的？" : "……等等，這是誰叫你來問我的？"];
+  later(() => {
+    arrive([{from:"蘇志誠", c:C.su, sys:true, id:"sv" + Date.now(), who:"蘇志誠 &lt;jc.su@qinghe-foods.com.tw&gt;", to:"收件者：王小明",
+      subj:"RE: " + (subj || "（無主旨）"), pv:reply[0], body:reply.map(x => `<p>${x}</p>`).join("") + `<p style="color:var(--muted)">從我的 iPhone 傳送</p>`}]);
+    notify(MAILS[0]); done.vote = true;
+    later(() => { arrive([{...SU_ALLY, id:"su" + Date.now()}]); notify(MAILS[0]); }, 6000);
+    later(() => toast("✓ 已傳送"), 9000);
+    later(startDay3, 15000);
+  }, 3500);
+}
+
+// 第 11 題：調查逼近，陳怡君在公事信尾用表情符號求救（🌷🫵👩💸🆘＝財務長拿錢的事逼我、救命）。回她「是不是被威脅、我可以幫你」，她就自白特支費；以恩延後的舊信只是佐證
+const CHEN_FAIL = {fail:["經查台端於 11/4（週三）以電子郵件恐嚇本公司董事長室人員，並散布不實指控。"],
+  comfort:["小明……怡君姐下午去人資，說你拿以恩的事威脅她。", "她明明是想找你說些什麼的，可是你一開口就把她逼到牆角了。", "她怕的不是你，是另一個人。", "後續的部分我會繼續處理，你保重。"]};
+const SU_Q = {id:"suq", from:"陳怡君", c:C.chen, sys:false, ask:true, q:"boss", who:"陳怡君 &lt;yijun.chen@qinghe-foods.com.tw&gt;", to:"收件者：王小明",
+  subj:"【董事長室】11/5 董事會資料用印確認", pv:"小明您好：週四董事會資料需各單位主管用印，當日人員較多，請各單位依序等候……",
+  hints:["怡君姐的公事信內容很正常，只有信尾不太一樣。她平常都寫「謝謝 😊」。",
+    "🌷 你在上一題才見過，是誰的習慣？🫵👩💸🆘 連起來是什麼意思？",
+    "詳解：信尾「🌷🫵👩💸🆘」＝財務長、指著、我、錢飛走、救命：財務長拿錢的事逼她，她在求救。回覆怡君姐，讓她知道你看懂了（例如「你還好嗎？需要幫忙嗎？」）。不要直接指控她。"],
+  body:`<p>小明：</p>
+<p>週四董事會資料需各單位主管用印，當日人員較多，請各單位依序等候，勿於會議室外聚集。</p>
+<p>用印完成之後，請將資料送回董事長室彙整。</p>
+<p>若您對上述事項有任何疑問，請直接回覆本信。</p>
+<p>謝謝 🌷🫵👩💸🆘</p>
+<div class="sig"><b>陳怡君</b>　董事長室　#1201</div>`,
+  // 只要看得出是求救信就過關；指控她才會失敗
+  check: t => /偷|洩|外流|栽贓|陷害|檢舉|舉報|告發|主謀|兇手|自首/.test(t) ? CHEN_FAIL
+    : /救|幫|求|sos|🆘|🫵|💸|錢|🌷|威脅|脅迫|逼|綁|鎖|控制|把柄|保護|不得已|擔心|還好嗎|沒事吧|怎麼了|發生什麼|需要|安全|財務長|美玲|張|特支/i.test(t) ? "ok"
+    : "收到，用印事宜請依正常程序辦理，謝謝。",
+  okText:"收到。\n九月特支費核銷一案，收據確實未能補齊，係由財務長核准暫緩送稽核。\n此後財務長交辦事項，本人均無法拒絕，包括舊章之保管及 9/30 之便條。\n周以恩一事，本人深感抱歉。\n本人將另行向蘇經理說明。週四會議如需協助，請告知。",
+  onOk: () => { later(() => toast("✓ 已傳送"), 2000); later(startDeck, 9000); }};
+// 9/18 的原信；周以恩 10/1 按了「延後」，11/4 上午 9:00 回到她的收件匣
+const SNOOZED = {id:"zsn", box:"z-inbox", grp:"今天", tm:"上午 9:00", date:"2026/9/18（週五） 下午 6:12", sys:true, unread:true,
+  from:"張美玲", c:"#498205", who:"張美玲 &lt;ml.chang@qinghe-foods.com.tw&gt;", to:"收件者：陳怡君　副本：周以恩",
+  subj:"RE: 九月特支費核銷", pv:"那筆我先幫你壓下來，不會送稽核。以後我說什麼，你照做就好。",
+  body:`<p>那筆我先幫你壓下來，不會送稽核。</p><p>以後我說什麼，你照做就好。</p><div class="sig"><b>張美玲</b>　財務長</div>
+<div class="cv-sep">寄件者：陳怡君　傳送時間：2026/9/18（週五） 下午 5:40　收件者：張美玲　副本：周以恩</div>
+<p>財務長您好：</p><p>九月董事長室特支費有一筆 86,000 元，收據我一直補不出來，以恩這邊要結案了……</p><p>這筆能不能請您再幫我想想辦法？拜託了。</p><div class="sig"><b>陳怡君</b>　董事長室</div>`};
+function startDay3(){
+  MAILS.forEach(m => { if (!m.date && (!m.box || m.box === "sent")) m.date = TODAY + " " + m.tm; if (m.grp === "昨天") m.grp = "更早"; if (m.grp === "今天") m.grp = "昨天"; });
+  TODAY = "2026/11/4（週三）"; clock = 8 * 60 + 41;
+  days.forEach((d, i) => d[2] = i === 2 ? 1 : 0); drawCal();
+  toast("隔天　11 月 4 日（週三）早上");
+  later(() => { arrive([SU_Q]); notify(MAILS[0]); }, 3000);
+  later(() => { clock = 9 * 60; MAILS.unshift(pzMail({...SNOOZED})); renderList(); }, 12000);
+}
+
+// 第 12 題：張美玲正在共同編輯董事會簡報，一列一列刪掉第 7 頁的估值檔存取紀錄。
+// 改不動她正在編輯的地方，但在她那一列加註解 @蘇志誠，Office 會寄提及通知信給蘇經理，信裡留著原文
+const SHARE = {id:"shr", from:"蘇志誠", c:C.su, sys:true, q:"deck", who:"蘇志誠 &lt;no-reply@sharepointonline.com&gt;", to:"收件者：王小明",
+  subj:"蘇志誠 已與您共用「藍海_董事會簡報.pptx」", pv:"怡君剛剛來找過我了，事情我大概知道。明天董事會的簡報先分享給你……",
+  hints:["蘇經理把明天要用的簡報分享給你。打開簡報，看看檔案裡除了你還有誰。",
+    "張美玲正在線上刪第 7 頁。蘇經理交代過：有不對勁就在那頁留註解 @他。她先刪的那一列，大家早就知道了；真正要保住的，是哪一列？",
+    "詳解：在第 7 頁點一下「10/1 18:05 張美玲 下載」那一列，按右上角的「註解」或「校閱 › 新增註解」，在註解裡輸入 @蘇志誠 再按「張貼」。被提及的人會收到附上原文的通知信，她刪掉也來不及了。不要提及董事長、陳怡君或張美玲本人，也要在她把那一列刪完之前做完。"],
+  body:`<div class="shr-card"><p><b>蘇志誠</b> 已與您共用檔案</p>
+<div class="sm"><p>怡君剛剛來找過我了，事情我大概知道。</p>
+<p>明天董事會的簡報先分享給你，第 7 頁是我們手上的證據。</p>
+<p>我 2:30 要進董事長室，手機會關，有什麼狀況就在那頁註解 @我。</p></div>
+<div class="f"><span class="ofc">P</span><div><b>藍海_董事會簡報.pptx</b><small>藍海 · 經營企劃部</small></div></div>
+<button class="open" data-go="pp">開啟</button></div>`};
+// 蘇經理在第 7 頁留的註解：先讓玩家收到一次「提及了您」的通知信，知道 @ 會把原文寄給對方
+const MENTION = {id:"mnt", from:"蘇志誠", c:C.su, sys:true, who:"蘇志誠（透過 PowerPoint）&lt;no-reply@sharepointonline.com&gt;", to:"收件者：王小明",
+  subj:"蘇志誠 在「藍海_董事會簡報.pptx」中提及了您", pv:"@王小明 明天第 7 頁你負責報告",
+  body:`<div class="shr-card"><p><b>蘇志誠</b> 在註解中提及了您</p><div class="f"><span class="ofc">P</span><div><b>藍海_董事會簡報.pptx</b><small>投影片 7</small></div></div>
+<div class="sm">「估值檔存取紀錄」</div><p><span style="color:var(--brand);font-weight:600">@王小明</span> 明天第 7 頁你負責報告</p>
+<button class="open" data-go="pp" data-ppcmt>移至註解</button></div>`};
+// 第 12 題：下載紀錄被刪了；證據在她 10/2 寄給全公司的自拍長輩圖裡（背後螢幕正把估值檔寄給收購方的財務顧問）
+const SU_LOG = {id:"sulog", from:"蘇志誠", c:C.su, sys:false, ask:true, q:"deck", who:"蘇志誠 &lt;jc.su@qinghe-foods.com.tw&gt;", to:"收件者：王小明",
+  subj:"RE: 估值檔下載紀錄", pv:"怡君剛剛來找過我了，事情我大概知道……",
+  hints:["蘇經理需要怡君以外的證據。財務長常寄信給全體同仁，周以恩的信箱也收得到。",
+    "10/2 早上，也就是下載紀錄的隔天，財務長寄了一張自拍長輩圖。點開照片放大，看她背後的螢幕。",
+    "詳解：周以恩收件匣 10/2「週五快樂」那封，自拍背後的螢幕是 Gmail 新郵件，附件「藍海_估值區間.xlsx」，收件者是外部的 kevin.lau@harborline-cap.com。回覆蘇經理：財務長的自拍拍到她把估值檔寄出去。"],
+  body:`<p>小明：</p><p>怡君剛剛來找過我了，事情我大概知道。</p>
+<p>10/1 晚上那筆下載紀錄，資訊處說已經被刪了。現在只有怡君的說法。</p>
+<p>怡君說，財務長那天加班到很晚，隔天一早還照常寄「週五快樂」給全公司，像什麼事都沒發生。</p>
+<p>我需要能證明財務長把估值檔寄出去的東西，最好是能直接拿給董事長看的。找到了回我。</p>
+<div class="sig"><b>蘇志誠</b>　Jason Su<br>經營企劃部　經理　#3105</div>`,
+  check: t => /照片|相片|自拍|長輩圖|週五快樂|螢幕|電腦|拍到|gmail|harborline|kevin|寄|估值|檔|附件|收件|外部|xlsx|excel|藍海|信/i.test(t) ? "ok"
+    : /美玲|財務長|張/.test(t) ? "我知道是她，問題是拿什麼證明。" : "你看到什麼了？跟我說清楚一點。",
+  okText:"我剛去翻了她那封週五快樂，把自拍放大來看。\n她背後的螢幕開著 Gmail，附件是藍海估值檔，收件者 kevin.lau@harborline-cap.com。harborline 是收購方的財務顧問。\n照片還是她自己寄給全公司的。我先存下來，明天帶進董事長室。",
+  onOk: () => { later(() => toast("✓ 已傳送"), 2000); later(startParcel, 12000); }};
+// 第 13 題：財務長明早請假，10 點直接進董事會；包裹清單上 12F「M.L.C.」有件香港 DHL → 到員工入口網查包裹明細（Harborline、預約 11/5 07:30 本人領取、員編 F0003）→ 通訊錄查 F0003 是張美玲
+const PARCEL = {id:"parcel", from:"瑞光大樓管理中心", c:"#6b6b6b", who:"瑞光大樓管理中心 &lt;service@ruiguang-tower.com.tw&gt;", to:"收件者：瑞光大樓住戶",
+  subj:"【管理中心】11/4 代收包裹暫存清單", pv:"各位住戶好，以下為今日代收包裹，請攜帶識別證至 1F 管理中心領取……",
+  body:`<p>各位住戶好：</p><p>以下為今日代收包裹，請攜帶識別證至 1F 管理中心領取。</p>
+<div style="overflow-x:auto"><table class="wt" style="margin:10px 0"><tr><th>樓層</th><th>收件人</th><th>寄件</th><th>件數</th><th>備註</th></tr>
+<tr><td>5F 宏達科技</td><td>陳先生</td><td>momo 購物</td><td>1</td><td></td></tr>
+<tr><td>8F 永信會計</td><td>李小姐</td><td>中華郵政（掛號）</td><td>1</td><td>須本人簽收・逾期退回：11/9（一）</td></tr>
+<tr><td>12F 晴禾食品</td><td>王小明</td><td>蝦皮購物</td><td>1</td><td></td></tr>
+<tr><td>12F 晴禾食品</td><td>林子晴</td><td>博客來</td><td>2</td><td></td></tr>
+<tr><td>12F 晴禾食品</td><td>M.L.C.</td><td>DHL（香港）</td><td>1</td><td>國際文件・須本人簽收・逾期退回：11/5（四）08:00</td></tr>
+<tr><td>15F 康和診所</td><td>黃小姐</td><td>黑貓宅急便（冷藏）</td><td>1</td><td>逾期退回：11/6（五）</td></tr></table></div>
+<p>領取時間：平日 07:00–21:00。國際快遞及掛號須本人持證件簽收，恕不代領。</p><p>晴禾食品同仁：包裹明細及預約領取時段，已同步至<b style="color:#c0392b">貴公司員工入口網</b>。</p><div class="sig"><b>瑞光大樓管理中心</b>　(02) 2657-0000</div>`};
+const SU_WHERE = {id:"suwh", from:"蘇志誠", c:C.su, sys:false, ask:true, q:"parcel", who:"蘇志誠 &lt;jc.su@qinghe-foods.com.tw&gt;", to:"收件者：王小明",
+  subj:"RE: 估值檔下載紀錄", pv:"財務長剛跟董事長請了明天上午的假，說 10 點直接進會議室……",
+  hints:["她明天上午不進辦公室，但有件事非得她本人到場不可。今天早上有一封寄給整棟大樓的信。",
+    "大樓管理中心的包裹清單裡，12F 有一件收件人只寫了縮寫、從香港寄來。信末說明細在員工入口網。第一天資訊處那封「員工入口網改版上線」裡有連結，去查那件的明細，再到通訊錄查是誰。",
+    "詳解：員工入口網「包裹代收」裡，M.L.C.（F0003）那件是 Harborline Capital 寄的，預約 11/5（四）07:30 本人到 1F 管理中心領取。通訊錄查 F0003 是財務長張美玲。回覆蘇經理：明早 7:30 在 1F 管理中心。"],
+  body:`<p>財務長剛跟董事長請了明天上午的假，說 10 點直接進會議室。</p><p>會前我得先見到她。她明天的行程，你那邊有沒有什麼消息？</p>
+<div class="sig"><b>蘇志誠</b>　Jason Su<br>經營企劃部　經理　#3105</div>`,
+  check: t => /1\s*f|1\s*樓|一樓|樓下|管理(中心|室|處)|大廳|櫃台|櫃檯|包裹|快遞|dhl|簽收|[78]\s*[:：點]|[七八]點/i.test(t) ? "ok"
+    : /機場|香港|出國/.test(t) ? "董事會她一定得來，明天上午她還不會走。"
+    : /12\s*f|辦公室|座位/i.test(t) ? "她明天上午不會上 12 樓。"
+    : /會議室|董事長室/.test(t) ? "那是 10 點以後的事，我要的是在那之前。" : "我想不到她會去那裡。",
+  okText:"Harborline……\n好，我明天 7 點在 1F 等她。",
+  onOk: () => { later(() => toast("✓ 已傳送"), 2000); later(startDay4, 9000); }};
+// 第 14 題：財務長在董事長室盯著怡君發信。怡君寄出董事會延期通知，附上確認表；打勾的格子縮小看是 T1 和飛機（她要去桃園機場第一航廈）；蘇經理隨後來信問她會搭什麼、從哪走
+const CHEN_SHEET = {id:"chsh", from:"陳怡君", c:C.chen, sys:false, ask:true, q:"flight", who:"陳怡君 &lt;yijun.chen@qinghe-foods.com.tw&gt;", to:"收件者：晴禾一級主管; 經營企劃部",
+  subj:"【董事長室】11/5 董事會時間異動", pv:"各位主管好：今日董事會改至下午 2:00 召開，上午董事會議室設備檢修，請勿進入……",
+  body:`<p>各位主管好：</p><p>今日董事會改至<b>下午 2:00</b> 召開，上午董事會議室設備檢修，請勿進入。</p><p>附件為董事會資料各頁確認表，請各位撥冗開啟確認。</p>
+<div class="sig"><b>陳怡君</b>　董事長室　#1201</div>`, files:[{n:"11-5_董事會資料確認表.xlsx", sz:"18 KB", go:"xs"}],
+  check: t => SU_MORN.check(t) === "ok" ? "ok" : "收到，謝謝確認。",
+  okText:"收到，謝謝確認。",
+  onOk: () => { later(() => toast("✓ 已傳送"), 2000); later(() => { arrive([{id:"sumn2", from:"蘇志誠", c:C.su, sys:true, who:"蘇志誠 &lt;jc.su@qinghe-foods.com.tw&gt;", to:"收件者：王小明",
+    subj:"RE: 估值檔下載紀錄", pv:"怡君剛剛把你的回信拿給我看了……", body:`<p>怡君剛剛把你的回信拿給我看了。</p><p>……T1。她的位子已經空了。我現在去機場，董事長那邊你幫我說一聲。</p><p style="color:var(--muted)">從我的 iPhone 傳送</p>`}]); notify(MAILS[0]); later(startFinal, 9000); }, 6000); }};
+const SU_MORN = {id:"sumn", from:"蘇志誠", c:C.su, sys:false, ask:true, q:"flight", who:"蘇志誠 &lt;jc.su@qinghe-foods.com.tw&gt;", to:"收件者：王小明",
+  subj:"RE: 估值檔下載紀錄", pv:"她 7:30 下來簽收了。我說會前想先跟她談，她說 9:30 到董事長室……",
+  hints:["蘇經理在等她。怡君剛寄來的通知特地附了一份確認表，而財務長這時候人就在董事長室。",
+    "打開確認表，別一格一格看，把整張表縮小來看。右下角可以調縮放。",
+    "詳解：確認表右下角把縮放調到 30% 左右，打勾的格子排成「T1」和一架飛機。怡君被盯著，只能這樣說：財務長要搭飛機，從桃園機場第一航廈走。回覆蘇經理：飛機，第一航廈（T1）。"],
+  body:`<p>她 7:30 下來簽收了。我說會前想先跟她談，她說 9:30 到董事長室。</p><p>我先回座位，有什麼狀況直接回我。</p>
+<p style="color:var(--muted)">從我的 iPhone 傳送</p>`,
+  check: t => /機場|飛機|班機|航班|航廈|t\s*1|✈|香港|出國|出境|桃園|跑|逃|閃/i.test(t) ? "ok"
+    : /包裹|1\s*f|管理/i.test(t) ? "包裹她剛剛已經拿走了。" : /下午|2\s*點|延期|延後/.test(t) ? "延到下午？董事長沒跟我說啊。" : "好，我在這裡等她。",
+  okText:"……T1。\n我現在去機場，董事長那邊你幫我說一聲。",
+  onOk: () => { later(() => toast("✓ 已傳送"), 2000); later(startFinal, 9000); }};
+CHEN_SHEET.hints = SU_MORN.hints;
+// 怡君的通知寄出後，蘇經理發現她不見了，直接問她會怎麼走
+const SU_ASK = {...SU_MORN, id:"suask", pv:"她 7:30 下來簽收完包裹，說 9:30 會到董事長室。結果現在位子上沒人……",
+  body:`<p>她 7:30 下來簽收完包裹，說 9:30 會到董事長室。結果現在位子上沒人，包包也不見了。</p><p>怡君那封我也收到了，董事長根本不知道要延期。</p><p>財務處的人說她最近一直在講要出國，但沒人知道她從哪裡走。怡君特地附了一份表，你那邊有看出什麼嗎？</p><p style="color:var(--muted)">從我的 iPhone 傳送</p>`};
+// 第 15 題：蘇經理在 T1 攔到她，她拿出「董事長授權、林律師見證」的授權書。
+// 破綻：會辦欄是蘇經理 9 月初就換掉的舊圓章（第 9 題）；9/24 上午 10:00 林律師在臺北地院第 12 法庭開庭（第 1 題），不可能 10:15 在事務所見證
+const AUTH_DOC = `<div style="margin:16px 0;max-width:460px;border:1px solid #c8c6c4;border-radius:4px;overflow:hidden">
+<div style="background:#f3f2f1;color:#323130;padding:6px 10px;font-size:12px">📎 IMG_4471.pdf（掃描）</div>
+<div style="background:#fffdf8;color:#222;padding:16px 18px;font-size:13px;line-height:1.8">
+<div style="text-align:center;font-weight:700;font-size:16px;letter-spacing:4px;margin-bottom:8px">授　權　書</div>
+茲授權本公司財務長<b>張美玲</b>，代表本公司就「藍海專案」與 <b>Harborline Capital Ltd.</b> 進行估值資訊之交換及議價事宜，相關資料之提供視為本公司授權範圍。<br>
+<table style="width:100%;margin-top:12px;border-collapse:collapse;text-align:center"><tr>${[["授權人", "董事長　何正雄", "ho", 2], ["會辦", "經營企劃部　蘇志誠", "su", -3]].map(([t, n, k, r]) => `<td style="border:1px solid #999;padding:4px 0 6px;width:50%"><div style="font-size:12px;color:#555">${t}</div><div style="font-size:12px">${n}</div>${stamp(k, r)}</td>`).join("")}</tr></table>
+<div style="margin-top:10px;border-top:1px dashed #bbb;padding-top:8px">見證人：恆信法律事務所　<span style="font:italic 20px 'Snell Roundhand','Brush Script MT',cursive;color:#1a3a8a">林志遠</span><br>見證時間：中華民國 115 年 9 月 24 日 上午 10 時 15 分<br>見證地點：恆信法律事務所（台北市中正區）</div>
+</div></div>`;
+const SU_AUTH = {id:"suauth", from:"蘇志誠", c:C.su, sys:false, ask:true, q:"auth", who:"蘇志誠 &lt;jc.su@qinghe-foods.com.tw&gt;", to:"收件者：王小明",
+  subj:"RE: 估值檔下載紀錄", pv:"在 T1 報到櫃台攔到她了。她拿出這張……",
+  hints:["蘇經理需要你找出授權書的破綻。看看上面每一個章、每一個名字、每一個時間。",
+    "會辦欄的章，你在核對費用單那題看過兩種。見證的林律師，你在第一天排會議時查過他那陣子的行程。",
+    "詳解：會辦欄蓋的是蘇經理的舊圓章，他 9 月初就換成方章了，舊章本來該交給怡君銷毀；另外 9/24 上午 10:00 林律師在臺北地院第 12 法庭開庭（司法院開庭進度查詢，115 年度訴字第 812 號），不可能 10:15 在事務所見證。回覆任一個破綻都可以。"],
+  body:`<p>在 T1 報到櫃台攔到她了。她拿出這張，說董事長授權過、林律師也見證過，寄估值檔給 Harborline 是公司授權的。</p>
+<p>航警說有授權書就不能攔人。董事長在開會，電話打不通。</p><p>你幫我看一下，這張有沒有問題。</p>${AUTH_DOC}<p style="color:var(--muted)">從我的 iPhone 傳送</p>`,
+  check: t => /沒問題|沒有問題|看起來正常|放行|讓她走|合法/.test(t) && !/章|開庭|法院|法庭/.test(t)
+      ? {fail:["經查台端於 11/5（週四）協助確認之授權文件，經董事長證實係屬偽造，致本公司機密資料當事人得以出境。"], comfort:["小明，她拿著那張授權書過了海關。", "後來董事長說他從沒簽過那種東西，但已經來不及了。", "蘇經理在機場坐了很久才回來。"]}
+    : /章|印/.test(t) && /舊|圓|方|換|以前|之前|過期|不對|不一樣|不同|錯|假|怪|問題/.test(t) || /開庭|法院|法庭|不在場|不可能|在開庭|9\s*\/\s*24|見證|(時間|日期)(不對|有問題|怪|錯)/.test(t) ? "ok"
+    : /董事長|何正雄/.test(t) ? "董事長的章我認不出真假。有沒有更確定的地方？"
+    : /律師|林志遠/.test(t) ? "林律師怎麼了？你說清楚一點。" : "她就是靠這張在拖時間。你再看一下。",
+  okText:"你說得對。\n我剛打給林律師，他說 9/24 那天上午他在法院開庭，從沒見過這張紙。會辦欄那顆，還是我 9 月初就換掉的舊章。\n航警已經把她請到旁邊了。董事長剛回電，說他從來沒簽過這種東西。\n謝謝你，小明。",
+  onOk: () => { later(() => toast("✓ 已傳送"), 2000); later(() => { clock = 15 * 60 + 25; arrive([{id:"end", from:"林子晴", c:C.lin, sys:true, who:"林子晴 &lt;tzuching.lin@qinghe-foods.com.tw&gt;", to:"收件者：王小明",
+    subj:"今天 3:30，茶水間見", pv:"聽說了……", body:`<p>聽說了。財務長在機場被攔下來，怡君姐下午自己去找了董事長。</p><p>以恩說，她想回來喝一杯下午茶。</p><p>3:30 茶水間，你週一訂的那 12 杯，剛好今天送到 🧋</p><p>子晴</p>${resultCard()}`}]); notify(MAILS[0]); later(() => { arrive([THANKS]); notify(MAILS[0]); toast("全劇終　謝謝遊玩"); }, 9000); }, 12000); }};
+// 結局彩蛋：作者的謝幕信，附官網與抖內（抖內可以許願下一款遊戲）
+const THANKS_TAIL = `<p>還沒玩過前作的話，可以玩玩第一代<a href="https://17kuku.aiqkangber.com/mail1/" target="_blank" rel="noopener">《冒牌信箱》</a>：有人盜用你的帳號栽贓你，你得把真正的人抓出來 👾</p>
+<p>平常我在 <a href="https://aiqkangber.com" target="_blank" rel="noopener">Q kangber 官網</a>寫 AI 和自動化的實作文章，有興趣可以來逛逛。</p>
+<p>如果你玩得開心，可以掃下面的碼請我喝杯飲料 ☕ 轉帳時在備註寫下你想玩的下一款遊戲，就算許願了（不一定會做，當作純支持就好 🥰）</p>
+<div style="display:inline-block;text-align:center;border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:4px 0 12px"><img src="img/donate-qr.png" alt="街口支付收款碼" width="180" height="180" style="display:block"><small style="color:var(--muted)">街口或任何銀行 App 都能掃（TWQR）</small></div>
+<p>qkangber</p>`;
+const THANKS = {id:"thanks", from:"阿康（遊戲作者）", c:"#0f6cbd", sys:true, ext:true, who:"阿康（Q kangber）", to:"收件者：王小明",
+  subj:"謝謝你玩到最後 🥹", pv:"嗨，我是做這款遊戲的阿康。謝謝你一路把信讀完、把謎解開……",
+  body:`<p>嗨，我是做這款遊戲的阿康。</p><p>謝謝你一路把信讀完、把謎解開，還把財務長攔在 T1 🤣</p>` + THANKS_TAIL};
+const THANKS_BAD = {id:"thanks", from:"阿康（遊戲作者）", c:"#0f6cbd", sys:true, ext:true, who:"阿康（Q kangber）", to:"收件者：王小明",
+  subj:"差一點點就攔到了 😭", pv:"嗨，我是做這款遊戲的阿康。財務長這次從 T1 溜走了……",
+  body:`<p>嗨，我是做這款遊戲的阿康。</p><p>財務長這次從 T1 溜走了 😭 不過你都走到最後一題了，真的很厲害 🥹</p>
+<p>那張授權書上其實藏了兩個破綻，一個跟章有關，一個跟時間有關。人事通知裡的「重新來過」可以回到第 15 題，再看一次就好。</p>` + THANKS_TAIL};
+function startFinal(){ clock = 10 * 60 + 12; arrive([SU_AUTH]); notify(MAILS[0]); }
+function startDay4(){
+  MAILS.forEach(m => { if (!m.date && (!m.box || m.box === "sent")) m.date = TODAY + " " + m.tm; if (m.grp === "昨天") m.grp = "更早"; if (m.grp === "今天") m.grp = "昨天"; });
+  TODAY = "2026/11/5（週四）"; clock = 8 * 60 + 10;
+  days.forEach((d, i) => d[2] = i === 3 ? 1 : 0); drawCal();
+  toast("隔天　11 月 5 日（週四）早上");
+  // 怡君的通知和蘇經理的追問同時在收件匣
+  arrive([CHEN_SHEET]); clock = 8 * 60 + 16; arrive([SU_ASK]); notify(MAILS[0]);
+}
+function startParcel(){ arrive([PARCEL, SU_WHERE]); notify(MAILS[0]); }
+function startDeck(){
+  clock = 14 * 60 + 20;
+  arrive([SU_LOG]); notify(MAILS[0]);
+}
+const DECK = [
+  {t:"藍海專案", mini:"董事會簡報", h:`<div class="cover"><div class="cv-tag">極機密　限董事會成員閱覽</div><h1>藍海專案</h1><p class="cv-sub">股權收購案　董事會決議報告</p><p class="cv-meta">2026 年 11 月 5 日（週四）　第 14 屆第 9 次董事會<br>報告單位：經營企劃部　協辦：財務處、董事長室</p><div class="cv-co">晴禾食品股份有限公司</div></div>`},
+  {t:"議程", mini:"交易架構／估值區間…", h:`<h2>議程</h2><ol class="ag"><li><b>01</b>交易架構<span>3</span></li><li><b>02</b>估值區間<span>4</span></li><li><b>03</b>盡職調查進度<span>5</span></li><li><b>04</b>時程規劃<span>6</span></li><li><b>05</b>估值檔存取紀錄<span>7</span></li><li><b>06</b>風險評估<span>8</span></li><li><b>07</b>決議事項<span>9</span></li></ol><div class="ft">晴禾食品｜藍海專案｜<b style="color:#c43e1c">極機密</b>｜2</div>`},
+  {t:"交易架構", mini:"現金收購 100% 股權", h:`<h2>交易架構</h2><table><tr><th style="width:28%">項目</th><th>內容</th></tr>
+<tr><td>收購方</td><td>藍海（代號）／亞洲區消費品集團</td></tr><tr><td>標的</td><td>晴禾食品股份有限公司 100% 已發行股份</td></tr>
+<tr><td>交易形式</td><td>全額現金收購，公開收購後下市</td></tr><tr><td>經營團隊</td><td>原經營團隊留任兩年，品牌與員工權益維持不變</td></tr>
+<tr><td>財務顧問</td><td>本公司：財務處自行評估　收購方：外部投顧</td></tr></table><div class="ft">晴禾食品｜藍海專案｜<b style="color:#c43e1c">極機密</b>｜3</div>`},
+  {t:"估值區間", mini:"每股 52～58 元", h:`<h2>估值區間</h2><div class="kpis"><div><small>對方初步報價</small><b>58.0</b><i>元／股</i></div><div><small>本公司底線</small><b style="color:#c43e1c">52.0</b><i>元／股</i></div><div><small>近三月均價</small><b>44.6</b><i>元／股</i></div><div><small>溢價（以報價計）</small><b>30.0%</b><i>較均價</i></div></div>
+<div class="bars"><div><span>近三月均價</span><i style="width:58%"></i><em>44.6</em></div><div><span>同業 EV/EBITDA 中位數</span><i style="width:66%"></i><em>50.8</em></div><div><span>本公司底線</span><i class="r" style="width:68%"></i><em>52.0</em></div><div><span>對方初步報價</span><i style="width:75%"></i><em>58.0</em></div></div>
+<p class="note2">※ 底線由財務長於 9/29 訂定；52 元以下不進入意向書階段。</p><div class="ft">晴禾食品｜藍海專案｜<b style="color:#c43e1c">極機密</b>｜4</div>`},
+  {t:"盡職調查進度", mini:"會計師／律師", h:`<h2>盡職調查進度</h2><table><tr><th>項目</th><th>執行單位</th><th>預計完成</th><th>狀態</th></tr>
+<tr><td>財務查核</td><td>誠信聯合會計師事務所</td><td>10/20</td><td><span class="pill ok">已完成</span></td></tr>
+<tr><td>法律查核</td><td>恆信法律事務所　林志遠律師</td><td>11/10</td><td><span class="pill wip">進行中</span></td></tr>
+<tr><td>稅務查核</td><td>誠信聯合會計師事務所</td><td>11/12</td><td><span class="pill wip">進行中</span></td></tr>
+<tr><td>商標與食安</td><td>經營企劃部</td><td>11/15</td><td><span class="pill no">未開始</span></td></tr></table>
+<p class="note2">※ 虛擬資料室僅開放會計師與律師，存取紀錄由資訊處保存。</p><div class="ft">晴禾食品｜藍海專案｜<b style="color:#c43e1c">極機密</b>｜5</div>`},
+  {t:"時程規劃", mini:"11/5 董事會…", h:`<h2>時程規劃</h2><div class="tl"><div class="on"><b>11/5</b><span>董事會決議</span></div><div><b>11/20</b><span>簽署意向書</span></div><div><b>12/10</b><span>重大訊息公告</span></div><div><b>2027 Q1</b><span>公開收購</span></div><div><b>2027 Q2</b><span>交割完成</span></div></div>
+<p class="note2">※ 重大訊息公告前，所有知情人員列入內線交易防制名單。</p><div class="ft">晴禾食品｜藍海專案｜<b style="color:#c43e1c">極機密</b>｜6</div>`},
+  {t:"估值檔存取紀錄", mini:"10/1 17:42…", log:true},
+  {t:"風險評估", mini:"消息提前外流", h:`<h2>風險評估</h2><table><tr><th>風險</th><th>影響</th><th>可能性</th><th>因應</th></tr>
+<tr><td>消息提前外流</td><td><span class="pill no">高</span></td><td><span class="pill no">高</span></td><td>限縮知情名單、調查 10/1 外流經過</td></tr>
+<tr><td>對方藉外流資訊壓價</td><td><span class="pill no">高</span></td><td><span class="pill wip">中</span></td><td>堅守底線，不提前揭露估值</td></tr>
+<tr><td>主管機關調查內線交易</td><td><span class="pill no">高</span></td><td><span class="pill wip">中</span></td><td>保存存取紀錄，配合調查</td></tr>
+<tr><td>員工流失</td><td><span class="pill wip">中</span></td><td><span class="pill ok">低</span></td><td>宣布留任與獎酬方案</td></tr></table><div class="ft">晴禾食品｜藍海專案｜<b style="color:#c43e1c">極機密</b>｜8</div>`},
+  {t:"決議事項", mini:"董事會決議事項", h:`<h2>決議事項</h2><ol class="ag rs"><li><b>案一</b>是否同意進入意向書階段（底線每股 52 元）</li><li><b>案二</b>授權董事長與收購方議定意向書條款</li><li><b>案三</b>成立專案小組，釐清 10/1 估值檔外流經過</li></ol><p class="note2">報告人：經營企劃部　蘇志誠</p><div class="ft">晴禾食品｜藍海專案｜<b style="color:#c43e1c">極機密</b>｜9</div>`},
+];
+const LOG = [{id:"c", cells:["10/1　17:42", "陳怡君", "開啟"]}, {id:"z", cells:["10/1　18:05", "張美玲", "下載"]}, {id:"y", cells:["10/2　09:10", "周以恩", "開啟"]}];
+const PP_TABS = ["檔案", "常用", "插入", "繪圖", "設計", "轉場", "動畫", "投影片放映", "校閱", "檢視", "說明"];
+// 開頭是 * 的是能按的按鈕
+const PP_RIB = {檔案:["資訊", "*另存新檔", "列印", "共用"], 常用:["貼上", "|", "新投影片", "版面配置", "|", "微軟正黑體", "18", "B", "I", "U", "|", "項目符號", "對齊"],
+  插入:["新投影片", "表格", "圖片", "圖案", "圖示", "文字方塊", "|", "*註解"], 繪圖:["畫筆", "螢光筆", "橡皮擦"], 設計:["佈景主題", "變化", "設計工具"],
+  轉場:["無", "淡出", "推入", "擦去"], 動畫:["無", "出現", "淡出", "飛入"], 投影片放映:["從首張投影片", "從目前投影片"],
+  校閱:["拼字檢查", "協助工具檢查", "|", "*新增註解", "*顯示註解"], 檢視:["標準", "投影片瀏覽", "備忘稿", "縮放"], 說明:["說明", "意見反應"]};
+const PP_PPL = [["蘇志誠", "jc.su", C.su], ["張美玲", "ml.chang", "#498205"], ["何正雄", "ch.ho", "#4f6bed"], ["陳怡君", "yijun.chen", C.chen], ["林子晴", "tzuching.lin", C.lin]];
+let ppCur = 0, ppTab = "常用", ppSel = "", ppEdit = "", ppGone = false, ppCaught = false, ppPop = false, deckOn = false, ppDraft = null, deckT = [];
+const cmts = [];
+const ppEsc = x => x.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const rowText = r => r.cells.filter(Boolean).join("　");
+function drawDeck(){
+  document.getElementById("pp-pr").innerHTML = (ppGone ? "" : `<span class="av her" data-n="張美玲" id="pp-her" title="張美玲 正在編輯">張</span>`) +
+    `<span class="av" data-n="${ME}" title="${ME}（您）">${ME[0]}</span>` +
+    (ppPop && !ppGone ? `<div class="pp-pop"><b>張美玲</b><small>正在編輯 · 投影片 7</small><button id="pp-goher">移至位置</button></div>` : "");
+  document.getElementById("pp-tabs").innerHTML = PP_TABS.map(t => `<span class="${t === ppTab ? "on" : ""}">${t}</span>`).join("");
+  document.getElementById("pp-rib").innerHTML = PP_RIB[ppTab].map(b => b === "|" ? `<span class="sep"></span>` : `<button${b[0] === "*" ? ` data-pp="${b.slice(1)}"` : ""}>${b.replace(/^\*/, "")}</button>`).join("");
+  document.getElementById("pp-th").innerHTML = DECK.map((d, i) => `<div class="pp-t${i === ppCur ? " on" : ""}" data-s="${i}"><span>${i + 1}</span><div class="mini"><div class="pp-s pp-mini">${slideHTML(i)}</div>${i === 6 && !ppGone ? `<i class="flag"></i>` : ""}</div></div>`).join("");
+  document.getElementById("pp-s").innerHTML = slideHTML(ppCur);
+  document.getElementById("pp-st").innerHTML = `<span>投影片 ${ppCur + 1} / ${DECK.length}</span><span>${ppGone ? "" : ppCur === 6 ? "張美玲 也在這張投影片上" : "張美玲 正在編輯投影片 7"}</span>`;
+}
+function slideHTML(n){
+  const d = DECK[n];
+  return d.log ? `<h2>估值檔存取紀錄</h2><p style="margin-bottom:2cqw">檔案：藍海 估值區間（給董事長）.xlsx</p>
+    <table><tr><th>時間</th><th>人員</th><th>動作</th></tr>${LOG.map(r => { const last = Math.max(0, r.cells.map(Boolean).lastIndexOf(true));
+      return `<tr data-r="${r.id}" class="${ppSel === r.id ? "sel" : ""}${cmts.some(c => c.r === r.id && !c.gone) ? " cmt" : ""}">${r.cells.map((c, i) => `<td>${ppEsc(c)}${ppEdit === r.id && i === last ? `<i class="cc"></i>` : ""}</td>`).join("")}</tr>`; }).join("")}</table>
+    <div class="ft">資料來源：資訊服務台　檔案稽核紀錄（11/3 匯出）</div>` : d.h;
+}
+function drawCm(){
+  const pane = document.getElementById("pp-cm"), by = n => `<div class="by"><span class="av" data-n="${n}" style="background:#c19c00">${n[0]}</span><b>${n}</b></div>`;
+  const card = c => c.gone ? `<div class="pp-cd gone">張美玲 刪除了這則註解。</div>`
+    : `<div class="pp-cd">${by(c.by)}<div class="q">${ppEsc(c.quote)}</div><div>${ppEsc(c.text).replace(/@(\S+)/g, '<span class="mt">@$1</span>')}</div></div>`;
+  const draft = ppDraft ? `<div class="pp-cd">${by(ME)}<div class="q">${ppEsc(ppDraft.quote)}</div><textarea id="pp-in" placeholder="開始交談。使用 @ 提及某人。"></textarea><div class="pp-sug" id="pp-sug" hidden></div>
+    <div class="warn" id="pp-warn"></div><div class="a"><button id="pp-cancel">取消</button><button class="send" id="pp-post">張貼</button></div></div>` : "";
+  pane.innerHTML = `<div class="pp-cm-h"><b>註解</b><button class="nw" id="pp-nw">＋ 新增</button><button id="pp-cmx" aria-label="關閉">✕</button></div>
+    <div class="pp-cm-l">${draft}${cmts.slice().reverse().map(card).join("")}${!ppDraft && !cmts.length ? `<div class="pp-cm-e">沒有任何註解。選取內容並新增註解即可開始交談。</div>` : ""}</div>`;
+  if (ppDraft) document.getElementById("pp-in").focus();
+}
+// 張美玲的動作：照時間排好，玩家留下證據或被抓到時整串取消
+function herRun(steps){ let t = 0; steps.forEach(([d, f]) => { t += d; deckT.push(setTimeout(f, t)); }); }
+function herStop(){ deckT.forEach(clearTimeout); deckT = []; }
+const bs = id => [0, () => { const r = LOG.find(x => x.id === id); if (!r) return; const i = r.cells.map(Boolean).lastIndexOf(true); if (i >= 0) r.cells[i] = [...r.cells[i]].slice(0, -1).join(""); drawDeck(); }];
+const ty = (id, i, s) => [0, () => { const r = LOG.find(x => x.id === id); if (r){ r.cells[i] += s; drawDeck(); } }];
+const wait = (ms, f) => [ms, f || (() => {})];
+const dropRow = id => { const i = LOG.findIndex(x => x.id === id); if (i >= 0) LOG.splice(i, 1); if (ppSel === id) ppSel = ""; if (ppEdit === id) ppEdit = ""; drawDeck(); };
+const slow = (n, ms, f) => Array.from({length:n}, () => { const s = f(); s[0] = ms; return s; });
+const HER_SCRIPT = () => [
+  wait(3000, () => { ppEdit = "c"; drawDeck(); }),
+  ...slow(15, 350, () => bs("c")),
+  wait(800, () => dropRow("c")),
+  wait(2500, () => { ppEdit = "z"; drawDeck(); }),
+  ...slow(2, 1200, () => bs("z")),
+  wait(3500), ty("z", 2, "下"), wait(400, () => ty("z", 2, "載")[1]()),
+  wait(12000),
+  ...slow(15, 1100, () => bs("z")),
+  wait(600, () => { dropRow("z"); ppGone = true; drawDeck(); if (!done.deck) later(() => fail("deck",
+    ["經查本公司藍海專案估值檔之存取紀錄，於 11/4（週三）下午遭人刪除；系統顯示，當時開啟該簡報者僅剩台端一人。"],
+    ["小明，第 7 頁被刪光的時候，檔案裡只剩你一個人。", "財務長跟董事長說，是你把紀錄刪掉的。", "後續的部分我會繼續處理，你保重。"]), 2500); }),
+];
+function deckOpened(){
+  if (!deckOn && !done.deck && MAILS.some(m => m.id === "shr")){ deckOn = true; herRun(HER_SCRIPT()); }
+  drawDeck(); drawCm();
+}
+function newCmt(){
+  const r = ppCur === 6 && LOG.find(x => x.id === ppSel);
+  ppDraft = {r: r ? r.id : "", quote: r ? rowText(r) : `投影片 ${ppCur + 1}：${DECK[ppCur].t}`};
+  document.getElementById("pp-cm").hidden = false; drawCm();
+}
+// 她看到註解：先刪註解、再刪那一列，最後寄解僱信
+function herCatch(c, lines, comfort){
+  herStop(); ppCaught = true;
+  herRun([wait(2500, () => { c.gone = true; drawCm(); drawDeck(); }), wait(1500, () => { dropRow("c"); dropRow("z"); }), wait(1200, () => { ppGone = true; drawDeck(); later(() => fail("deck", lines, comfort), 1500); })]);
+}
+function postCmt(){
+  const inp = document.getElementById("pp-in"), text = inp.value.trim().normalize("NFKC");
+  if (!text) return toast("請輸入註解");
+  // 蘇經理信裡寫「@我」，玩家照打 @我、@蘇、@志誠 都算提及他；其他對不到人的 @ 不送出，提示從清單選
+  const ment = PP_PPL.map(p => p[0]).filter(n => new RegExp("@\\s*" + n).test(text) || (n === "蘇志誠" && /@\s*(蘇|志誠|我(?![們的])|經理)/.test(text)));
+  const loose = text.match(/@\s*([^\s@，,。]{0,6})/);
+  if (loose && !ment.length) return document.getElementById("pp-warn").textContent = `找不到「@${loose[1]}」這個人，請從輸入 @ 後跳出的清單選擇。`;
+  if (ment.includes("林子晴")) return document.getElementById("pp-warn").textContent = "林子晴 沒有這份檔案的存取權，無法通知對方。";
+  const c = {r:ppDraft.r, quote:ppDraft.quote, text, by:ME}; cmts.push(c); ppDraft = null; drawCm(); drawDeck();
+  if (done.deck || ppGone || ppCaught) return;
+  if (ment.includes("何正雄")) return herCatch(c, ["經查台端於 11/4（週三）在董事會簡報中，對本公司財務長提出不實指控。", "董事長已向財務長查證，相關紀錄係系統誤植。"],
+    ["小明，董事長收到你的 @，第一件事就是打給財務長。", "她說那是系統誤植。十分鐘後，那一頁就不見了。", "蘇經理說，要是先讓他收到就好了……", "後續的部分我會繼續處理，你保重。"]);
+  if (ment.includes("陳怡君")) return herCatch(c, ["經查台端於 11/4（週三）未經授權修改本公司藍海專案董事會簡報。"],
+    ["小明，怡君姐收到你的 @，馬上就跑去財務長辦公室了。", "她是幫財務長做事的人啊……", "後續的部分我會繼續處理，你保重。"]);
+  if (ment.includes("張美玲")) return herCatch(c, ["經查台端於 11/4（週三）未經授權修改本公司藍海專案董事會簡報。"],
+    ["小明，你直接 @ 了財務長……", "她在註解底下回了一句「謝謝提醒」，然後那一頁就沒了。", "後續的部分我會繼續處理，你保重。"]);
+  if (!ment.includes("蘇志誠")) return herCatch(c, ["經查台端於 11/4（週三）未經授權修改本公司藍海專案董事會簡報。"],
+    ["小明，你的註解她看到了。", "她把註解跟那一列一起刪掉，什麼都沒留下，沒有任何人收到通知。", "後續的部分我會繼續處理，你保重。"]);
+  // 註解沒標在她那一列：蘇經理收到的通知裡沒有她的名字
+  // 註解沒標在她那一列：她照樣刪掉，蘇經理從會議室回一句，題目繼續
+  if (c.r !== "z" || !c.quote.includes("張美玲")){
+    deckT.push(setTimeout(() => { c.gone = true; drawCm(); drawDeck(); }, 2500));
+    const say = c.r === "c" ? "怡君的事我們知道了，我要的是她背後那個人。" : "你標的這段，我看不出哪裡不對。";
+    later(() => { arrive([{id:"sm" + Date.now(), from:"蘇志誠", c:C.su, sys:true, who:"蘇志誠 &lt;jc.su@qinghe-foods.com.tw&gt;", to:"收件者：王小明",
+      subj:"RE: 藍海_董事會簡報.pptx", pv:say, body:`<p>${say}</p><p style="color:var(--muted)">從我的 iPhone 傳送</p>`}]); notify(MAILS[0]); miss(); }, 3500);
+    return;
+  }
+  done.deck = true; herStop();
+  herRun([wait(3000, () => { c.gone = true; drawCm(); drawDeck(); }), wait(1500, () => { dropRow("c"); dropRow("z"); }), wait(2000, () => { ppGone = true; drawDeck(); toast("張美玲 已離開簡報"); }),
+    wait(5000, () => { arrive([{id:"sd" + Date.now(), from:"蘇志誠", c:C.su, sys:true, who:"蘇志誠 &lt;jc.su@qinghe-foods.com.tw&gt;", to:"收件者：王小明",
+      subj:"RE: 藍海_董事會簡報.pptx", pv:"剛開完會，手機一開就跳出這封……",
+      body:`<p>剛開完會，手機一開就跳出這封：</p><div class="cv-sep">寄件者：${ME}（透過 PowerPoint）　主旨：${ME} 在「藍海_董事會簡報.pptx」中提及了您</div>
+<p style="border-left:3px solid var(--line);padding-left:10px;color:var(--fg2)">「${ppEsc(c.quote)}」<br>${ppEsc(c.text)}</p>
+<p>回去看，第 7 頁已經被清光了，連你的註解都不在。</p><p>她刪得掉簡報，刪不掉我信箱裡這封。通知信是系統寄的，上面有時間，也有原文。</p><p>明天的會，我們手上終於有東西了。</p><div class="sig"><b>蘇志誠</b>　#3105</div>`}]);
+      notify(MAILS[0]); later(() => toast("✓ 註解已發佈．試玩版到此為止"), 3000); })]);
+}
+// 通知信的「移至註解」：直接開到第 7 頁並打開註解窗格
+document.addEventListener("click", e => { if (!e.target.closest("[data-ppcmt]")) return; ppCur = 6; document.getElementById("pp-cm").hidden = false; drawDeck(); drawCm(); });
+const ppEl = document.getElementById("pp");
+ppEl.addEventListener("click", e => {
+  const t = e.target;
+  if (t.closest("#pp-x")) return go("mail");
+  if (t.closest("#pp-shr")) return toast("您沒有共用此檔案的權限");
+  if (t.closest("#pp-her")){ ppPop = !ppPop; return drawDeck(); }
+  if (t.closest("#pp-goher")){ ppPop = false; ppCur = 6; return drawDeck(); }
+  if (ppPop && !t.closest(".pp-pop")){ ppPop = false; drawDeck(); }
+  const tab = t.closest(".pp-tabs span"); if (tab){ ppTab = tab.textContent; return drawDeck(); }
+  const th = t.closest(".pp-t[data-s]"); if (th){ ppCur = +th.dataset.s; ppSel = ""; return drawDeck(); }
+  const tr = t.closest(".pp-s tr[data-r]"); if (tr){ ppSel = tr.dataset.r; return drawDeck(); }
+  if (t.closest(".pp-s")){ ppSel = ""; return drawDeck(); }
+  const act = t.closest("[data-pp]")?.dataset.pp;
+  if (act === "另存新檔") return toast("檔案擁有者已停用此檔案的下載功能。");
+  if (act === "註解" || act === "新增註解" || t.closest("#pp-nw")) return newCmt();
+  if (act === "顯示註解" || t.closest("#pp-cmb")){ const p = document.getElementById("pp-cm"); p.hidden = !p.hidden; return drawCm(); }
+  if (t.closest("#pp-cmx")){ ppDraft = null; return document.getElementById("pp-cm").hidden = true; }
+  if (t.closest("#pp-cancel")){ ppDraft = null; return drawCm(); }
+  if (t.closest("#pp-post")) return postCmt();
+  const o = t.closest("#pp-sug .o"); if (o){ const inp = document.getElementById("pp-in");
+    inp.value = inp.value.replace(/@[^\s@]*$/, "@" + o.dataset.n + " "); document.getElementById("pp-sug").hidden = true; inp.focus(); }
+});
+ppEl.addEventListener("dblclick", e => { const tr = e.target.closest(".pp-s tr[data-r]"); if (tr && tr.dataset.r === ppEdit) toast("張美玲 正在編輯此區域。"); });
+ppEl.addEventListener("input", e => {
+  if (e.target.id !== "pp-in") return;
+  const box = document.getElementById("pp-sug"), m = e.target.value.slice(0, e.target.selectionStart).match(/@([^\s@]*)$/);
+  if (!m){ box.hidden = true; return; }
+  const list = PP_PPL.filter(([n, a]) => !m[1] || n.includes(m[1]) || a.includes(m[1].toLowerCase()));
+  box.innerHTML = `<div class="h">建議的人員</div>` + list.map(([n, a, c]) => `<div class="o" data-n="${n}"><span class="av" data-n="${n}" style="background:${c}">${n[0]}</span><div>${n}<small>${pz(a + "@qinghe-foods.com.tw")}</small></div></div>`).join("");
+  box.hidden = !list.length;
+});
+
+// 轉寄：開新郵件，主旨加 FW:，內文附上原信
+let fwdOf = "";
+function openForward(m){
+  NEWBTN.click(); fwdOf = m.id;
+  document.getElementById("nw-subj").value = "FW: " + m.subj;
+  document.getElementById("nw-body").value = `\n\n---------- 轉寄的郵件 ----------\n寄件者：${plain(m.who)}\n${plain(m.to)}\n主旨：${m.subj}\n\n${plain(m.body).replace(/\s{2,}/g, "\n").trim()}`;
+  document.getElementById("nw-to").focus();
+}
+read.addEventListener("click", e => { const b = e.target.closest('.acts [aria-label="轉寄"]'); if (b){ const m = MAILS.find(x => x.id === sel); if (m) openForward(m); } });
+document.querySelectorAll(".rbar .b").forEach(b => { if (b.textContent.includes("轉寄")) b.addEventListener("click", () => { const m = MAILS.find(x => x.id === sel); m ? openForward(m) : toast("請先選一封郵件"); }); });
+
+function startB1(){ arrive([IT_WARN]); notify(MAILS[0]); }
+
+// 收件者建議清單（像 Outlook 打字時跳出的聯絡人）；私人信箱要寄過一次才會出現在「最近」
+const DIR = [["蘇志誠","jc.su",C.su],["陳怡君","yijun.chen",C.chen],["林子晴","tzuching.lin",C.lin],["張美玲","ml.chang","#498205"],["何正雄","ch.ho","#4f6bed"],
+  ["周以恩","yien.chou",C.zhou],["人力資源處","hr",C.hr],["資訊服務台","it-service",C.it]].map(([n, a, c]) => [n, pz(a + "@qinghe-foods.com.tw"), c]).concat([["林志遠","lin@hengxin-law.com.tw",C.fw]]);
+function contacts(){
+  const sent = MAILS.filter(m => m.box === "sent").map(m => m.to.replace(/^收件者：/, "").replace(/&lt;|&gt;|<|>/g, " ").trim());
+  const recent = [...new Set(sent.map(x => (x.match(/[\w.+-]+@[\w-]+(\.[\w-]+)+/) || [""])[0]).filter(Boolean))]
+    .filter(a => !DIR.some(d => d[1] === a)).map(a => [a === ZHOU_MAIL ? "周以恩" : a, a, "#8a8886"]);
+  return recent.concat(DIR);
+}
+function drawSug(){
+  const inp = document.getElementById("nw-to"); if (!inp) return;
+  const q = inp.value.trim().toLowerCase(), box = document.getElementById("nw-sug");
+  const list = contacts().filter(([n, a]) => !q || n.toLowerCase().includes(q) || a.includes(q)).slice(0, 8);
+  if (!list.length || list.some(([, a]) => a === q)){ box.hidden = true; return; }
+  box.innerHTML = `<div class="h">${q ? "建議的連絡人" : "最近的人員"}</div>` + list.map(([n, a, c]) =>
+    `<div class="o" data-a="${a}"><span class="av" data-n="${n}" style="background:${c}">${n[0].toUpperCase()}</span><div>${n}<small>${a}</small></div></div>`).join("");
+  box.hidden = false;
+}
+read.addEventListener("focusin", e => { if (e.target.id === "nw-to") drawSug(); });
+read.addEventListener("input", e => { if (e.target.id === "nw-to") drawSug(); });
+read.addEventListener("mousedown", e => { const o = e.target.closest("#nw-sug .o"); if (!o) return;
+  e.preventDefault(); document.getElementById("nw-to").value = o.dataset.a; document.getElementById("nw-sug").hidden = true;
+  const sj = document.getElementById("nw-subj"); sj.value ? document.getElementById("nw-body").focus() : sj.focus(); });
+read.addEventListener("focusout", e => { if (e.target.id === "nw-to") setTimeout(() => { const b = document.getElementById("nw-sug"); if (b) b.hidden = true; }, 100); });
+// 新增郵件
+const NEWBTN = document.querySelector(".rbar .new");
+NEWBTN.addEventListener("click", () => {
+  sel = ""; renderList();
+  read.innerHTML = `<div class="cmpn"><div class="bar"><button class="send" id="nw-send">傳送</button><button class="x" id="nw-x">捨棄</button></div>
+    <div class="fld"><span>收件者</span><input id="nw-to" autocomplete="off"><div class="sug" id="nw-sug" hidden></div></div>
+    <div class="fld"><span>主旨</span><input id="nw-subj" placeholder="新增主旨" autocomplete="off"></div>
+    <textarea id="nw-body" placeholder="輸入內容"></textarea></div>`;
+  document.body.classList.add("reading"); document.getElementById("nw-to").focus();
+});
+read.addEventListener("click", e => {
+  if (e.target.closest("#nw-x")){ read.innerHTML = ""; document.body.classList.remove("reading"); return; }
+  if (!e.target.closest("#nw-send")) return;
+  // 收件者可能打成「周以恩 <yien.letters@gmail.com>」，有信箱就只取信箱來比對
+  const rawTo = document.getElementById("nw-to").value.trim().toLowerCase(), to = (rawTo.match(/[\w.+-]+@[\w-]+(\.[\w-]+)+/) || [rawTo])[0], subj = document.getElementById("nw-subj").value.trim(), body = document.getElementById("nw-body").value.trim().normalize("NFKC");
+  if (!to) return toast("請輸入收件者");
+  if (!body) return toast("請輸入內容");
+  read.innerHTML = ""; document.body.classList.remove("reading"); toast("郵件已傳送");
+  saveSent(to, subj || "（無主旨）", body);
+  if (to.includes("yien.chou@")) return later(() => { arrive([{...MAILS.find(m => m.id === "auto"), id:"auto" + Date.now(), unread:true}]); notify(MAILS[0]); }, 2000);
+  const fw = fwdOf; fwdOf = "";
+  const toLin = /tzuching.lin@|子晴/.test(rawTo);
+  if (toLin && /^inv/.test(fw) && !done.invite) return zhouGotInvite();
+  if (toLin && done.who && !done.invite && MAILS.some(m => m.id === "inv")) return later(() => { arrive([{from:"林子晴", c:C.lin, sys:true, id:"zk" + Date.now(), who:LIN_WHO, to:"收件者：王小明",
+    subj:"RE: " + (subj || "（無主旨）"), pv:ASK_FW, body:`<p>${ASK_FW}</p><p>子晴</p>`}]); notify(MAILS[0]); }, 2500);
+  if (/jc\.su@/.test(to) && MAILS.some(m => m.id === "inv") && !done.invite) return later(() => { arrive([{from:"蘇志誠", c:C.su, sys:true, id:"sa" + Date.now(), who:"蘇志誠 &lt;jc.su@qinghe-foods.com.tw&gt;", to:"收件者：王小明",
+    subj:"自動回覆：" + (subj || "（無主旨）"), pv:"我今天全天在桃園廠，明天早上回辦公室……", body:`<p>您好，我今天（11/3）全天在桃園廠，明天早上回辦公室，回覆可能較慢。</p><p>急事請撥分機 3105 轉手機。</p><div class="sig"><b>蘇志誠</b>　#3105</div>`}]); notify(MAILS[0]); }, 2000);
+  if (to === ZHOU_MAIL && done.find) return later(() => { arrive([{from:"Microsoft Outlook", c:"#605e5c", sys:true, id:"nd" + Date.now(), who:"Microsoft Outlook &lt;postmaster@qinghe-foods.com.tw&gt;", to:"收件者：王小明",
+    subj:"無法傳送：" + (subj || "（無主旨）"), pv:"您的郵件未傳送給 " + ZHOU_MAIL + "，收件者已被貴組織封鎖。", body:`<p>您的郵件未傳送給 <b>${ZHOU_MAIL}</b>。</p><p>收件者已被貴組織的資訊安全政策封鎖。</p>`}]); notify(MAILS[0]); }, 2000);
+  if (to !== ZHOU_MAIL) return;
+  later(() => {
+    const named = body.includes(ME) || body.includes(GIVEN), task = /營運檢討|會議|下午茶|禾茶|團購|團單|行事曆|共用|子晴|撤回|收回|排程|自動寄|藍海/i.test(body);
+    const askV = /估值/.test(body);
+    if (named && task && askV){
+      done.find = true;
+      arrive([{...ZHOU_REPLY, id:"zr" + Date.now(), subj:"RE: " + (subj || "（無主旨）"), body:ZHOU_REPLY.body + zhouHist(subj || "（無主旨）", body)}]); notify(MAILS[0]);
+      later(() => toast("✓ 已傳送"), 2500); later(startB1, 7000);
+    } else {
+      arrive([{from:"周以恩", c:C.zhou, ext:true, sys:true, who:`周以恩 &lt;${ZHOU_MAIL}&gt;`, to:"收件者：王小明", id:"zx" + Date.now(),
+        subj:"RE: " + (subj || "（無主旨）"), ...(named && task ? {pv:"嗯，你是接手我工作的人。找我有什麼事？", body:`<p>嗯，你是接手我工作的人。</p><p>找我有什麼事？</p>`} : {pv:"請問你是哪位？我不認識你。", body:`<p>請問你是哪位？我不認識你。</p><p>這個信箱我只給很少人，請不要再寄來了。</p>`})}]);
+      notify(MAILS[0]); later(() => miss(!named ? "信裡要寫你的姓名" : !task ? "信裡要提一件你接手過的任務" : "信裡要問她估值檔的事"), 1500);
+    }
+  }, 3000);
+});
+function startAfternoon(){
+  toast("🔔 提醒：12:10　12F 茶水間");
+  later(() => {
+    clock = 13 * 60 + 30;
+    MAILS.unshift(SCHED); renderList();
+    arrive([SCHED_WARN]); notify(MAILS[0]);
+    later(() => { arrive([LIN3]); notify(MAILS[0]); }, 6000);
+  }, 3500);
+}
+read.addEventListener("click", e => { if (!e.target.closest("#unsched")) return;
+  SCHED.canceled = true; show("zd3"); toast("已取消排程傳送"); });
+const RECALL_NOTE = {id:"recall", from:"林子晴", c:"#038387", who:"林子晴 &lt;tzuching.lin@qinghe-foods.com.tw&gt;", to:"收件者：王小明", q:"recall", sys:true,
+  subj:"回收：今日午餐地點異動", pv:"林子晴 想要回收郵件「今日午餐地點異動」。",
+  hints:["林子晴寄了一封主旨「今日午餐地點異動」的信，馬上又回收了，原信已經從收件匣刪掉。",
+    "被刪掉的信不一定救不回來。去你自己的「刪除的郵件」資料夾看看。",
+    "詳解：打開「刪除的郵件」，按清單上方的「復原此資料夾中已刪除的項目」，把林子晴那封救回來。她要你去「昨天幫大家訂的那 12 杯會送到的地方」：你在禾茶舖代訂的團購，送達地點是 12F 茶水間（子晴的代訂信和禾茶舖的訂單成立通知都有寫）。回覆林子晴「12F 茶水間」。"],
+  body:`<p>林子晴 想要回收郵件「今日午餐地點異動」。</p><p style="color:var(--muted)">2026/11/3（週二） 上午 9:58</p>`};
+let recoverable = [];
+function startDay2(){
+  // 換日：今天的信變成昨天，舊的變更早
+  MAILS.forEach(m => { if (!m.date && !m.box) m.date = TODAY + " " + m.tm; if (m.grp === "昨天") m.grp = "更早"; if (m.grp === "今天") m.grp = "昨天"; });
+  TODAY = "2026/11/3（週二）"; clock = 9 * 60 + 58;
+  days.forEach((d, i) => d[2] = i === 1 ? 1 : 0); drawCal();
+  toast("隔天　11 月 3 日（週二）上午");
+  const q4 = EV.find(e => e[4].startsWith("Q4 營運檢討")); if (q4) q4[4] = "Q4 營運檢討<br>B1 會議室";
+  drawCal(); clock = 9 * 60 + 31; arrive([CHEN_B1]); clock = 9 * 60 + 58;
+  later(() => {
+    arrive([{...RECALLED}]);
+    later(() => {
+      const i = MAILS.findIndex(m => m.id === "lin-orig");
+      recoverable.push(MAILS.splice(i, 1)[0]);
+      if (sel === "lin-orig") read.innerHTML = "";
+      clock += 2; arrive([RECALL_NOTE]); notify(MAILS[0]);
+    }, 3500);
+  }, 1500);
+}
+const rcvDlg = document.getElementById("rcv");
+let rcvPick = new Set();
+function drawRcv(){
+  document.getElementById("rcv-list").innerHTML = recoverable.length ? recoverable.map((m, i) => `<label class="rcv-r"><input type="checkbox" data-i="${i}"${rcvPick.has(i) ? " checked" : ""}><div><b>${m.from}</b>　${m.subj}<small>刪除時間：${TODAY} 上午 10:00</small></div></label>`).join("")
+    : `<p>沒有可以復原的項目。</p>`;
+  document.getElementById("rcv-ok").disabled = !rcvPick.size;
+}
+items.addEventListener("click", e => { if (e.target.closest("#recov")){ rcvPick = new Set(); drawRcv(); rcvDlg.classList.add("show"); } });
+document.getElementById("rcv-x").addEventListener("click", () => rcvDlg.classList.remove("show"));
+document.getElementById("rcv-list").addEventListener("change", e => { const i = +e.target.dataset.i; e.target.checked ? rcvPick.add(i) : rcvPick.delete(i); drawRcv(); });
+document.getElementById("rcv-ok").addEventListener("click", () => {
+  [...rcvPick].sort((a, b) => b - a).forEach(i => { const m = recoverable.splice(i, 1)[0]; m.box = "deleted"; m.unread = true; MAILS.unshift(m); });
+  rcvDlg.classList.remove("show"); renderList(); toast("已還原 1 個項目");
+});
+
+// 回信
+read.addEventListener("click", e => {
+  const b = e.target.closest(".replybar button"); if (!b) return;
+  const m = MAILS.find(x => x.id === sel), all = b.textContent.includes("全部");
+  if (b.textContent.includes("轉寄")) return openForward(m);
+  if (m.from === "林子晴" && done.who && !done.invite && MAILS.some(x => x.id === "inv")) Object.assign(m, {ask:true, q:"invite", check: () => ASK_FW});
+  if (!m.ask || (m.q && done[m.q])) return toast("這封郵件不需要回覆");
+  document.getElementById("cmp").innerHTML = `<div class="cmp"><div class="cmp-to">收件者：<span class="chip">${m.from}</span>${all && m.to.includes("副本") ? "　（含副本）" : ""}</div>
+    <textarea id="cmp-t" placeholder="輸入訊息"></textarea><div class="cmp-a"><button class="send" id="cmp-send">傳送</button><button class="x" id="cmp-x">捨棄</button></div></div>`;
+  document.getElementById("cmp-t").focus();
+});
+read.addEventListener("click", e => {
+  if (e.target.closest("#cmp-x")) document.getElementById("cmp").innerHTML = "";
+  if (!e.target.closest("#cmp-send")) return;
+  const t = document.getElementById("cmp-t").value.trim(); if (!t) return toast("請先輸入內容");
+  const m = MAILS.find(x => x.id === sel); document.getElementById("cmp").innerHTML = "";
+  saveSent(m.from, m.subj.startsWith("RE: ") ? m.subj : "RE: " + m.subj, t);
+  if (!m.ask || (m.q && done[m.q])) return toast("郵件已傳送");
+  const res = m.check(t.normalize("NFKC"));
+  toast("郵件已傳送");
+  if (res.fail) return later(() => fail(m.q, res.fail, res.comfort), 1800);
+  if (res !== "ok") later(() => miss(), 2600);
+  later(() => {
+    const ok = res === "ok"; if (ok) done[m.q] = true;
+    const txt = ok ? m.okText : res;
+    const thread = ok ? {sys:true} : {sys:false, ask:true, q:m.q, check:m.check, okText:m.okText, onOk:m.onOk, hints:m.hints, h:m.h};
+    arrive([{id:"re" + Date.now(), from:m.from, c:m.c, who:m.who, to:"收件者：王小明", ...thread,
+      subj:m.subj.startsWith("RE: ") ? m.subj : "RE: " + m.subj, pv: txt.split("\n")[0], body: txt.split("\n").map(x => `<p>${x}</p>`).join("")}]);
+    notify(MAILS[0]);
+    if (ok) m.onOk();
+  }, 2500);
+});
+
+// 行事曆 → 共用和權限
+const PERMS = ["可以檢視我何時有空", "可以檢視標題和位置", "可以檢視所有詳細資料", "可以編輯", "代理人"];
+const SHARES = {
+  me: [["我的組織內的人員", "", "#605e5c", 0, "org"]],
+  zhou: [
+    ["我的組織內的人員", "", "#605e5c", 1, "org"],
+    ["蘇志誠", "jc.su@qinghe-foods.com.tw", C.su, 3],
+    ["陳怡君", "yijun.chen@qinghe-foods.com.tw", C.chen, 3],
+    ["Jason", "bluewhale0817@gmail.com", "#8a8886", 2, "ext"],
+  ],
+};
+let shares = [];
+function drawShares(){
+  document.getElementById("shr-list").innerHTML = shares.map(([n, mail, c, lv, k], i) => `<div class="shr-r">
+    <span class="av" data-n="${n}" style="background:${c}">${k === "org" ? "🏢" : n[0].toUpperCase()}</span>
+    <div>${n}${k === "ext" ? `<span class="ext-tag">外部</span>` : ""}${mail && mail !== n ? `<small>${mail}</small>` : ""}</div>
+    <select data-lv="${i}">${PERMS.map((p, j) => `<option${j === lv ? " selected" : ""}>${p}</option>`).join("")}</select>
+    ${k === "org" ? "" : `<button class="x" data-rm="${i}" aria-label="移除">✕</button>`}</div>`).join("");
+}
+function loadShares(){ shares = SHARES[document.getElementById("shr-cal").value]; drawShares(); }
+document.getElementById("shr-p").innerHTML = PERMS.slice(0, 4).map(p => `<option>${p}</option>`).join("");
+// 子晴的權限：要「可以檢視所有詳細資料」才看得到地點和聯絡人（會議備註）
+let linShared = false;
+function linShare(lv){
+  if (linShared || done.share || !MAILS.some(m => m.id === "sushr")) return;
+  // 權限設對後，任務改成回子晴的 Teams，釘選也換成那封通知
+  if (lv === 2){ linShared = true; MAILS.forEach(m => { if (/^lw|^sushr$/.test(m.id)) delete m.q; }); renderList(); return later(() => { shrDlg.classList.remove("show"); SU_SHARE.onShared(); }, 600); }
+  later(() => { arrive([{id:"lw" + Date.now(), from:"蘇志誠", c:C.su, sys:false, q:"share", hints:SU_SHARE.hints, who:"蘇志誠 &lt;jc.su@qinghe-foods.com.tw&gt;", to:"收件者：王小明",
+    subj:"RE: 以恩的客戶行程交接", pv:`子晴說她那邊是「${PERMS[lv]}」……`,
+    body:`<p>子晴說她那邊是「${PERMS[lv]}」，${lv < 2 ? "看不到地點跟聯絡人" : "權限給太大了，她只需要看"}。再調一下。</p><div class="sig"><b>蘇志誠</b>　#3105</div>`}]); notify(MAILS[0]); miss("子晴的權限跟蘇經理交代的不一樣"); }, 2500);
+}
+// 連絡人下拉選單（跟新增郵件的收件者一樣）
+const shrQ = document.getElementById("shr-q"), shrSug = document.getElementById("shr-sug");
+function drawShrSug(){
+  const q = shrQ.value.trim().toLowerCase();
+  const list = DIR.filter(([n, a]) => n !== "周以恩" && (!q || n.toLowerCase().includes(q) || a.includes(q))).slice(0, 8);
+  if (!list.length || list.some(([n, a]) => a === q || n === shrQ.value.trim())){ shrSug.hidden = true; return; }
+  shrSug.innerHTML = `<div class="h">${q ? "建議的連絡人" : "最近的人員"}</div>` + list.map(([n, a, c]) =>
+    `<div class="o" data-n="${n}"><span class="av" data-n="${n}" style="background:${c}">${n[0]}</span><div>${n}<small>${a}</small></div></div>`).join("");
+  shrSug.hidden = false;
+}
+shrQ.addEventListener("focus", drawShrSug); shrQ.addEventListener("input", drawShrSug);
+shrQ.addEventListener("blur", () => setTimeout(() => shrSug.hidden = true, 100));
+shrSug.addEventListener("mousedown", e => { const o = e.target.closest(".o"); if (!o) return; e.preventDefault(); shrQ.value = o.dataset.n; shrSug.hidden = true; });
+document.getElementById("shr-go").addEventListener("click", () => {
+  const q = document.getElementById("shr-q").value.trim(), lv = document.getElementById("shr-p").selectedIndex;
+  if (!q) return toast("請輸入電子郵件地址或連絡人名稱");
+  const cal = document.getElementById("shr-cal").value, isLin = /林子晴|子晴|tzuching/i.test(q);
+  if (!isLin) return toast(/@/.test(q) || DIR.some(d => d[0] === q) ? "已傳送共用邀請" : "找不到符合的連絡人");
+  const old = shares.find(x => x[0] === "林子晴");
+  if (old) old[3] = lv; else shares.push(["林子晴", "tzuching.lin@qinghe-foods.com.tw", C.lin, lv]);
+  document.getElementById("shr-q").value = ""; drawShares(); toast("已傳送共用邀請");
+  if (cal === "zhou") linShare(lv);
+});
+document.getElementById("shr-list").addEventListener("change", e => { const sl = e.target.closest("[data-lv]"); if (!sl) return;
+  const r = shares[+sl.dataset.lv]; r[3] = sl.selectedIndex; if (r[0] === "林子晴" && document.getElementById("shr-cal").value === "zhou") linShare(r[3]); });
+const shrDlg = document.getElementById("shr"), calCm = document.getElementById("cal-cm");
+document.getElementById("zcal-on").addEventListener("change", drawCal);
+document.getElementById("zcal-more").addEventListener("click", e => {
+  const r = e.currentTarget.getBoundingClientRect(); calCm.style.left = Math.min(r.left, innerWidth - 180) + "px"; calCm.style.top = r.bottom + "px"; calCm.hidden = false; e.stopPropagation(); });
+document.getElementById("cal-cm-share").addEventListener("click", () => { calCm.hidden = true; document.getElementById("shr-cal").value = "zhou"; shrDlg.classList.add("show"); loadShares(); });
+document.addEventListener("click", e => { if (!e.target.closest("#cal-cm")) calCm.hidden = true; });
+document.getElementById("cal-share").addEventListener("click", () => { shrDlg.classList.add("show"); loadShares(); });
+document.getElementById("shr-x").addEventListener("click", () => shrDlg.classList.remove("show"));
+document.getElementById("shr-cal").addEventListener("change", loadShares);
+document.getElementById("shr-list").addEventListener("click", e => { const b = e.target.closest("[data-rm]"); if (b){ shares.splice(+b.dataset.rm, 1); drawShares(); } });
+
+// 團單（裝飾用，不是謎題）
+const SHEETS = {
+  "10/1（四）": [
+    ["林子晴","3112","鐵觀音拿鐵","微糖","少冰",65,1,"12F",""],
+    ["蘇志誠","3105","冬瓜檸檬","無糖","去冰",50,1,"12F",""],
+    ["黃家豪","3120","珍珠奶茶","半糖","少冰",60,0,"12F",""],
+    ["陳怡君","1201","四季春青茶","微糖","去冰",35,1,"12F",""],
+    ["吳佩珊","3108","芝芝莓果","正常","正常冰",85,0,"12F","加椰果"],
+    ["鄭偉倫","3121","黑糖珍奶","正常","少冰",70,1,"12F",""],
+    ["許志明","2203","烏龍綠","無糖","微冰",35,0,"9F","10/2 已 LINE Pay 給以恩"],
+    ["周以恩","3109","紅茶拿鐵","半糖","去冰",50,1,"12F",""],
+  ],
+  "9/30（三）": [
+    ["林子晴","3112","鐵觀音拿鐵","微糖","少冰",65,1,"12F",""],
+    ["黃家豪","3120","冬瓜檸檬","半糖","少冰",50,1,"12F",""],
+    ["陳怡君","1201","四季春青茶","微糖","去冰",35,1,"B1 會議室","自己來拿"],
+    ["鄭偉倫","3121","珍珠奶茶","正常","少冰",60,1,"12F",""],
+    ["周以恩","3109","烏龍綠","無糖","去冰",35,1,"12F",""],
+  ],
+  "9/25（五）": [
+    ["林子晴","3112","芝芝莓果","微糖","少冰",85,1,"12F",""],
+    ["蘇志誠","3105","冬瓜檸檬","無糖","去冰",50,1,"12F",""],
+    ["許志明","2203","烏龍綠","無糖","微冰",35,1,"9F",""],
+    ["周以恩","3109","紅茶拿鐵","半糖","去冰",50,1,"12F",""],
+  ],
+  "9/23（三）": [
+    ["林子晴","3112","鐵觀音拿鐵","微糖","少冰",65,1,"12F",""],
+    ["陳怡君","1201","四季春青茶","微糖","去冰",35,1,"B1 會議室","自己來拿"],
+    ["吳佩珊","3108","四季春青茶","微糖","去冰",35,1,"12F",""],
+    ["周以恩","3109","紅茶拿鐵","半糖","去冰",50,1,"12F",""],
+  ],
+  "9/16（三）": [
+    ["蘇志誠","3105","冬瓜檸檬","無糖","去冰",50,1,"12F",""],
+    ["陳怡君","1201","四季春青茶","微糖","去冰",35,1,"B1 會議室","自己來拿"],
+    ["鄭偉倫","3121","黑糖珍奶","正常","少冰",70,1,"12F",""],
+    ["周以恩","3109","紅茶拿鐵","半糖","去冰",50,1,"12F",""],
+  ],
+};
+const MENU = [["鐵觀音拿鐵",65],["紅茶拿鐵",50],["珍珠奶茶",60],["黑糖珍奶",70],["芝芝莓果",85],["冬瓜檸檬",50],["四季春青茶",35],["烏龍綠",35],["加料：珍珠／椰果／仙草凍",10]];
+let tab = "10/1（四）", jShown = false;
+const COLS = "ABCDEFGHIJK".split("");
+// 周以恩藏在 10/1 分頁 J 欄的紀錄（J2 是欄名）
+const JNOTE = ["帳", "禾茶舖帳號 qinghe-plan", "密碼 hecha3109", "9/17 四季春×1 → B1？", "9/24 四季春×1 → B1？", "不是我訂的"];
+function drawXL(){
+  const t = document.getElementById("xl-sheet");
+  const hideJ = tab === "10/1（四）" && !jShown;
+  const cols = COLS.filter(c => !(hideJ && c === "J"));
+  const head = `<thead><tr><th class="corner"></th>${cols.map(c => `<th data-col="${c}" class="${hideJ && c === "K" ? "gapL" : ""}">${c}</th>`).join("")}</tr></thead>`;
+  const cell = (ref, v, f, cls = "") => `<td class="cell ${cls}${hideJ && ref[0] === "K" ? " gapL" : ""}" data-ref="${ref}" data-f="${String(f ?? v).replace(/"/g, "&quot;")}">${v}</td>`;
+  const tail = n => (hideJ ? "" : (tab === "10/1（四）" ? cell("J" + n, JNOTE[n - 2] || "", null, "jn") : cell("J" + n, ""))) + cell("K" + n, "");
+  if (tab === "菜單"){
+    t.innerHTML = head + `<tbody><tr class="hd"><td class="rn">1</td>${cell("A1","品項")}${cell("B1","價格")}<td colspan="${cols.length - 2}"></td></tr>` +
+      MENU.map((m, i) => `<tr><td class="rn">${i + 2}</td>${cell("A" + (i + 2), m[0])}${cell("B" + (i + 2), m[1], null, "num")}<td colspan="${cols.length - 2}"></td></tr>`).join("") + `</tbody>`;
+  } else {
+    const R = SHEETS[tab], last = R.length + 2;
+    let h = head + `<tbody><tr><td class="rn">1</td><td colspan="${cols.length}" class="ttl">禾茶舖　團主：周以恩　截止 14:30｜15:30 外送到 12F 茶水間</td></tr>
+      <tr class="hd"><td class="rn">2</td>${["姓名","分機","品項","甜度","冰塊","金額","已付","送達","備註"].map((x, i) => cell(COLS[i] + 2, x)).join("")}${tail(2)}</tr>`;
+    h += R.map((r, i) => { const n = i + 3;
+      return `<tr class="${r[6] ? "paid-y" : "paid-n"}"><td class="rn">${n}</td>` +
+        r.slice(0, 5).map((v, j) => cell(COLS[j] + n, v)).join("") +
+        cell("F" + n, r[5], `=VLOOKUP(C${n},菜單!A:B,2,0)`, "num") +
+        cell("G" + n, r[6] ? "✔ 已付" : "✘ 未付", null, "pd") + cell("H" + n, r[7]) + cell("I" + n, r[8]) + tail(n) + `</tr>`; }).join("");
+    const sum = R.reduce((a, r) => a + r[5], 0);
+    h += `<tr class="hd"><td class="rn">${last + 1}</td>${cell("A" + (last + 1), "合計")}<td colspan="4"></td>${cell("F" + (last + 1), sum, `=SUM(F3:F${last})`, "num")}<td colspan="${cols.length - 6}"></td></tr></tbody>`;
+    t.innerHTML = h;
+  }
+  document.getElementById("xl-tabs").innerHTML = [...Object.keys(SHEETS), "菜單"].map(k => `<span class="${k === tab ? "on" : ""}">${k}</span>`).join("");
+  document.getElementById("xl-ref").textContent = "A1"; document.getElementById("xl-fx").textContent = "";
+}
+drawXL();
+document.getElementById("xl-tabs").addEventListener("click", e => { const s = e.target.closest("span"); if (s){ tab = s.textContent; drawXL(); } });
+// 欄名右鍵選單（點一下欄名就開）
+const cm = document.getElementById("xl-cm");
+document.getElementById("xl-sheet").addEventListener("click", e => {
+  const th = e.target.closest("th[data-col]"); if (!th) return;
+  const col = th.dataset.col, can = tab === "10/1（四）" && !jShown && (col === "I" || col === "K");
+  cm.innerHTML = `<button disabled>剪下</button><button disabled>複製</button><button disabled>貼上</button><hr><button disabled>插入欄</button><button disabled>刪除欄</button><button disabled>隱藏欄</button><button data-unhide ${can ? "" : "disabled"}>取消隱藏欄</button>`;
+  const r = th.getBoundingClientRect(); cm.style.left = Math.min(r.left, innerWidth - 180) + "px"; cm.style.top = r.bottom + "px"; cm.hidden = false;
+  e.stopPropagation();
+});
+cm.addEventListener("click", e => { if (e.target.closest("[data-unhide]")){ jShown = true; drawXL(); } cm.hidden = true; });
+document.addEventListener("click", e => { if (!e.target.closest("#xl-cm")) cm.hidden = true; });
+document.getElementById("xl-sheet").addEventListener("click", e => { const c = e.target.closest("td.cell"); if (!c) return;
+  document.querySelectorAll("td.cell.on").forEach(x => x.classList.remove("on")); c.classList.add("on");
+  document.getElementById("xl-ref").textContent = c.dataset.ref; document.getElementById("xl-fx").textContent = c.dataset.f; });
+
+// 切換畫面
+// 外部網站：司法院開庭查詢、禾茶舖
+// 外部網站開在新分頁（web.html），玩家才能邊看團單邊貼帳密
+document.addEventListener("click", e => { const a = e.target.closest("[data-web]"); if (a){ e.preventDefault(); window.open("web.html#" + a.dataset.web, "_blank"); } });
+const views = {mail:[".list",".read",".folders"], cal:[".cal"], xl:[".xl"], xs:[".xs"], sa:[".sa"], tms:[".tms"], od:[".od"], dv:[".dv"], pp:[".pp"]};
+// 第 14 題：怡君的確認表，打勾的格子縮小看是「T1」和一架飛機
+const XS_PIX = [".......................................#####......................", "........................................#####.....................", ".##########.....###.......................######..................", ".##########.....###........................######.................", ".##########...#####........####..............######...............", "....####......#####.........####...............######.............", "....####........###..........####...............######............", "....####........###...........####................######..........", "....####........###........######################################.", "....####........###........######################################.", "....####........###...........####................######..........", "....####........###..........####...............######............", "....####........###.........####...............######.............", "....####......#######......####..............######...............", "....####......#######......................######.................", "..........................................######..................", "........................................#####.....................", ".......................................#####......................"];
+const XS_PPL = [["何正雄","董事長"],["何俊廷","董事"],["李文彬","董事"],["王淑芬","董事"],["黃志明","董事"],["劉國華","獨立董事"],["吳建宏","獨立董事"],["鄭雅文","獨立董事"],["許清源","監察人"],["周宏達","監察人"],["張美玲","財務長"],["吳佩珊","會計主任"],["蘇志誠","經營企劃部"],["林志遠","法律顧問"],["高明哲","簽證會計師"],["賴俊宇","稽核室"],["梁美琪","人力資源處"],["陳怡君","董事長室"]];
+function drawXS(){
+  const n = XS_PIX[0].length, L = i => { const c = i + 1; return c < 26 ? String.fromCharCode(65 + c) : String.fromCharCode(64 + Math.floor(c / 26)) + String.fromCharCode(65 + c % 26); };
+  document.getElementById("xs-sheet").innerHTML = `<thead><tr><th class="corner"></th><th>A</th>${XS_PIX[0].split("").map((_, i) => `<th>${L(i)}</th>`).join("")}</tr></thead><tbody>
+<tr><td class="rn">1</td><td colspan="${n + 1}" class="ttl" style="text-align:left">11/5（四）董事會資料　各頁確認表　※ 已確認之頁次請打 ✓</td></tr>
+<tr class="hd"><td class="rn">2</td><td class="nm">姓名／頁次</td>${XS_PIX[0].split("").map((_, i) => `<td>P${i + 1}</td>`).join("")}</tr>` +
+    XS_PIX.map((r, k) => `<tr><td class="rn">${k + 3}</td><td class="nm">${XS_PPL[k][0]}　<small style="color:var(--muted)">${XS_PPL[k][1]}</small></td>${r.split("").map(c => c === "#" ? `<td class="ok">✓</td>` : `<td></td>`).join("")}</tr>`).join("") +
+    `<tr><td class="rn">${XS_PIX.length + 3}</td><td colspan="${n + 1}" style="text-align:left;color:var(--muted)">確認完成後請回覆董事長室，謝謝。</td></tr></tbody>`;
+}
+function xsZoom(z){ z = Math.max(20, Math.min(100, z)); document.getElementById("xs-z").value = z; document.getElementById("xs-zv").textContent = z + "%"; document.getElementById("xs-sheet").style.zoom = z / 100; }
+drawXS();
+document.getElementById("xs-z").addEventListener("input", e => xsZoom(+e.target.value));
+document.querySelector(".xs-st").addEventListener("click", e => { const b = e.target.closest("[data-xz]"); if (b) xsZoom(+document.getElementById("xs-z").value + +b.dataset.xz); });
+function go(v){
+  document.querySelectorAll(".rail button").forEach(b => b.classList.toggle("on", b.dataset.view === (v === "sa" ? "cal" : ["dv", "pp"].includes(v) ? "od" : v)));
+  document.querySelector(".ribbon").style.display = v === "mail" ? "" : "none";
+  Object.entries(views).forEach(([k, sels]) => sels.forEach(s => { const e = document.querySelector(s); e.style.display = k === v ? (["tms", "pp"].includes(k) ? "flex" : k === "mail" ? "" : "block") : "none"; }));
+  document.body.classList.remove("reading");
+  if (v === "pp") deckOpened();
+  document.title = ({sa:document.getElementById("sa-ttl").value.trim() || "新增事件", cal:"行事曆", od:"OneDrive", dv:document.getElementById("dv-name").textContent, xl:"下午茶團單.xlsx", xs:"11-5_董事會資料確認表.xlsx", pp:"藍海_董事會簡報.pptx", tms:"聊天 | Microsoft Teams"}[v] || "郵件") + (["tms","xl","xs","pp"].includes(v) ? "" : ` - ${ME} - Outlook`);
+}
+document.querySelector(".rail").addEventListener("click", e => { const b = e.target.closest("button[data-view]"); if (b) go(b.dataset.view); });
+document.addEventListener("click", e => { if (e.target.closest("[data-sa]")) return go("sa"); const a = e.target.closest("[data-go]"); if (a){ e.preventDefault(); go(a.dataset.go); } });
+
+MAILS.forEach(pzMail); [TEA_REQ, SU_SHARE, LIN_PING1, LIN_PING2, IT_GRANT, RECALLED, RECALL_NOTE, CHEN_B1, SCHED, SCHED_WARN, LIN3, LIN4, ZHOU_REPLY, IT_WARN, ZHOU_WHO, INVITE, SU_ALLY, INVITE2, ZHOU_NUDGE, ZHOU_FW, SU_LOG, SU_WHERE, SU_MORN, CHEN_SHEET, SU_ASK, SU_AUTH].forEach(pzMail);
+PPL[0][0] = ME; drawTL();
+document.head.insertAdjacentHTML("beforeend", `<style>.av[data-n="${ME}"]{background:url(img/me-${SEX}.jpg) center/cover!important;color:transparent!important}</style>`);
+document.querySelectorAll(".me.av").forEach(e => { e.dataset.n = ME; e.textContent = ME[0]; });
+document.getElementById("acct-h").lastChild.textContent = MYADDR;
+RULES.zhou.forEach(pzMail); SHARES.zhou.forEach(x => x.forEach((v, i) => x[i] = pz(v)));
+document.querySelector('#set-mb option[value="me"]').textContent = ME;
+document.title = `郵件 - ${ME} - Outlook`;
+renderList(); show("welcome"); document.body.classList.remove("reading");
+if (!PLAYER) document.getElementById("login").hidden = false;
+
+// 試玩跳關：?q=2 代表第 1 題自動過關、從第 2 題開始
+const Q_NAMES = ["排會議", "代訂下午茶", "共用行事曆", "被回收的信", "會自己寄出的信", "找到周以恩", "上鎖的菜單", "小卡上的章", "換過的章", "小卡的背面", "延後的信", "週五快樂", "包裹", "確認表", "授權書"];
+const startQ = Math.min(Math.max(+new URLSearchParams(location.search).get("q") || 1, 1), Q_NAMES.length);
+if (startQ > 1){
+  skipping = true;
+  pick = 15.5; document.getElementById("sa-ttl").value = "Q4 營運檢討"; document.querySelector(".sa-h .send").click();
+  if (startQ > 2){ done.draft = true; TEA_REQ.onOk(); }
+  if (startQ > 3){ linShared = done.share = true; SU_SHARE.onOk(); }
+  if (startQ > 4){ done.recall = true; startAfternoon(); }
+  if (startQ > 5){ SCHED.canceled = true; done.sched = true; startFind(); }
+  if (startQ > 6){ done.find = true; arrive([{...ZHOU_REPLY, id:"zr0", subj:"RE: 你好", body:ZHOU_REPLY.body + zhouHist("你好", `以恩你好，我是${ME}，接手了你的工作，這週幫部門代訂了下午茶。\n想請問 10/1 估值檔的事。`)}]); startB1(); }
+  if (startQ > 7){ done.vault = true; startWho(); }
+  if (startQ > 8){ done.who = true; startStamp(); }
+  if (startQ > 9){ done.invite = true; startTest(); }
+  if (startQ > 10){ done.vote = true; startDay3(); }
+  if (startQ > 11){ done.boss = true; startDeck(); }
+  if (startQ > 12){ done.deck = true; startParcel(); }
+  if (startQ > 13){ done.parcel = true; startDay4(); }
+  if (startQ > 14){ done.flight = true; startFinal(); }
+  skipping = false;
+  openFold("inbox"); show(MAILS[0].id); document.body.classList.remove("reading");
+}
+document.getElementById("relog").onclick = () => { try { localStorage.removeItem("qinghe-player"); } catch (e) {} location.search = ""; };
+document.querySelector(".set-n").addEventListener("click", e => { const t = e.target.closest("[data-pg]"); if (!t) return;
+  document.querySelectorAll(".set-n span").forEach(x => x.classList.toggle("on", x === t));
+  const trial = t.dataset.pg === "trial";
+  document.getElementById("pg-trial").hidden = !trial; document.getElementById("pg-mail").hidden = trial; document.getElementById("pg-mail2").style.display = trial ? "none" : ""; });
+
+</script>
+</body>
+</html>
