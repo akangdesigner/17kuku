@@ -69,21 +69,22 @@ first=next((i for i,g in enumerate(G) if g.get('new')),0)
 cards=''.join(card(g,i,i==first) for i,g in enumerate(G))
 cards+=f'<article data-i="{len(G)}" hidden><div class="pic ad"><b>這裡放<br>你的遊戲</b></div><div class="tx"><h2>這塊地留給你</h2><p>之後會開放投稿，大家做的遊戲放同一條街，一起經營。</p><h3>怎麼開店</h3><ol><li>網頁打得開、可以免費玩</li><li>規則還在想，有作品先跟我說</li></ol><a class="go" href="https://aiqkangber.com/contact">我有遊戲想放</a></div></article>'
 names='、'.join(g['name'] for g in G)
-desc=f'17kuku 收了 {len(G)} 款免費網頁小遊戲：陪女友逛街、信箱解謎、戰棋卡牌、手機怪談。不用下載、不用註冊，點開就能玩。'
+live=[g for g in G if not g.get('soon')] # 製作中的不算進款數、不進 sitemap
+desc=f'{len(live)} 款原創免費網頁小遊戲：陪女友逛街的陪逛模擬器、上班偷玩也像在回信的信箱解謎、戰棋卡牌。不用下載、不用註冊，打開瀏覽器就能玩。'
 open(OUT,'w').write(f"""<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>17kuku 一起哭哭｜免費網頁小遊戲</title>
+<title>免費網頁小遊戲，不用下載點開就玩｜17kuku 一起哭哭</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="https://17kuku.aiqkangber.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="17kuku">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:url" content="https://17kuku.aiqkangber.com/">
-<meta property="og:title" content="17kuku 一起哭哭｜免費網頁小遊戲">
-<meta property="og:description" content="陪女友逛街、信箱解謎、戰棋卡牌、手機怪談。不用下載，點開就能玩。">
+<meta property="og:title" content="免費網頁小遊戲，不用下載點開就玩｜17kuku 一起哭哭">
+<meta property="og:description" content="陪女友逛街、信箱解謎、戰棋卡牌。不用下載，點開就能玩。">
 <meta property="og:image" content="https://17kuku.aiqkangber.com/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -98,7 +99,7 @@ open(OUT,'w').write(f"""<!DOCTYPE html>
 <div id="top" style="--total:{total}">
   <header>
     <h1><button id="logo" aria-label="17kuku，按一下會哭更大聲">{LOGO}</button></h1>
-    <p>一起哭哭。免費小遊戲，點開就能玩。</p>
+    <p>一起哭哭。免費網頁小遊戲，點開就能玩。</p>
     <button id="lucky">隨便玩一款</button>
   </header>
   <main id="board" aria-live="polite">{cards}</main>
@@ -111,4 +112,8 @@ open(OUT,'w').write(f"""<!DOCTYPE html>
 </body>
 </html>
 """)
+if OUT=='index.html':
+    U='https://17kuku.aiqkangber.com/'
+    open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{u}</loc></url>\n' for u in [U]+[U+g['id']+'/' for g in live])+'</urlset>\n')
+    open('robots.txt','w').write(f'User-agent: *\nAllow: /\n\nSitemap: {U}sitemap.xml\n')
 print(len(G),'款，街寬',total)

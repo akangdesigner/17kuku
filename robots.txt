@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://17kuku.aiqkangber.com/sitemap.xml
