@@ -10,6 +10,6 @@
   {"id": "mail2", "name": "內鬼信箱", "art": "mail2", "tag": "解謎", "intro": "接手離職同事的信箱，她留下的不只是交接。", "how": ["翻信件、草稿、行事曆找線索", "把答案回信寄出去", "一共 15 題，是冒牌信箱的續作"], "imgs": ["mail2.jpg"], "street": "think"},
   {"id": "shopping", "name": "陪逛模擬器", "art": "shopping", "tag": "反應", "new": true, "intro": "陪女友逛商場 6 分鐘，逛到打烊就算你贏。", "how": ["跟著她走，她回頭時按住假笑", "她進店就跟進去，照提示做", "怒氣滿了會吵架，2 秒內選一句回嘴"], "imgs": ["shopping.jpg", "shop-lip.jpg", "shop-claw.jpg", "shop-fight.jpg"], "street": "laugh"},
   {"id": "nightshade", "name": "夜影傭兵團", "art": "nightshade", "tag": "建議用電腦", "intro": "3D 戰棋加卡牌。16 種傭兵，一格一格打過去。", "how": ["在 8×8 的棋盤上走位、攻擊", "打出技能卡改變戰局", "拆掉對方主堡，或打光對方英雄就贏"], "imgs": ["nightshade.jpg", "night-roster.jpg", "night-cards.jpg"], "street": "fight"},
-  {"id": "phone", "name": "撿到的手機", "art": "phone", "tag": "製作中", "soon": true, "intro": "醒來的時候，枕頭旁邊有一支不是你的手機。", "how": ["怪談解謎，還在做", "做好就會開門"], "imgs": ["phone.jpg"], "street": "scare"}
+  {"id": "phone", "name": "撿到的手機", "art": "phone", "tag": "第一章試玩", "new": true, "intro": "醒來的時候，枕頭旁邊有一支不是你的手機。", "how": ["在房間裡到處點，找線索", "紅色手機能拿起來用", "先開放第一章，不會突然嚇你"], "imgs": ["phone.jpg", "phone-room.jpg", "phone-screen.jpg"], "street": "scare"}
 ]
 }
