@@ -1,3 +1,5 @@
+@property --sky1{syntax:'<color>';inherits:true;initial-value:#ff8fab}
+@property --sky2{syntax:'<color>';inherits:true;initial-value:#ffb8a8}
 *{box-sizing:border-box;margin:0}
 :root{--ink:#2a2025;--yellow:#ffd23f;--b:5px solid var(--ink)}
 html{background:#45aef0}
@@ -5,7 +7,9 @@ body{color:var(--ink);font:700 clamp(16px,1.1vw,20px)/1.5 "PingFang TC","Noto Sa
 a{color:inherit}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}[hidden]{display:none!important}
 :focus-visible{outline:4px solid #1b57b5;outline-offset:3px}
 /* --k：街道縮放，一條街剛好塞滿電腦畫面；店多了就左右滑 */
-#top{--k:max(100vw/var(--total),.038vw,.45px);position:relative;overflow:hidden;min-height:100svh;display:grid;grid-template:minmax(280px,1fr) auto/minmax(260px,31vw) 1fr;background:linear-gradient(#ff8fab,#ffb8a8 85%)}
+#top{--k:max(100vw/var(--total),.038vw,.45px);position:relative;overflow:hidden;min-height:100svh;display:grid;grid-template:minmax(280px,1fr) auto/minmax(260px,31vw) 1fr;background:linear-gradient(var(--sky1),var(--sky2) 85%);transition:--sky1 .7s,--sky2 .7s}
+/* 每條街自己的天空 */
+#top[data-s=think]{--sky1:#6cc5ea;--sky2:#c4ecdf}#top[data-s=scare]{--sky1:#8b78c9;--sky2:#c7a9dc}#top[data-s=fight]{--sky1:#ff9a4d;--sky2:#ffd98a}
 header{padding:clamp(20px,4.5vh,50px) 0 0 4vw}
 #logo{display:block;width:100%;padding:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 #logo svg{display:block;width:100%;overflow:visible}
@@ -27,13 +31,14 @@ h2{font-weight:900;font-size:clamp(22px,2vw,34px);line-height:1.25}
 .tx p{margin-top:4px;text-wrap:pretty}h3{color:#c4234f;font-weight:900;font-size:16px;margin-top:8px}ol{padding-left:1.3em;margin-bottom:10px;line-height:1.45}
 .go{margin-top:auto;display:block;text-align:center;text-decoration:none;background:#d12c5c;color:#fff;border:4px solid var(--ink);padding:7px;font-weight:900;font-size:19px}.go:hover{background:#e8386b}
 #walk{grid-column:1/-1;position:relative;z-index:1;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;pointer-events:none;margin-top:-10px;padding-bottom:56px}#walk::-webkit-scrollbar{display:none}
-#street{position:relative;display:flex;width:max-content;min-width:100%;justify-content:center;background:linear-gradient(transparent calc(500*var(--k) - 3px),var(--ink) 0 calc(500*var(--k) + 2px),#fff0d4 0);margin-top:calc(-66*var(--k))}
+#street{position:relative;display:flex;width:max-content;min-width:100%;background:linear-gradient(transparent calc(500*var(--k) - 3px),var(--ink) 0 calc(500*var(--k) + 2px),#fff0d4 0);margin-top:calc(-66*var(--k))}
 .shop{position:relative;flex:none;width:calc(var(--w)*var(--k));height:calc(600*var(--k));pointer-events:none}
-.post{flex:none;width:calc(var(--w)*var(--k));height:calc(600*var(--k))}
-.shop svg,.post svg{display:block;width:100%;height:100%;overflow:visible;stroke:var(--ink);stroke-width:6;stroke-linejoin:round;stroke-linecap:round}
+.st{flex:none;display:flex;justify-content:center;min-width:100vw;overflow:hidden}
+.post,.deco{flex:none;width:calc(var(--w)*var(--k));height:calc(600*var(--k))}
+.shop svg,.post svg,.deco svg{display:block;width:100%;height:100%;overflow:visible;stroke:var(--ink);stroke-width:6;stroke-linejoin:round;stroke-linecap:round}
 .shop svg>*{pointer-events:auto}.shop:focus-visible{outline:none}.shop:focus-visible .b{transform:scale(1.04)}
 .shop[aria-label="陪逛模擬器"]{z-index:1}
-.shop text,.post text{stroke:none;text-anchor:middle;font-weight:900}
+.shop text,.post text,.deco text{stroke:none;text-anchor:middle;font-weight:900}
 .b,.bags,.letter{transform-box:fill-box;transform-origin:50% 100%}
 .b{transition:transform .28s cubic-bezier(.3,1.9,.5,1)}.shop:hover .b{transform:scale(1.03,1.05)}
 .arr{display:none;stroke-width:5}.on .arr{display:block;animation:arr .8s ease-in-out infinite alternate}@keyframes arr{to{transform:translateY(12px)}}
@@ -51,6 +56,7 @@ footer{position:absolute;z-index:3;bottom:18px;right:24px;font-size:15px}
  header{padding:18px 18px 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 10px}h1{flex:0 0 100%}#logo{max-width:420px}header p{margin:10px 0;font-size:13.5px}#lucky{font-size:15px;padding:5px 12px;white-space:nowrap}
  #board{height:auto;min-height:0;margin:8px 18px 0;align-self:stretch}#board::after{left:18%;right:18%}
  article{grid-template-columns:1fr;height:auto}.pic{aspect-ratio:2/1}.tx{border-left:0;border-top:6px solid var(--ink);min-height:236px}
+ .deco{display:none}
  #walk{pointer-events:auto;margin-top:auto}#street{margin-top:8px}
  #walk{padding-bottom:96px}footer{right:0;left:0;bottom:8px;text-align:center;font-size:13px}#jump{bottom:36px;gap:6px}#jump button{padding:2px 8px;font-size:16px;line-height:1.2}#jump small{display:block;margin:0;font-size:12px}
 }

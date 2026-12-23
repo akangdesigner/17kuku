@@ -58,16 +58,30 @@ if (calm) draw(0); else requestAnimationFrame(tick);
 
 
 // 點店面換看板，再點一次進店
-const shops = [...document.querySelectorAll('.shop')], cards = [...document.querySelectorAll('#board article')], walk = $('#walk');
-let cur = cards.findIndex(c => !c.hidden), shot = 0;
-const jumps = [...document.querySelectorAll('#jump button')], lit = s => jumps.forEach(b => b.classList.toggle('on', b.dataset.s === s));
-function pick(i, move) {
-  cur = i; shot = 0; cards.forEach((c, k) => { c.hidden = k !== i; }); shops.forEach((s, k) => s.classList.toggle('on', k === i)); lit(shops[i].dataset.s);
-  cards[i].querySelectorAll('img').forEach((m, k) => { m.loading = 'eager'; m.classList.toggle('on', !k); });
-  if (move) { const s = shops[i]; walk.scrollTo({ left: s.offsetLeft + s.offsetWidth / 2 - walk.clientWidth / 2, behavior: calm || move === 1 ? 'auto' : 'smooth' }); }
+const shops = [...document.querySelectorAll('.shop')], cards = [...document.querySelectorAll('#board article')], walk = $('#walk'), sts = [...document.querySelectorAll('.st')];
+const jumps = [...document.querySelectorAll('#jump button')], inSt = id => shops.filter(s => s.dataset.s === id);
+let cur = null, shot = 0, moving = 0;
+function go(s, how) { // 把整條街滑到畫面中間；街比螢幕寬（手機）就對準那間店
+  const st = s.closest('.st'), c = st.offsetWidth > walk.clientWidth + 2 ? s : st;
+  moving = performance.now() + (how === 'auto' ? 200 : 900);
+  walk.scrollTo({ left: c.offsetLeft + c.offsetWidth / 2 - walk.clientWidth / 2, behavior: calm ? 'auto' : how });
 }
-shops.forEach((s, i) => s.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || i === cur) return; e.preventDefault(); pick(i, 2); }));
-$('#lucky').onclick = () => { const a = shops.map((s, i) => i).filter(i => i !== cur && i < shops.length - 1 && !shops[i].classList.contains('soon')); pick(a[Math.floor(Math.random() * a.length)], 2); };
-if (!calm) setInterval(() => { const m = [...cards[cur].querySelectorAll('img')]; if (m.length < 2 || document.hidden) return; shot = (shot + 1) % m.length; m.forEach((x, k) => x.classList.toggle('on', k === shot)); }, 2400);
-jumps.forEach(b => { b.onclick = () => pick(shops.findIndex(s => s.dataset.s === b.dataset.s), 2); });
-pick(cur, 1);
+function pick(s, how) {
+  cur = s; shot = 0; const i = +s.dataset.i, id = s.dataset.s;
+  cards.forEach((c, k) => { c.hidden = k !== i; }); shops.forEach(x => x.classList.toggle('on', x === s)); jumps.forEach(b => b.classList.toggle('on', b.dataset.s === id)); top_.dataset.s = id;
+  cards[i].querySelectorAll('img').forEach((m, k) => { m.loading = 'eager'; m.classList.toggle('on', !k); });
+  if (how) go(s, how);
+}
+shops.forEach(s => s.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || s === cur) return; e.preventDefault(); pick(s, 'smooth'); }));
+$('#lucky').onclick = () => { const a = shops.filter(s => s !== cur && +s.dataset.i < cards.length - 1 && !s.classList.contains('soon')); pick(a[Math.floor(Math.random() * a.length)], 'smooth'); };
+if (!calm) setInterval(() => { const m = [...cards[+cur.dataset.i].querySelectorAll('img')]; if (m.length < 2 || document.hidden) return; shot = (shot + 1) % m.length; m.forEach((x, k) => x.classList.toggle('on', k === shot)); }, 2400);
+jumps.forEach(b => { b.onclick = () => pick(inSt(b.dataset.s)[0], 'smooth'); });
+// 自己用手滑到別條街，看板和天空跟著換
+let wait; walk.addEventListener('scroll', () => {
+  clearTimeout(wait); wait = setTimeout(() => {
+    if (performance.now() < moving) return; const x = walk.scrollLeft + walk.clientWidth / 2, st = sts.find(t => x < t.offsetLeft + t.offsetWidth) || sts[sts.length - 1];
+    if (st.dataset.s !== cur.dataset.s) pick(inSt(st.dataset.s)[0]);
+  }, 140);
+});
+addEventListener('resize', () => go(cur, 'auto'));
+pick(shops.find(s => +s.dataset.i === Math.max(0, cards.findIndex(c => !c.hidden))), 'auto');

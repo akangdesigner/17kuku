@@ -46,6 +46,19 @@ def roof(k,c): return [f'<path d="M12 500V270a108 108 0 0 1 216 0v230Z" fill="{c
 def module(g,i):
     c=g.get('color') or COL[i%len(COL)]; f=min(38,190/len(g['name']))
     return (0,240,roof(g.get('roof',i%5),c)+sign(25,284,190,58,html.escape(g['name']),f)+f'<svg x="39" y="358" width="162" height="108" viewBox="0 0 162 108" preserveAspectRatio="none"><image href="/img/{g["imgs"][0]}" width="162" height="108" preserveAspectRatio="xMidYMid slice"/></svg><rect x="39" y="358" width="162" height="108" fill="none"/>'+('<g transform="rotate(-5 120 412)"><rect x="22" y="394" width="196" height="36" fill="#ffd23f"/><text x="120" y="420" font-size="24">製作中</text></g>' if g.get('soon') else ''),'',184)
+tree=lambda x,c,k=1:f'<g transform="translate({x} 548) scale({k})"><path d="M0 0V-120" stroke-width="14"/><circle cx="0" cy="-170" r="74" fill="{c}"/><path d="M-34-186q10-30 38-32" fill="none" stroke="#fff"/></g>'
+bush=lambda x,c:f'<path d="M{x} 548a34 34 0 0 1 20-60 46 46 0 0 1 84-4 34 34 0 0 1 26 64Z" fill="{c}"/>'
+dead=lambda x,k=1:f'<g transform="translate({x} 548) scale({k} {abs(k)})"><path d="M-16 0q14-90 2-180l-52-66 10-6 52 46 8-86 12 0 2 92 58-58 8 8-60 84q-4 90 14 166Z" fill="#4b3a5c"/></g>'
+grave=lambda x,t:f'<path d="M{x} 548v-70a36 36 0 0 1 72 0v70Z" fill="#c9c2d6"/><text x="{x+36}" y="506" font-size="24">{t}</text>'
+flag=lambda x,c:f'<path d="M{x} 548V290" stroke-width="10"/><path d="M{x} 296h92l-24 30 24 30h-92Z" fill="{c}"/>'
+mount=lambda x,w,h,c:f'<path d="M{x} 510l{w/2}-{h} {w/2} {h}Z" fill="{c}"/><path d="M{x+w*.36} {510-h*.72}l{w*.14}-{h*.28} {w*.14} {h*.28}-{w*.08}-{h*.07}-{w*.06} {h*.07}-{w*.07}-{h*.07}Z" fill="#fff"/>'
+ask=lambda x,y,s,rot:f'<g transform="rotate({rot} {x} {y})"><circle cx="{x}" cy="{y}" r="{s}" fill="#ffd23f"/><text x="{x}" y="{y+s*.42}" font-size="{s*1.25}">?</text></g>'
+ball=lambda x,y,c:f'<path d="M{x} {y+44}q-14 60 4 {500-y}" fill="none" stroke-width="4"/><ellipse cx="{x}" cy="{y}" rx="36" ry="44" fill="{c}"/>'
+DECO={'laugh':(cloud(20,250,1)+ball(250,330,'#ffd23f')+ball(320,280,'#5cd6b4')+tree(110,'#5cd6b4')+bush(330,'#7be3c4'),bush(20,'#7be3c4')+tree(250,'#5cd6b4',1.1)+cloud(340,230,.9)+lamp(420)),
+'think':(cloud(190,215,.9)+lamp(90)+ask(90,250,46,-8)+bush(180,'#4fb7a0')+tree(400,'#3fa58f',.9),tree(90,'#3fa58f',1.1)+ask(270,330,38,10)+bush(220,'#4fb7a0')+cloud(330,220,1)),
+'scare':(f'<circle cx="110" cy="270" r="52" fill="#ffe9a8"/>'+dead(230,1.05)+grave(330,'RIP')+grave(430,'嗚'),grave(20,'哭')+dead(230,-1.1)+grave(340,'RIP')+dead(470,.8)),
+'fight':(mount(0,300,230,'#c9664a')+mount(190,240,150,'#e08a5b')+flag(20,'#8c6cf0')+flag(400,'#ff4b4b'),flag(60,'#ff4b4b')+mount(170,320,250,'#c9664a')+mount(110,200,130,'#e08a5b')+flag(420,'#8c6cf0'))}
+deco=lambda s,k:f'<div class="deco" style="--w:520"><svg viewBox="0 0 520 600" aria-hidden="true">{DECO[s][k]}</svg></div>' if s in DECO else ''
 total=0
 def shop(g,i):
     global total
@@ -56,10 +69,12 @@ def post(s):
     global total
     total+=132
     return f'<div class="post" id="{s["id"]}" style="--w:132"><svg viewBox="0 0 132 600" aria-hidden="true"><path d="M66 548V300" stroke-width="13"/><path d="M8 236h104l20 38-20 38H8Z" fill="#1b57b5"/><text x="62" y="270" font-size="32" fill="#fff">{s["name"]}</text><text x="62" y="299" font-size="21" fill="#fff">{s["sub"]}</text></svg></div>'
-shops=''.join(post(s)+''.join(shop(g,i) for i,g in enumerate(G) if g['street']==s['id']) for s in S)
 jump=''.join(f'<button data-s="{s["id"]}">{s["name"]}<small>{s["sub"]}</small></button>' for s in S)
-total+=170
-lot=f'<a class="shop" data-i="{len(G)}" href="https://aiqkangber.com/contact" style="--w:170" aria-label="投稿你的遊戲"><svg viewBox="0 0 170 600" aria-hidden="true"><path d="M14 500q6-22 14 0 6-32 16 0 6-18 12 0M112 500q6-26 14 0 6-20 14 0" fill="#5cd6b4"/><path d="M80 508V400" stroke-width="14"/><g class="b"><g transform="rotate(3 80 370)"><rect x="14" y="316" width="134" height="98" rx="8" fill="#e8b878"/><text x="81" y="356" font-size="28">這塊地</text><text x="81" y="392" font-size="28">留給你</text></g></g><path class="arr" d="M60 262h40l-20 26Z" fill="#fff"/></svg></a>'
+lot=lambda s:f'<a class="shop" data-i="{len(G)}" data-s="{s}" href="https://aiqkangber.com/contact" style="--w:170" aria-label="投稿你的遊戲"><svg viewBox="0 0 170 600" aria-hidden="true"><path d="M14 500q6-22 14 0 6-32 16 0 6-18 12 0M112 500q6-26 14 0 6-20 14 0" fill="#5cd6b4"/><path d="M80 508V400" stroke-width="14"/><g class="b"><g transform="rotate(3 80 370)"><rect x="14" y="316" width="134" height="98" rx="8" fill="#e8b878"/><text x="81" y="356" font-size="28">這塊地</text><text x="81" y="392" font-size="28">留給你</text></g></g><path class="arr" d="M60 262h40l-20 26Z" fill="#fff"/></svg></a>'
+streets='';widest=2586 # 一條街一個畫面，2586 是電腦版一個畫面的寬度
+for s in S:
+    total=170; body=post(s)+''.join(shop(g,i) for i,g in enumerate(G) if g['street']==s['id'])+lot(s['id']); widest=max(widest,total)
+    streets+=f'<section class="st" data-s="{s["id"]}" aria-label="{s["name"]}">{deco(s["id"],0)}{body}{deco(s["id"],1)}</section>'
 e=html.escape
 def card(g,i,on):
     imgs=''.join(f'<img src="/img/{f}" width="960" height="600" alt="{e(g["name"])+"遊戲畫面" if k==0 else ""}"{"" if on and k==0 else " loading=lazy"}{" class=on" if k==0 else ""}>' for k,f in enumerate(g['imgs']))
@@ -96,14 +111,14 @@ open(OUT,'w').write(f"""<!DOCTYPE html>
 <script src="/stats.js" defer></script>
 </head>
 <body>
-<div id="top" style="--total:{total}">
+<div id="top" style="--total:{widest}">
   <header>
     <h1><button id="logo" aria-label="17kuku，按一下會哭更大聲">{LOGO}</button></h1>
     <p>一起哭哭。免費網頁小遊戲，點開就能玩。</p>
     <button id="lucky">隨便玩一款</button>
   </header>
   <main id="board" aria-live="polite">{cards}</main>
-  <nav id="walk" aria-label="哭哭街，每間店是一款遊戲"><div id="street">{shops}{lot}</div></nav>
+  <nav id="walk" aria-label="哭哭街，每間店是一款遊戲"><div id="street">{streets}</div></nav>
   <canvas id="sea" aria-hidden="true"></canvas>
   <div id="jump" aria-label="跳到哪條街">{jump}</div>
   <footer>作者 <a href="https://aiqkangber.com/">Q kangber</a></footer>
@@ -116,4 +131,4 @@ if OUT=='index.html':
     U='https://17kuku.aiqkangber.com/'
     open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{u}</loc></url>\n' for u in [U]+[U+g['id']+'/' for g in live])+'</urlset>\n')
     open('robots.txt','w').write(f'User-agent: *\nAllow: /\n\nSitemap: {U}sitemap.xml\n')
-print(len(G),'款，街寬',total)
+print(len(G),'款，最寬的街',widest)
