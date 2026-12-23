@@ -5,7 +5,7 @@ const eyes = [...document.querySelectorAll('.eye')].map(e => ({ pu: e.querySelec
 let W, H, dpr, N, h, v, level, drops = [], mouse = null, sob = 0;
 function size() {
   dpr = Math.min(2, devicePixelRatio || 1); W = top_.clientWidth; H = top_.clientHeight; cv.width = W * dpr; cv.height = H * dpr;
-  N = Math.ceil(W / 9) + 2; h = new Float32Array(N); v = new Float32Array(N); level = H - Math.min(74, H * .13);
+  N = Math.ceil(W / 9) + 2; h = new Float32Array(N); v = new Float32Array(N); level = H - (W < 821 ? 104 : 84);
 }
 size(); addEventListener('resize', size);
 const at = (x, y) => { const r = svg.getBoundingClientRect(), t = top_.getBoundingClientRect(), k = r.width / 1080; return [r.left - t.left + (x + 14) * k, r.top - t.top + y * k, k]; };
@@ -56,15 +56,18 @@ logo.onclick = () => { sob = 1.3; next = [0, 0]; logo.classList.remove('sob'); v
 new IntersectionObserver(e => { seen = e[0].isIntersecting; }).observe(top_);
 if (calm) draw(0); else requestAnimationFrame(tick);
 
-// 隨便玩一款
-$('#lucky').onclick = () => { const a = [...document.querySelectorAll('.game:not(.soon)')]; location.href = a[Math.floor(Math.random() * a.length)].href; };
-// 遊戲畫面輪播：電腦滑過去才播，手機捲到就播
-const hover = matchMedia('(hover: hover)').matches;
-document.querySelectorAll('.screen').forEach(s => {
-  const im = [...s.children]; if (im.length < 2 || calm) return; let i = 0, id = 0;
-  const show = () => im.forEach((m, k) => m.classList.toggle('on', k === i));
-  const go = () => { if (id) return; im.forEach(m => m.loading = 'eager'); show(); s.classList.add('play'); id = setInterval(() => { i = (i + 1) % im.length; show(); }, 1500); };
-  const stop = () => { clearInterval(id); id = 0; i = 0; s.classList.remove('play'); };
-  if (hover) { const c = s.closest('.game'); c.addEventListener('pointerenter', () => { i = 1; go(); }); c.addEventListener('pointerleave', stop); }
-  else new IntersectionObserver(e => e[0].isIntersecting ? go() : stop(), { threshold: .6 }).observe(s);
-});
+
+// 點店面換看板，再點一次進店
+const shops = [...document.querySelectorAll('.shop')], cards = [...document.querySelectorAll('#board article')], walk = $('#walk');
+let cur = cards.findIndex(c => !c.hidden), shot = 0;
+const jumps = [...document.querySelectorAll('#jump button')], lit = s => jumps.forEach(b => b.classList.toggle('on', b.dataset.s === s));
+function pick(i, move) {
+  cur = i; shot = 0; cards.forEach((c, k) => { c.hidden = k !== i; }); shops.forEach((s, k) => s.classList.toggle('on', k === i)); lit(shops[i].dataset.s);
+  cards[i].querySelectorAll('img').forEach((m, k) => { m.loading = 'eager'; m.classList.toggle('on', !k); });
+  if (move) { const s = shops[i]; walk.scrollTo({ left: s.offsetLeft + s.offsetWidth / 2 - walk.clientWidth / 2, behavior: calm || move === 1 ? 'auto' : 'smooth' }); }
+}
+shops.forEach((s, i) => s.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || i === cur) return; e.preventDefault(); pick(i, 2); }));
+$('#lucky').onclick = () => { const a = shops.map((s, i) => i).filter(i => i !== cur && i < shops.length - 1 && !shops[i].classList.contains('soon')); pick(a[Math.floor(Math.random() * a.length)], 2); };
+if (!calm) setInterval(() => { const m = [...cards[cur].querySelectorAll('img')]; if (m.length < 2 || document.hidden) return; shot = (shot + 1) % m.length; m.forEach((x, k) => x.classList.toggle('on', k === shot)); }, 2400);
+jumps.forEach(b => { b.onclick = () => pick(shops.findIndex(s => s.dataset.s === b.dataset.s), 2); });
+pick(cur, 1);

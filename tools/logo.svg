@@ -1,8 +1,4 @@
-<!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>17kuku 模擬 20 款</title>
-<link rel="icon" href="/icon.png"><link rel="stylesheet" href="/sim.css"></head><body>
-<nav id="sw"><b>模擬 20 款（15 款是假的）</b><button data-v="street">01 哭哭街</button><button data-v="shelf">03 卡帶架</button><button data-v="menu">04 菜單</button></nav>
-<div id="app"><header><div id="logo"><svg viewBox="-14 0 1080 312" aria-hidden="true">
+<svg viewBox="-14 0 1080 312" aria-hidden="true">
         <defs><g id="w" fill="none" stroke-linecap="round" stroke-linejoin="round">
           <path d="M36 112 92 68V262M158 68H282L208 262M344 44V262M446 128 350 200M384 176 450 262M708 44V262M810 128 714 200M748 176 814 262"/>
           <path d="M494 92V182A80 80 0 0 0 654 182V92M858 92V182A80 80 0 0 0 1018 182V92"/></g></defs>
@@ -10,6 +6,4 @@
         <g id="eyes"><g class="eye"><circle cx="574" cy="180" r="49" fill="#2a2025"/><circle cx="574" cy="172" r="42" fill="#fff" stroke="#2a2025" stroke-width="11"/><circle class="pu" cx="574" cy="172" r="21" fill="#2a2025"/><circle class="gl" cx="584" cy="163" r="7" fill="#fff"/></g>
         <g class="eye"><circle cx="938" cy="180" r="49" fill="#2a2025"/><circle cx="938" cy="172" r="42" fill="#fff" stroke="#2a2025" stroke-width="11"/><circle class="pu" cx="938" cy="172" r="21" fill="#2a2025"/><circle class="gl" cx="948" cy="163" r="7" fill="#fff"/></g></g>
         <path id="brow" d="M536 74 612 44M976 74 900 44" stroke="#2a2025" stroke-width="19" stroke-linecap="round"/>
-      </svg></div><p>一起哭哭。免費小遊戲，點開就能玩。</p><button id="lucky">隨便玩一款</button></header>
-<section id="info" aria-live="polite"></section><main id="list"></main></div>
-<script src="/sim.js"></script></body></html>
+      </svg>

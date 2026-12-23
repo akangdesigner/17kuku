@@ -1,0 +1,15 @@
+{
+"streets": [
+  {"id": "laugh", "name": "笑哭街", "sub": "輕鬆玩"},
+  {"id": "think", "name": "想哭街", "sub": "解謎"},
+  {"id": "scare", "name": "嚇哭街", "sub": "恐怖"},
+  {"id": "fight", "name": "打哭街", "sub": "對戰策略"}
+],
+"games": [
+  {"id": "mail1", "name": "冒牌信箱", "art": "mail1", "tag": "解謎", "intro": "有人盜用你的帳號栽贓你。從信裡把真正的人抓出來。", "how": ["像平常收信一樣，讀信、開附件", "找出說法對不起來的地方", "把答案回信寄出去，下一封就來"], "imgs": ["mail1.jpg"], "street": "think"},
+  {"id": "mail2", "name": "內鬼信箱", "art": "mail2", "tag": "解謎", "intro": "接手離職同事的信箱，她留下的不只是交接。", "how": ["翻信件、草稿、行事曆找線索", "把答案回信寄出去", "一共 15 題，是冒牌信箱的續作"], "imgs": ["mail2.jpg"], "street": "think"},
+  {"id": "shopping", "name": "陪逛模擬器", "art": "shopping", "tag": "反應", "new": true, "intro": "陪女友逛商場 6 分鐘，逛到打烊就算你贏。", "how": ["跟著她走，她回頭時按住假笑", "她進店就跟進去，照提示做", "怒氣滿了會吵架，2 秒內選一句回嘴"], "imgs": ["shopping.jpg", "shop-lip.jpg", "shop-claw.jpg", "shop-fight.jpg"], "street": "laugh"},
+  {"id": "nightshade", "name": "夜影傭兵團", "art": "nightshade", "tag": "建議用電腦", "intro": "3D 戰棋加卡牌。16 種傭兵，一格一格打過去。", "how": ["在 8×8 的棋盤上走位、攻擊", "打出技能卡改變戰局", "拆掉對方主堡，或打光對方英雄就贏"], "imgs": ["nightshade.jpg", "night-roster.jpg", "night-cards.jpg"], "street": "fight"},
+  {"id": "phone", "name": "撿到的手機", "art": "phone", "tag": "製作中", "soon": true, "intro": "醒來的時候，枕頭旁邊有一支不是你的手機。", "how": ["怪談解謎，還在做", "做好就會開門"], "imgs": ["phone.jpg"], "street": "scare"}
+]
+}
