@@ -86,6 +86,7 @@ cards+=f'<article data-i="{len(G)}" hidden><div class="pic ad"><b>這裡放<br>�
 names='、'.join(g['name'] for g in G)
 live=[g for g in G if not g.get('soon')] # 製作中的不算進款數、不進 sitemap
 desc=f'{len(live)} 款原創免費網頁小遊戲：陪女友逛街的陪逛模擬器、上班偷玩也像在回信的信箱解謎、戰棋卡牌。不用下載、不用註冊，打開瀏覽器就能玩。'
+ld=json.dumps({'@context':'https://schema.org','@type':'WebSite','name':'17kuku','alternateName':'17kuku 一起哭哭','url':'https://17kuku.aiqkangber.com/','inLanguage':'zh-Hant','description':desc,'publisher':{'@type':'Organization','@id':'https://aiqkangber.com/#organization','name':'Q kangber','url':'https://aiqkangber.com'}},ensure_ascii=False)
 open(OUT,'w').write(f"""<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -108,6 +109,7 @@ open(OUT,'w').write(f"""<!DOCTYPE html>
 <link rel="icon" type="image/png" href="/icon.png">
 <link rel="apple-touch-icon" href="/icon.png">
 <link rel="stylesheet" href="/site.css">
+<script type="application/ld+json">{ld}</script>
 <script src="/stats.js" defer></script>
 </head>
 <body>
@@ -121,7 +123,7 @@ open(OUT,'w').write(f"""<!DOCTYPE html>
   <nav id="walk" aria-label="哭哭街，每間店是一款遊戲"><div id="street">{streets}</div></nav>
   <canvas id="sea" aria-hidden="true"></canvas>
   <div id="jump" aria-label="跳到哪條街">{jump}</div>
-  <footer>作者 <a href="https://aiqkangber.com/">Q kangber</a></footer>
+  <footer><a href="https://aiqkangber.com/"><img src="/img/qkangber.png" width="34" height="34" alt="">Q kangber AI 工作室的姊妹站</a></footer>
 </div>
 <script src="/site.js"></script>
 </body>

@@ -5,7 +5,7 @@ const eyes = [...document.querySelectorAll('.eye')].map(e => ({ pu: e.querySelec
 let W, H, dpr, N, h, v, level, drops = [], mouse = null, sob = 0;
 function size() {
   dpr = Math.min(2, devicePixelRatio || 1); W = top_.clientWidth; H = top_.clientHeight; cv.width = W * dpr; cv.height = H * dpr;
-  N = Math.ceil(W / 9) + 2; h = new Float32Array(N); v = new Float32Array(N); level = H - (W < 821 ? 104 : 84);
+  N = Math.ceil(W / 9) + 2; h = new Float32Array(N); v = new Float32Array(N); level = H - (W < 821 ? 112 : 84);
 }
 size(); addEventListener('resize', size);
 const at = (x, y) => { const r = svg.getBoundingClientRect(), t = top_.getBoundingClientRect(), k = r.width / 1080; return [r.left - t.left + (x + 14) * k, r.top - t.top + y * k, k]; };
