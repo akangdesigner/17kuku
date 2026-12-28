@@ -81,13 +81,19 @@ const PHOTOS = [
 ];
 const RULESHOT = {id:'rules', paper:1, d:'今天 04:44', loc:'', dev:'剛剛拍的'};
 const WETSHOT = {id:'wet', src:'img/letter_wet.svg', clear:'img/letter_clear.svg', d:'今天 04:44', loc:'', dev:'剛剛拍的'};
-if (IN_ROOM) { PHOTOS.shift(); try { if ((JSON.parse(localStorage.getItem('picked-room-v1') || '{}').f || {}).shot) PHOTOS.push(RULESHOT); if ((JSON.parse(localStorage.getItem('picked-room-v1') || '{}').f || {}).wet) PHOTOS.push(WETSHOT); } catch(e) {} } // 密室：規則紙要自己拍才進相簿
+// 第二章拍到的照片：水面要上下翻轉才看得懂
+const RSHOT = {
+  water: {id:'shot_water', flip:1, d:'今天 04:44', loc:'', dev:'剛剛拍的'},
+  glassp: {id:'shot_mirror', d:'今天 04:44', loc:'', dev:'剛剛拍的'},
+  fin: {id:'end', d:'今天 04:45', loc:'', dev:''}
+};
+if (IN_ROOM) { PHOTOS.shift(); try { if ((JSON.parse(localStorage.getItem('picked-room-v1') || '{}').f || {}).shot) PHOTOS.push(RULESHOT); if ((JSON.parse(localStorage.getItem('picked-room-v1') || '{}').f || {}).wet) PHOTOS.push(WETSHOT); const rf = JSON.parse(localStorage.getItem('picked-room-v1') || '{}').f || {}; if (rf.water) PHOTOS.push(RSHOT.water); if (rf.glassp) PHOTOS.push(RSHOT.glassp); if (S.read.fin) PHOTOS.push(RSHOT.fin); } catch(e) {} } // 密室：規則紙要自己拍才進相簿
 const HIDDEN = [
   {id:'h1', k:'street', fig:0, d:'11月19日 週四 22:10', loc:'溪洲路'},
   {id:'h2', k:'dorm', fig:1, d:'11月20日 週五 23:02', loc:'宿舍'},
   {id:'h3', k:'market', fig:2, d:'11月27日 週五 21:15', loc:'東門夜市'},
   {id:'h4', k:'street', fig:3, d:'12月3日 週四 22:48', loc:'溪洲路'},
-  {id:'h5', k:'dorm', fig:4, d:'12月8日 週一 23:40', loc:'宿舍'},
+  {id:'h5', k:'dorm', fig:4, d:'12月8日 週二 23:40', loc:'宿舍'},
   {id:'h6', k:'street', fig:5, d:'12月11日 週五 00:31', loc:'宿舍附近'},
   {id:'h7', k:'street', fig:6, d:'昨天 23:51', loc:'溪洲路・溪邊'}
 ];
@@ -109,7 +115,7 @@ const CHATS = [
     reply:['？？？','語晴你終於出現了']},
   {id:'kai', n:'阿凱', av:AV.kai, c:'#4a6b8a', msgs:[
     ['ts','12/11（五）'],['r','明天幫我點名','17:20'],['l','好啦 又要去哪','17:22'],['r','有點事','17:25'],['l','你最近怪怪的','17:26'],['l','上次說有人跟著你是真的假的','17:26'],['r','不要再問了','17:40'],
-    ['ts','12/12（六）'],['l','欸 你還好嗎','23:10'],['l','你傳的那張照片是哪裡','23:11'],['l','回一下啦','23:59']],
+    ['ts','12/12（六）'],['l','欸 你還好嗎','23:10'],['ts','12/13（日）'],['l','你傳的那張照片是哪裡','00:06'],['l','回一下啦','00:31']],
     reply:['……你不是語晴對吧','你是誰']},
   {id:'yun', n:'小芸', av:AV.yun, c:'#c98a9a', msgs:[
     ['ts','12/13（日）'],['l','語晴你到底在哪？？','14:20'],['l','我剛剛好像在學校後門看到你','14:21'],['l','你幹嘛不理我','14:30'],['st','😢','14:30']],
@@ -163,7 +169,7 @@ const HINTS = {
     {q:'要先讀懂籤詩的意思嗎？', r:'笑筊', a:'不用懂意思，數一數字面就好。'},
     {q:'答案藏在每一句的開頭嗎？', r:'聖筊', a:'每一句開頭都是一個數字，照順序連起來。'}
   ],
-  3:[{q:'她為什麼要把照片藏起來？', r:'陰筊', a:'神明不答。答案在第二段。'}]
+  3:[{q:'她為什麼要把照片藏起來？', r:'陰筊', a:'神明不答。'}]
 };
 const QIAN = {no:'第十二籤', d:'12月12日 23:52・清溪宮', lines:['一盞孤燈照水濱','七夜紅花莫近身','三更有聲休應答','九泉舊約待歸人'], note:'解曰：路邊紅物，莫收莫拾。夜半喚名，不可應聲。舊約未了，七夜為期。'};
 
@@ -392,6 +398,8 @@ function drawView() {
   $('vinfo').innerHTML = `<b>${esc(p.d)}</b>${p.loc ? (pk ? `<button class="vloc" id="vloc">📍 ${esc(p.loc)}<small>在地圖中顯示 ›</small></button>` : `<span>📍 ${esc(p.loc)}</span>`) : ''}${p.dev?`<span>${esc(p.dev)}</span>`:''}`;
   if (pk) $('vloc').onclick = e => { e.stopPropagation(); open('map'); search(pk); };
   if (p.clear) brightBar();
+  if (p.flip) flipBar();
+  if (p.id === 'end') setTimeout(() => { if (plist[pidx] === p && $('view')) toRoom({a:'endseen'}); }, 3500);
   if (p.id === 'tmp') { S.read.sawTemple = 1; save(); }
   if (p.id === 'h7' && IN_ROOM) setTimeout(() => toRoom({a:'seenme'}), 2500);
 }
@@ -403,6 +411,15 @@ function brightBar() {
   const set = () => { const v = +$('vbr').value; $('wclr').style.opacity = Math.max(0, (v - 25) / 65); S.read.wetv = v;
     if (v >= 85) toRoom({a:'truth'}); };
   $('vbr').oninput = set; $('vbr').onchange = save; set();
+}
+// 水面的照片：上下翻轉
+function flipBar() {
+  const e = document.createElement('div'); e.id = 'vedit'; e.className = 'vedit';
+  e.innerHTML = '<button id="vfl" class="vfl">⇅ 上下翻轉</button>';
+  $('stage').after(e);
+  const im = $('stage').querySelector('.sim'); im.style.transition = 'transform .5s';
+  const set = () => { im.style.transform = S.read.wflip ? 'scaleY(-1)' : ''; if (S.read.wflip) toRoom({a:'flip'}); };
+  $('vfl').onclick = () => { S.read.wflip = S.read.wflip ? 0 : 1; save(); set(); }; set();
 }
 let zoom = 1, tx = 0, ty = 0;
 function bindZoom(el) {
@@ -618,6 +635,16 @@ const UHINT = {
   wet: ['那封泡過水的信，用眼睛看不清楚。', '把信攤在書桌上，用手機的相機拍下來。'],
   bright: ['你拍的照片太暗了。', '打開相簿最後一張，把下面的亮度往右拉到底。'],
   slip: ['兩封信說的不一樣，有一封是假的。', '正雄那天晚上有沒有出門，窗戶上的報紙有寫。'],
+  out: ['門已經開了。', '打開門，走出去。'],
+  rwater: ['溪水裡面，照到的不是天空。', '到石橋那邊，用手機的相機拍水面。'],
+  rflip: ['你拍的那張水面，是反過來的。', '打開相簿裡那張照片，按下面的「上下翻轉」。'],
+  under: ['房間裡有一個地方，你一直沒有看。', '回房間，看床底下。'],
+  bell: ['那個東西是從車上掉下來的。', '草叢裡有一台腳踏車，把車鈴裝回去。'],
+  ring: ['她一直看著同一個地方。鏡子裡也照得到那裡。', '把腳踏車牽到路口，再按車鈴。'],
+  tix: ['腳踏車後座的布包，你打開了嗎？', '繩子解不開，就用鏡子的碎片割。'],
+  give: ['她在橋上等你回答。', '不要說你是正雄。說你是他的孫子，再把車票給她。'],
+  clock: ['車票上面有寫時間。', '書桌的時鐘背面可以用小鑰匙打開，撥到 4:45。'],
+  dawn: ['天亮了。', '去石橋上看看。'],
   wip: ['還沒到那一步。', '還沒到那一步。']
 };
 function hintKey() {
@@ -625,7 +652,8 @@ function hintKey() {
   if (n === 1 && !f.box) return ['s1', 's1', 's2', 's3'][S.stage] || 's3';
   if (!f.box) return 'box'; if (!f.back) return 'back'; if (!f.news) return 'news';
   if (!f.heard) return 'vm'; if (!f.card) return 'brick';
-  if (f.yend) return f.open ? 'wip' : f.truth ? 'slip' : f.wet ? 'bright' : f.letters ? 'wet' : f.key ? 'drawer' : f.shard ? 'pillow' : f.broke ? 'crack' : 'mcam';
+  if (f.open) return !f.bank ? 'out' : f.dawn ? 'dawn' : f.gave ? 'clock' : f.rung ? (f.tix ? 'give' : 'tix') : f.belled ? 'ring' : f.bell ? 'bell' : f.flip ? 'under' : f.water ? 'rflip' : 'rwater';
+  if (f.yend) return f.truth ? 'slip' : f.wet ? 'bright' : f.letters ? 'wet' : f.key ? 'drawer' : f.shard ? 'pillow' : f.broke ? 'crack' : 'mcam';
   return f.yian ? 'yian' : 'wip';
 }
 function hintReply() {
@@ -1061,6 +1089,8 @@ if (IN_ROOM) {
     if (m.a === 'power') powerOn();
     if (m.a === 'shot' && !PHOTOS.includes(RULESHOT)) PHOTOS.push(RULESHOT);
     if (m.a === 'wet' && !PHOTOS.includes(WETSHOT)) { PHOTOS.push(WETSHOT); if (cur === 'photos') renderPhotos(); }
+    if (RSHOT[m.a] && m.a !== 'fin' && !PHOTOS.includes(RSHOT[m.a])) { PHOTOS.push(RSHOT[m.a]); if (cur === 'photos') renderPhotos(); }
+    if (m.a === 'fin') finMsgs();
     if (m.a === 'vm') { S.vm = 1; save(); banner(IC.phn, '電話', '語音信箱：1 則新留言', () => { ptabP = 'vm'; open('phone'); }); if (cur === 'home') renderHome(); }
     if (m.a === 'yian2') yianEnd();
     if (m.a === 'yian') {
@@ -1088,6 +1118,27 @@ function yianMsg() {
   const th = CHATS.find(t => t.id === 'yian'); if (th.msgs.length) return;
   const L = ['正雄', '你被關在房間裡對不對', '我在外面 我幫你開門', 'PIC:yian_door.jpg', '你只要回我一個「好」'];
   L.forEach((t, k) => setTimeout(() => { yianPush(t); if (k === L.length - 1) toRoom({a:'ysent'}); }, k * 3500));
+}
+// 結局：語晴回來了，相簿多一張照片
+let finOn = false;
+function finMsgs() {
+  if (finOn) return; finOn = true;
+  const put = (src, list, id, text) => {
+    const th = list.find(t => t.id === id), d = new Date(), m = ['l', text, pad2(d.getHours()) + ':' + pad2(d.getMinutes())];
+    if (th.msgs.some(x => x[1] === text)) return;
+    ensureToday(th, src); pushMsg(src, th, m);
+    if (ct === th && (cur === 'chatl' || cur === 'chatv')) { addMsg(m, th); return; }
+    th.unread = 1; UNREAD[id] = (UNREAD[id] || 0) + 1;
+    banner(src === 'sms' ? IC.msg : IC.chat, src === 'sms' ? th.n : 'LINE', (src === 'sms' ? '' : th.n + '：') + text, () => { renderList(src); openChat(src, id); });
+    if (cur === 'home') renderHome();
+  };
+  put('chat', CHATS, 'kai', '語晴回來了！！');
+  ['你還在嗎', '我到家了 我媽一直哭', '那支手機是我丟的', '我那時候只想說 有人撿走就好 誰都好', '結果是你', '對不起'].forEach((t, k) => setTimeout(() => put('sms', SMS, 'unk', t), 4000 + k * 2000));
+  setTimeout(() => {
+    S.read.fin = 1; save(); if (!PHOTOS.includes(RSHOT.fin)) PHOTOS.push(RSHOT.fin);
+    if (cur === 'photos' && !$('view')) renderPhotos();
+    banner(IC.pho, '相簿', '新增了 1 張照片', () => { ptab = 'lib'; renderPhotos(); go('photos'); viewer(PHOTOS, PHOTOS.length - 1); });
+  }, 17500);
 }
 // 門外那一關過了：她傳的訊息全部收回
 function yianEnd() {

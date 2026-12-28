@@ -557,3 +557,5 @@ body.inroom #sb{cursor:pointer}
 .wetp{position:relative;width:100%;aspect-ratio:3/4}.wetp img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
 #wclr{opacity:0}
 .vedit{display:flex;align-items:center;gap:12px;padding:12px 22px;color:#ccc;font-size:13px}.vedit input{flex:1;accent-color:#ffcc00;height:30px}
+
+.vfl{margin:0 auto;padding:8px 18px;border-radius:18px;border:0;background:#2c2c2e;color:#fff;font-size:14px}
