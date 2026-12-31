@@ -3,11 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>撿到的手機</title>
-<meta name="description" content="醒來的時候，枕頭旁邊有一支不是你的手機。怪談解謎網頁遊戲，免費試玩。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<script>addEventListener('load', () => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@900&text=%E7%B4%85%E8%8A%B1&display=swap'; document.head.append(l); }); // 字型晚點載，慢了也不擋遊戲</script>
+<title>紅花｜怪談解謎網頁遊戲</title>
+<meta name="description" content="醒來的時候，枕頭旁邊有一支不是你的手機。怪談解謎網頁遊戲，免費就能玩到結局。">
 <meta property="og:type" content="website">
-<meta property="og:title" content="撿到的手機｜怪談解謎網頁遊戲">
-<meta property="og:description" content="醒來的時候，枕頭旁邊有一支不是你的手機。免費試玩。">
+<meta property="og:title" content="紅花｜怪談解謎網頁遊戲">
+<meta property="og:description" content="醒來的時候，枕頭旁邊有一支不是你的手機。免費就能玩到結局。">
 <meta property="og:image" content="https://17kuku.aiqkangber.com/phone/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg">
@@ -21,9 +23,9 @@ html,body{height:100%;background:#000;overflow:hidden;font-family:-apple-system,
 .wall>img.bg{width:100%;height:100%;display:block;filter:brightness(.82) contrast(1.05) saturate(.9)}
 .wide>img.bg,.wide>canvas.bg,body.crack .wide>.crk,.wall.wide>.day{position:absolute;inset:auto;left:-38.85%;top:0;width:177.7%;height:100%;max-width:none}.wall>canvas.bg,.wall.wide>.crk{filter:brightness(.95) contrast(1.04)}.wall>canvas.bg{display:block;filter:brightness(.95) contrast(1.04)}.wall.wide>.live~.day{display:none}
 .hs{position:absolute;transform:translate(-50%,-50%);border-radius:50%;cursor:pointer}
-.hs::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:rgba(255,240,220,.55);box-shadow:0 0 10px rgba(255,220,180,.8);animation:pulse 2.4s infinite;opacity:.0}
-body.hint .hs::after{opacity:1}
-body.hint .hs.nodot::after{opacity:0}
+.hs::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:rgba(255,240,220,.55);box-shadow:0 0 10px rgba(255,220,180,.8);opacity:0}
+.hs.lit::after{animation:pulse 2.4s infinite}.hs.wink::after{animation:wink 2.8s ease-in-out}
+@keyframes wink{0%,100%{transform:scale(.6);opacity:0}40%,65%{transform:scale(1.2);opacity:.95}}
 @keyframes pulse{0%,100%{transform:scale(.7);opacity:.25}50%{transform:scale(1.2);opacity:.8}}
 /* 相機才看得到 */
 .ghost{position:absolute;pointer-events:none;mix-blend-mode:screen;opacity:0;transition:opacity .6s;filter:contrast(1.25) brightness(.9)}
@@ -65,7 +67,7 @@ body.hold #ph,body.cam #ph{opacity:0;pointer-events:none}
 body.hold #hold{pointer-events:auto}body.hold #hold::before{opacity:1}
 #case{position:relative;height:min(92vh,calc((100vw - 24px) * 2.05));aspect-ratio:464/952;background:url(img/phone.png) center/100% 100%;filter:drop-shadow(0 30px 40px rgba(0,0,0,.8));transform:translateY(115%) rotate(6deg);transition:transform .55s cubic-bezier(.2,.85,.25,1)}
 body.hold #case{transform:none}
-#case iframe{position:absolute;left:4.6%;top:2.4%;width:89.3%;height:94.7%;border:0;border-radius:11%/5.2%;background:#000;display:block}
+#case iframe{position:absolute;left:4.6%;top:2.4%;width:89.3%;height:94.7%;border:0;border-radius:11%/5.2%;clip-path:inset(0 round 11%/5.2%);background:#000;display:block}
 #down{position:absolute;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);font-size:12px;color:rgba(255,255,255,.55);letter-spacing:.1em;opacity:0;transition:opacity .4s;cursor:pointer}
 body.hold #down{opacity:1}
 #tind{position:fixed;left:64px;top:calc(20px + env(safe-area-inset-top));z-index:8;padding:6px 10px;border-radius:14px;background:rgba(255,255,255,.12);font-size:12px;display:none;cursor:pointer}
@@ -101,42 +103,66 @@ body.cam #ph{display:none}
 #toast{position:fixed;right:16px;bottom:calc(150px + env(safe-area-inset-bottom));max-width:250px;padding:10px 12px;border-radius:14px;background:rgba(40,40,44,.92);font-size:13px;line-height:1.5;opacity:0;transform:translateY(8px);transition:.3s;z-index:7;pointer-events:none}
 #toast b{display:block;font-size:12px;color:#aaa;font-weight:500}
 #toast.on{opacity:1;transform:none}
+@media (max-width:600px) and (orientation:portrait){#toast{bottom:auto;top:calc(64px + env(safe-area-inset-top))}}
 #ph.buzz{animation:buzz .15s 6}
+#ph.new::before{content:"";position:absolute;right:-3px;top:-3px;width:17px;height:17px;border-radius:50%;background:#e0352b;box-shadow:0 0 0 2px rgba(0,0,0,.55),0 0 14px rgba(224,53,43,.8);z-index:1}
 @keyframes buzz{0%,100%{transform:rotate(-10deg) translateX(0)}50%{transform:rotate(-10deg) translateX(3px)}}
 #ov,#nt,#bad{position:fixed;inset:0;z-index:30;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(0,0,0,.82);padding:24px}
 #ov.on,#nt.on,#bad.on{display:flex}
 .ovx{margin-top:22px;padding:10px 38px;font-size:17px}
-.lockbox{background:linear-gradient(160deg,#4a2c1c,#2b180e);border:2px solid #6b4128;border-radius:10px;padding:22px 20px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.7);transition:transform .6s}
-.lockbox.open{transform:scale(1.05);box-shadow:0 0 40px rgba(255,200,120,.4)}
+.lockbox{text-align:center;transition:transform .6s,filter .6s}
+.lockbox.open{transform:scale(1.05);filter:brightness(1.35) drop-shadow(0 0 30px rgba(255,200,120,.35))}
+.lkp{position:relative;width:min(560px,94vw);aspect-ratio:4/3;background:url(img/props/lock.webp?v=1) 50% 50%/125%;-webkit-mask-image:radial-gradient(ellipse 50% 50%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50%,#000 72%,transparent 100%)}
 .lb-t{font-size:15px;color:#e8d3b0;letter-spacing:.2em;margin-bottom:14px}
 .lid{margin:-6px -4px 16px;padding:16px 10px;border-radius:6px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 3px,transparent 3px 9px),linear-gradient(180deg,#8a5634,#5e3820);border:1px solid #2a160b;box-shadow:inset 0 2px 6px rgba(0,0,0,.5)}
 .lid span{font-family:"Kaiti TC","BiauKai",serif;font-size:21px;font-weight:700;letter-spacing:.35em;color:#1c0c04;text-shadow:0 1px 0 rgba(255,220,180,.25),0 -1px 0 rgba(0,0,0,.6)}
-.wheels{display:flex;gap:10px;justify-content:center}
-.wh{display:flex;flex-direction:column;align-items:center;background:#1a0f08;border-radius:6px;padding:4px 0;width:52px}
-.wh button{background:none;border:0;color:#b89772;font-size:16px;padding:8px 14px}
-.wh b{font-size:30px;color:#f1e2c6;font-family:Georgia,serif;line-height:1.2}
+.bellbox{display:flex;flex-direction:column;align-items:center;gap:22px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#bbell{width:min(230px,52vw);background:none;border:0;padding:0;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent}#bbell img{width:100%;display:block;pointer-events:none;filter:drop-shadow(0 18px 24px rgba(0,0,0,.8))}
+#bbell.hit{animation:bhit .18s}@keyframes bhit{40%{transform:translateY(5px) scale(.96) rotate(-2deg)}}
+.bdots{display:flex;gap:9px;height:12px}.bdots i{width:11px;height:11px;border-radius:50%;background:#e9dcc0}.bdots s{width:16px}
+.wh{position:absolute;top:12%;height:78%;width:16.6%;transform:translateX(-50%)}
+.wh button{position:absolute;left:0;width:100%;height:36%;background:none;border:0;padding:0;color:#1d1408;font-size:clamp(15px,3.4vw,21px);text-shadow:0 1px 0 rgba(255,226,160,.45);cursor:pointer}
+.wh button:first-child{top:0;padding-top:4%}.wh button:last-child{bottom:0}.wh button:active{color:#ffe9b8}
+.wh b{position:absolute;left:50%;top:29.5%;width:58%;height:41%;transform:translateX(-50%);overflow:hidden;pointer-events:none;font:700 clamp(26px,7vw,42px)/1 "Times New Roman",Times,serif;font-variant-numeric:lining-nums;color:#20160c;display:flex;align-items:center;justify-content:center}
+.wh b::before,.wh b::after{position:absolute;left:0;right:0;text-align:center;opacity:.5;transform:scaleY(.55);content:attr(data-p);top:-.42em}.wh b::after{content:attr(data-n);top:auto;bottom:-.42em}
 .lb-h{font-size:12px;color:#a08566;margin-top:12px}
 .oldp{position:relative;width:min(300px,80vw);aspect-ratio:3/4;perspective:1000px;cursor:pointer;transform-style:preserve-3d;transition:transform .7s}
 .oldp.flip{transform:rotateY(180deg)}
 .op-f,.op-b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:3px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.7)}
-.op-f img{width:100%;height:100%;object-fit:cover;display:block}
-.op-b{transform:rotateY(180deg);background:#e9dfc6 radial-gradient(circle at 70% 30%,rgba(150,110,60,.25),transparent 40%);color:#3b2a1a;font-family:"Noto Serif TC","Songti TC",serif;padding:30px 26px;font-size:20px;line-height:1.9;letter-spacing:.15em}
-.op-b p{transform:rotate(-2deg)}.op-s{font-size:14px;margin-top:30px;opacity:.75;line-height:1.8}
+.op-f img,.op-b img{width:100%;height:100%;object-fit:cover;display:block}
+.op-b{transform:rotateY(180deg)}
 .op-tip{font-size:12px;color:#888;margin-top:12px}
 #nt{background:#000;text-align:center}
 /* 第二章：溪邊 */
 .wall .day{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.5s;pointer-events:none}
 body.dawn .wall .day{opacity:1}
 .bkw,.hs.bkh{display:none}
+/* 掉在路口地上的車鈴 */
+.blw{position:absolute;left:47%;top:85%;width:7%;transform:translate(-50%,-50%) rotate(24deg);filter:brightness(.62) sepia(.75) saturate(1.3) contrast(1.05) drop-shadow(0 3px 3px rgba(0,0,0,.7));-webkit-mask-image:linear-gradient(#000 60%,transparent 74%);mask-image:linear-gradient(#000 60%,transparent 74%);pointer-events:none}
+body.blgot .blw,body.blgot .hs.blh{display:none}
 body.bk-grass .w-grass .bkw,body.bk-cross .w-cross .bkw,body.bk-bridge .w-bridge .bkw{display:block}
 body.bk-grass .w-grass .bkh,body.bk-cross .w-cross .bkh,body.bk-bridge .w-bridge .bkh{display:block}
 .bkw{position:absolute;pointer-events:none;filter:brightness(.6) sepia(.35) drop-shadow(0 7px 5px rgba(0,0,0,.8))}
 .w-grass .bkw{left:62%;top:68%;width:36%}.w-cross .bkw{left:8%;top:69%;width:36%}.w-bridge .bkw{left:-3%;top:73%;width:36%}
 .w-bridge .ghost{-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
-body.rung:not(.dawn) .w-bridge .ghost.n2{opacity:.4;transition:opacity 2.5s}
-body.dawn .w-bridge .ghost{display:none}
+.w-bridge .ghost{display:none}
+/* 舉起相機：她從橋的一頭走到另一頭。全身走在欄杆後面，欄杆用遮罩挖出來，縫裡看得到裙子和腳；圖用 tools/walk.cjs 產 */
+.walkbox{position:absolute;left:-38.85%;top:0;width:177.7%;height:100%;pointer-events:none;overflow:hidden;opacity:0;-webkit-mask:url(img/room/bridge_rail.webp) 0 0/100% 100% no-repeat;mask:url(img/room/bridge_rail.webp) 0 0/100% 100% no-repeat}
+body.cam:not(.rung):not(.dawn) .walkbox{opacity:1}
+.walker{position:absolute;width:4.8%;aspect-ratio:170/300;transform:translate(-50%,-100%);opacity:.95}
+.walker i{position:absolute;inset:0;background:url(img/room/walk.webp) 0 0/500% 100%;filter:brightness(.55) contrast(1.05) saturate(.75) blur(.3px);animation:wstep .7s steps(5,jump-none) infinite}
+@keyframes wstep{to{background-position:100% 0}}
+body.cam .walker{animation:walk 17s linear infinite,wfade 17s linear infinite}body.caught .walker,body.caught .walker i{animation-play-state:paused!important}
+@media (orientation:portrait){body.cam .walker{animation:walkm 8s linear infinite,wfade 8s linear infinite}}
+/* 鈴按對之後：她停在橋中間，一樣是全身站在欄杆後面 */
+body.rung:not(.dawn) .walkbox{opacity:1;transition:opacity 2.5s}
+body.rung .walker,body.rung .walker i{animation:none!important}
+body.rung .walker{left:53%;top:44.1%}body.rung .walker i{background-position:75% 0}
+@keyframes wfade{0%,100%{opacity:0}5%,94%{opacity:.95}}
+@keyframes walk{0.0%{left:91.32%;top:48.68%}8.1%{left:84.21%;top:46.59%}17.1%{left:76.32%;top:45.18%}27.3%{left:67.37%;top:44.53%}38.1%{left:57.89%;top:44.15%}47.1%{left:50.00%;top:44.25%}53.2%{left:44.74%;top:44.71%}62.2%{left:36.84%;top:45.74%}73.5%{left:26.95%;top:46.96%}85.0%{left:16.84%;top:48.27%}93.6%{left:9.26%;top:49.20%}100.0%{left:3.68%;top:50.06%}}
+@keyframes walkm{0.0%{left:70.00%;top:44.72%}6.5%{left:67.37%;top:44.53%}29.9%{left:57.89%;top:44.15%}49.4%{left:50.00%;top:44.25%}62.3%{left:44.74%;top:44.71%}81.8%{left:36.84%;top:45.74%}100.0%{left:29.47%;top:46.65%}}
 
-.tkl{position:absolute;left:47%;top:43%;width:5%;transform:rotate(-6deg);display:none;pointer-events:none}body.dawn:not(.tkgot) .tkl{display:block}
+.tkl{position:absolute;left:61%;top:37.6%;width:3.6%;transform:rotate(3deg) scaleY(.55);display:none;pointer-events:none}body.dawn:not(.tkgot) .tkl{display:block}
 /* 直式手機：牆面底部讓出道具列的高度，門縫、抽屜才不會被蓋住 */
 @media (orientation:portrait){#view{bottom:calc(80px + env(safe-area-inset-bottom))!important;height:auto!important}}
 .che{display:flex;flex-direction:column;align-items:center;animation:fin 1.5s}
@@ -151,13 +177,13 @@ body.dawn .w-bridge .ghost{display:none}
 #bad{background:radial-gradient(circle,rgba(90,0,0,.92),#000);text-align:center;animation:fin 2.5s}
 #bad h3{font-size:20px;font-weight:500;letter-spacing:.15em;color:#f2d0d0;margin-bottom:14px}
 #bad p{font-size:14px;line-height:1.9;color:#d9b5b5;max-width:320px}
-.bedph{position:absolute;left:39%;top:67.5%;width:7.5%;aspect-ratio:963/434;transform:translate(-50%,-50%) rotate(-14deg);background:url(img/phone3d.png) center/100% 100%;filter:brightness(.55) saturate(.85) drop-shadow(0 3px 3px rgba(0,0,0,.75));pointer-events:none;transition:filter .4s}
-.bedph.flash{filter:brightness(.95) saturate(.85) drop-shadow(0 0 12px rgba(170,190,255,.7))}
+.bedph{position:absolute;left:48%;top:64.5%;width:6.4%;aspect-ratio:963/434;transform:translate(-50%,-50%) rotate(-14deg);background:url(img/phone3d.png) center/100% 100%;filter:brightness(.95) saturate(1.25) drop-shadow(0 3px 3px rgba(0,0,0,.75));pointer-events:none;transition:filter .4s}
+.bedph.flash{filter:brightness(1.35) saturate(1.2) drop-shadow(0 0 12px rgba(170,190,255,.7))}
 body:not(.nophone) .bedph{display:none}
 body.nophone #ph{display:none}
-#ov .item{width:min(240px,62vw);filter:drop-shadow(0 10px 30px rgba(0,0,0,.8))}
+#ov .item{width:min(320px,76vw);filter:drop-shadow(0 10px 30px rgba(0,0,0,.8))}
 #ov .item.photo.rules{width:min(380px,88vw);max-height:76vh;object-fit:contain;box-shadow:none;filter:drop-shadow(0 10px 30px rgba(0,0,0,.8))}
-#ov .item.photo{width:min(300px,74vw);border-radius:4px;filter:none;box-shadow:0 10px 40px rgba(0,0,0,.8)}
+#ov .item.photo{width:min(300px,74vw);filter:drop-shadow(0 10px 22px rgba(0,0,0,.8))}
 .ovb{display:flex;gap:12px;margin-top:6px}.ovb .ovx.sub{opacity:.75}
 .shot{position:relative;width:min(230px,58vw);aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 0 0 6px #111,0 0 0 8px #8e1b1b,0 20px 50px rgba(0,0,0,.9)}
 .shot img{width:100%;height:100%;object-fit:cover;filter:blur(4px) brightness(.35);transition:filter .15s}
@@ -169,15 +195,25 @@ body.nophone #ph{display:none}
 .wall{container-type:inline-size}
 .crk,.shd,.hs.need{display:none}
 body.crack .crk{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-body.crack.shardon .shd{display:block;position:absolute;left:30%;top:68.8%;width:5.5%;transform:translate(-50%,-50%) rotate(244deg) scaleY(.6);filter:brightness(.6) drop-shadow(0 2px 2px rgba(0,0,0,.8));pointer-events:none}
+body.crack.shardon .shd{display:block;position:absolute;left:30.5%;top:62.8%;width:5%;transform:translate(-50%,-50%) rotate(244deg) scaleY(.6);filter:brightness(.8) drop-shadow(0 2px 2px rgba(0,0,0,.8));pointer-events:none}
 body.crack.shardon .hs.need{display:block}
 /* 泡水的信攤在書桌上，等玩家用手機拍 */
-.wetl,.hs.wlk{display:none}body.wetdesk .wetl,body.wetdesk .hs.wlk{display:block}
-.wetl{position:absolute;left:45%;top:67%;width:8%;transform:translate(-50%,-50%) perspective(200px) rotateX(58deg) rotate(8deg);filter:brightness(.7) drop-shadow(0 2px 2px rgba(0,0,0,.8));pointer-events:none}
-#ov .item.letter{width:min(300px,76vw,50vh);border-radius:2px}
+.wetl{display:none}body.wetdesk .wetl{display:block}
+.wetl{position:absolute;left:41%;top:67.2%;width:7.4%;transform:translate(-50%,-50%) perspective(200px) rotateX(58deg) rotate(8deg);filter:brightness(.7) drop-shadow(0 2px 2px rgba(0,0,0,.8));pointer-events:none}
+#ov .item.letter{width:min(360px,82vw,50vh)}
 /* 紅包：撿起碎片後從門縫底下被推進來（規則七：路邊紅包不撿） */
+.opn{display:none;position:absolute;pointer-events:none;filter:brightness(.95) contrast(1.04)}
+.o-drw{left:37.18%;top:66.76%;width:38.34%}.o-box{left:49.74%;top:48.25%;width:21.42%}.o-brk{left:78.16%;top:72.05%;width:24.19%}
+/* 天亮：花瓶空了，花在橋上 */
+.o-vas{left:26.6%;top:40.98%;width:16.53%}.o-flw{left:53.4%;top:33.2%;width:5.4%;transform:rotate(-66deg);filter:brightness(.78) saturate(.8) drop-shadow(-2px 1px 2px rgba(0,0,0,.7))}body.dawn .o-vas,body.dawn .o-flw{display:block}
+.yu{position:absolute;left:-38.85%;top:0;width:177.7%;height:100%;max-width:none;opacity:0;transition:opacity 1.2s;pointer-events:none}body.yuon .yu{opacity:1}body:not(.yuon) .hs.yuh{display:none}body.gaveph #ph{display:none}
+body.drwon .o-drw,body.boxon .o-box,body.brkon .o-brk{display:block}
+body.sliding .o-drw{animation:drw .7s cubic-bezier(.3,.1,.3,1) both;transform-origin:50% 10%}@keyframes drw{0%{transform:scale(.925,.55);opacity:0}15%{opacity:1}100%{transform:none}}
+body.sliding .o-brk{animation:brk .3s both}@keyframes brk{0%{opacity:0}}
+.rip{display:none;position:absolute;left:15.36%;top:51.01%;width:29.76%;pointer-events:none;filter:brightness(.95) contrast(1.04)}body.torn .rip{display:block}
+body.tearing .rip{animation:tear .75s cubic-bezier(.3,.1,.3,1) both}@keyframes tear{0%{clip-path:inset(0 82% 0 0)}35%{clip-path:inset(0 55% 0 0)}50%{clip-path:inset(0 50% 0 0)}100%{clip-path:inset(0 0 0 0)}}
 .hbw,.hs.hbk{display:none}body.hbon .hbw,body.hbon .hs.hbk{display:block}
-.hbw{position:absolute;left:33.6%;top:87.4%;width:32%;height:10%;overflow:hidden;pointer-events:none}
+.hbw{position:absolute;left:39.7%;top:85.6%;width:32%;height:10%;overflow:hidden;pointer-events:none;transform:rotate(5.5deg)}
 .hbw img{position:absolute;left:50%;top:42%;width:21%;transform:translate(-50%,-50%) perspective(160px) rotateX(58deg) rotate(84deg);filter:brightness(.55) drop-shadow(0 2px 2px rgba(0,0,0,.8))}
 .hbw.slide img{animation:hbs 3.2s cubic-bezier(.3,0,.4,1) forwards}
 @keyframes hbs{0%{top:-40%}35%{top:-6%}55%{top:6%}100%{top:42%}}
@@ -185,25 +221,20 @@ body.crack.shardon .hs.need{display:block}
 body.lure .ghost.mir{opacity:0!important;transition:opacity 1.8s ease-in}body.lure.her .ghost.mir.n2{opacity:.72!important}
 body.breaking #shut,body.breaking #camx{pointer-events:none;opacity:.35}
 body.breaking .hs,body.breaking .turn{visibility:hidden;pointer-events:none}body.breaking #inv,body.breaking #ph{opacity:0;pointer-events:none}
-.crk.b1{clip-path:circle(0 at 34.9% 42%);animation:ck1 .5s steps(4) forwards}
-.crk.b2{clip-path:circle(4.5% at 34.9% 42%);animation:ck2 .42s cubic-bezier(.2,.9,.3,1) forwards}
-@keyframes ck1{to{clip-path:circle(4.5% at 34.9% 42%)}}
-@keyframes ck2{to{clip-path:circle(26% at 34.9% 42%)}}
+.crk.b1{clip-path:circle(0 at 36.5% 48.3%);animation:ck1 .5s steps(4) forwards}
+.crk.b2{clip-path:circle(4.5% at 36.5% 48.3%);animation:ck2 .42s cubic-bezier(.2,.9,.3,1) forwards}
+@keyframes ck1{to{clip-path:circle(4.5% at 36.5% 48.3%)}}
+@keyframes ck2{to{clip-path:circle(26% at 36.5% 48.3%)}}
 .bg.shk:not(.crk){animation:shk .3s}.crk.b2.shk{animation:ck2 .42s cubic-bezier(.2,.9,.3,1) forwards,shk .3s}
 @keyframes shk{0%,100%{transform:none}25%{transform:translate(1.5px,-1px)}50%{transform:translate(-1.5px,1px)}75%{transform:translate(1px,1px)}}
 body.crack.shardon .shd.fall{animation:shf .7s cubic-bezier(.5,0,.9,.6) forwards}
-@keyframes shf{0%{left:29.6%;top:51.6%;width:8%;transform:translate(-50%,-50%) rotate(20deg) scaleY(1)}12%{left:29.7%;top:52.4%;width:8%;transform:translate(-50%,-50%) rotate(25deg) scaleY(1)}84%{left:28.5%;top:69.2%;width:5.5%;transform:translate(-50%,-50%) rotate(170deg) scaleY(.7)}92%{left:29.5%;top:67.6%;transform:translate(-50%,-50%) rotate(215deg) scaleY(.8)}100%{left:30%;top:68.8%;width:5.5%;transform:translate(-50%,-50%) rotate(244deg) scaleY(.6)}}
+@keyframes shf{0%{left:26.2%;top:50.5%;width:6%;transform:translate(-50%,-50%) rotate(20deg) scaleY(1)}12%{left:26.3%;top:51.2%;width:6%;transform:translate(-50%,-50%) rotate(25deg) scaleY(1)}84%{left:29%;top:63.2%;width:4.4%;transform:translate(-50%,-50%) rotate(170deg) scaleY(.7)}92%{left:30%;top:61.8%;transform:translate(-50%,-50%) rotate(215deg) scaleY(.8)}100%{left:30.5%;top:62.8%;width:5%;transform:translate(-50%,-50%) rotate(244deg) scaleY(.6)}}
 .scrawl.blk{color:rgba(0,0,0,1);opacity:.85;filter:blur(1px);white-space:nowrap;font-family:"Kaiti TC","BiauKai",serif;letter-spacing:.3em;text-shadow:none;transition:opacity .4s,filter .4s}
 body.torch .scrawl.blk{opacity:1;filter:blur(.4px)}
-.poster{position:absolute;left:45%;top:40%;width:10%;transform:rotate(-1.5deg);filter:brightness(.62) sepia(.45) contrast(.95);opacity:.95;pointer-events:none;box-shadow:0 2px 6px rgba(0,0,0,.5)}
-#ov .clips{width:min(400px,94vw);display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px calc((min(400px,94vw) - min(340px,80vw)) / 2);box-sizing:border-box;touch-action:pan-x;scrollbar-width:none;align-items:center}
+.poster{position:absolute;left:44.2%;top:28.5%;width:9.6%;transform:rotate(-1deg);filter:sepia(.75) hue-rotate(-12deg) saturate(1.55) brightness(.6);opacity:.95;pointer-events:none;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+#ov .clips{--cw:min(430px,82vw,53vh);width:min(calc(var(--cw) + 60px),94vw);display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px calc((min(var(--cw) + 60px,94vw) - var(--cw)) / 2);box-sizing:border-box;touch-action:pan-x;scrollbar-width:none;align-items:center}
 #ov .clips::-webkit-scrollbar{display:none}
-#ov .clip{flex:none;width:min(340px,80vw);box-sizing:border-box;scroll-snap-align:center;max-height:66vh;overflow:auto;background:linear-gradient(170deg,#e9dcbc,#d9c79e);color:#2b2217;padding:14px 16px 16px;font-family:"Songti TC","PMingLiU",serif;font-size:14px;line-height:1.75;box-shadow:0 6px 20px rgba(0,0,0,.65);filter:sepia(.25)}
-#ov .clip .cd{font-size:11.5px;color:#6b5a40;border-bottom:1px solid #8a7656;padding-bottom:4px;margin-bottom:8px}
-#ov .clip h4{margin:2px 0 8px;font-size:20px;letter-spacing:.06em}
-#ov .clip h5{margin:4px 0 8px;font-size:17px;letter-spacing:.3em;text-align:center}
-#ov .clip p{margin:0 0 6px;text-indent:2em}
-#ov .clip p.cc{text-indent:0;text-align:center;line-height:2}
+#ov .clip{flex:none;width:var(--cw);height:auto;scroll-snap-align:center;filter:brightness(.97) drop-shadow(0 7px 14px rgba(0,0,0,.7));-webkit-user-drag:none}
 #ov .clip:nth-child(odd){transform:rotate(-1deg)}#ov .clip:nth-child(even){transform:rotate(1deg)}
 #ov .cnav{display:flex;align-items:center;gap:18px;margin:4px 0 6px;color:#ccc;font-size:13px;letter-spacing:.1em}
 #ov .cnav button{background:none;border:0;color:#ddd;font-size:26px;padding:0 10px;cursor:pointer}
@@ -214,6 +245,10 @@ body.torch .scrawl.blk{opacity:1;filter:blur(.4px)}
 #inv .it{width:46px;height:46px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden}
 #inv .it img{width:82%}#inv .it img.pic{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.8)}
 #inv .it:active{transform:scale(.94)}
+#inv .it.sel{border-color:#e2bd76;background:rgba(226,189,118,.22);box-shadow:inset 0 0 0 1px #e2bd76}
+#held{position:fixed;right:104px;bottom:calc(82px + env(safe-area-inset-bottom));z-index:6;padding:6px 12px;border-radius:10px;background:rgba(0,0,0,.62);color:#f1e3c4;font-size:13px;letter-spacing:.06em;opacity:0;transition:opacity .2s;pointer-events:none}
+#held small{margin-left:8px;color:#a89a80;font-size:12px}body.held #held{opacity:1}
+body.hold #held,body.cam #held,body.breaking #held{opacity:0}
 body.hold #inv,body.cam #inv,body.nophone #inv{opacity:0;pointer-events:none}
 body.flick #view{animation:flk .9s}
 @keyframes flk{0%,100%{filter:none}15%{filter:brightness(1.8)}30%{filter:brightness(.3)}45%{filter:brightness(1.4)}60%{filter:brightness(.6)}}
@@ -222,7 +257,7 @@ body.flick #view{animation:flk .9s}
 body.hold #mbtn,body.cam #mbtn{display:none}
 #title,#menu{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px}
 #title.on,#menu.on{display:flex}
-#title{background:radial-gradient(ellipse at 50% 40%,rgba(60,8,8,.75),rgba(0,0,0,.95)),url(img/room/bed_w.jpg) center/cover;justify-content:space-between;padding:22vh 24px 14vh}
+#title{background:radial-gradient(ellipse at 50% 40%,rgba(60,8,8,.75),rgba(0,0,0,.95)),url(img/room/bed2_w.jpg) center/cover;justify-content:space-between;padding:22vh 24px 14vh}
 .tt{text-align:center}.tt h1{font-family:"Noto Serif TC","Songti TC",serif;font-size:36px;letter-spacing:.3em;color:#e9d2c2;font-weight:700;text-shadow:0 0 20px rgba(180,20,20,.5)}
 .tt p{margin-top:16px;font-size:14px;color:#a88;letter-spacing:.1em}
 .tb{display:flex;flex-direction:column;gap:12px;width:min(280px,80vw)}
@@ -262,55 +297,59 @@ body.hold #mbtn,body.cam #mbtn{display:none}
 <div id="nt"></div>
 <div id="bad"></div>
 <div id="ph" aria-label="拿出手機"></div>
+<div id="held"></div>
 <div id="tind">🔦 關閉手電筒</div>
-<div id="hold"><div id="down">點旁邊放下手機</div><div id="case"><iframe id="phf" src="index.html?room=1&v=12" title="手機"></iframe></div></div>
-<script src="live.js?v=3"></script>
+<div id="hold"><div id="down">點旁邊放下手機</div><div id="case"><iframe id="phf" title="手機"></iframe></div></div>
+<script src="live.js?v=cb9df154"></script>
+<script src="paper.js?v=3db4af98"></script>
 <script>
 (() => {
 const $ = id => document.getElementById(id);
 // 座標都是該面牆圖片的百分比
 const WALLS = [
-  { id:'bed', wide:{candle:[.773,.655,.2]}, hs:[
-      {x:54,y:67,r:110,t:'被子鋪在床上，只有一個枕頭。<br>我旁邊的位置也是皺的，好像剛剛有人躺過。'},
-      {x:98.7,y:66,r:60,t:'這根紅蠟燭一直在燒，可是完全沒有變短。'},
-      {x:39,y:67.5,r:60,act:"pickup",t:""},
-      {x:21.5,y:64,r:64,act:'pillow',t:''},
-      {x:50,y:47,r:70,act:'rules',t:''},
-      {x:51,y:82.5,r:80,act:'under',nodot:1,t:''}],
-    ghost:[{n:1,x:36,y:46,w:30,h:38}], scrawl:[{x:-9,y:44,t:'等　你　等　你　等　你',s:13}] },
-  { id:'desk', wide:{candle:[.556,.45,.2]}, hs:[
-      {x:25.3,y:52.4,r:110,act:'clock',t:'時鐘停在四點四十四分。<br>秒針一直在抖，可是沒有往前走。'},
-      {x:45,y:45,r:80,act:'flower',t:''},
-      {x:77,y:57,r:90,act:'box',t:''},
-      {x:50.4,y:76.5,r:80,act:'drawer',t:'書桌的抽屜卡住了，拉不開。<br>搖一下，聽得到裡面有東西在滑動。'},
-      {x:45,y:67.2,r:46,act:'wetl',cls:'wlk',t:''}],
+  { id:'bed', art:'bed2', cx:.51, wide:{candle:[.806,.53,.2]}, hs:[
+      {x:62,y:68,r:110,t:'被子鋪在床上，只有一個枕頭。<br>我旁邊的位置也是皺的，好像剛剛有人躺過。'},
+      {x:104,y:59,r:70,t:'這根紅蠟燭一直在燒，可是完全沒有變短。'},
+      {x:48,y:64.5,r:60,act:"pickup",t:""},
+      {x:30,y:59.5,r:64,act:'pillow',t:''},
+      {x:49,y:35,r:80,act:'rules',t:''},
+      {x:51,y:83,r:80,act:'under',nodot:1,t:''}],
+    ghost:[{n:1,x:42,y:40,w:30,h:38}], scrawl:[{x:-4,y:36,t:'等　你　等　你　等　你',s:12}] },
+  { id:'desk', art:'desk2', wide:{candle:[.497,.55,.2]}, hs:[
+      {x:19,y:53,r:120,act:'clock',t:'時鐘停在四點四十四分。<br>秒針一直在抖，可是沒有往前走。'},
+      {x:34.2,y:51,r:90,act:'flower',t:''},
+      {x:60.6,y:60.6,r:90,act:'box',t:''},
+      {x:53.5,y:74.5,r:84,act:'drawer',t:'書桌的抽屜鎖著，鎖孔很小。<br>搖一下，聽得到裡面有東西在滑動。'},
+      {x:41,y:67.4,r:46,act:'wetl',t:''}],
     ghost:[{n:2,x:-14,y:36,w:30,h:44}], scrawl:[{x:110,y:36,t:'阿妹的飯　不要忘記',s:12,k:'blk'},{x:104,y:34,t:'阿妹的生日',s:12,k:'blk'}] },
-  { id:'door', wide:{candle:[.203,.61,.2]}, hs:[
-      {x:49.6,y:64,r:150,act:'door',t:'門被人從外面鎖住了，怎麼轉都打不開。<br>外面一點聲音都沒有。'},
-      {x:49.6,y:38,r:80,t:'門上貼著一張紅色的「囍」字剪紙，邊角都褪色了。<br>可是黏它的膠帶是新的。'},
-      {x:77.2,y:47.8,r:60,act:'outlet',t:''},
-      {x:14,y:48,r:90,t:'牆皮掉了一大片，露出裡面的紅磚。<br>敲了幾下，每一塊都是實心的。'},
-      {x:79,y:79,r:80,act:'brick',nodot:1,t:''},
-      {x:50,y:92,r:50,act:'hb',hbk:1,t:''}],
-    ghost:[{n:1,x:90,y:45,w:28,h:42}], scrawl:[{x:42,y:80,t:"不要回答",s:16}] },
-  { id:'mirror', cx:.4, wide:{candle:[.461,.54,.2]}, hs:[
-      {x:30,y:68.6,r:50,act:'shard',need:1,t:''},
-      {x:23.9,y:43,r:150,act:'mirror',t:'鏡子照得到牆壁和燭光。<br>可是照不到我。'},
-      {x:87.5,y:38,r:170,t:'',act:'news'},
-      {x:.6,y:76,r:80,act:'cable',t:''}],
-    ghost:[{n:1,x:17.2,y:33,w:13.4,h:22,inMirror:1},{n:2,x:14.6,y:29,w:18.6,h:28,inMirror:1}], scrawl:[{x:58,y:36,t:'你　怎　麼　沒　有　來',s:12}] },
+  { id:'door', art:'door2', wide:{candle:[.36,.64,.2]}, hs:[
+      {x:55.7,y:66,r:150,act:'door',t:'門被人從外面鎖住了，怎麼轉都打不開。<br>外面一點聲音都沒有。'},
+      {x:56.3,y:43.4,r:90,t:'門上貼著一張紅色的「囍」字剪紙，邊角都褪色了。<br>可是黏它的膠帶是新的。'},
+      {x:79.1,y:50.4,r:60,act:'outlet',t:''},
+      {x:13.4,y:50,r:100,t:'牆皮掉了一大片，露出裡面的紅磚。<br>敲了幾下，每一塊都是實心的。'},
+      {x:92.7,y:79.5,r:90,act:'brick',nodot:1,t:''},
+      {x:55.7,y:89.6,r:50,act:'hb',hbk:1,t:''}],
+    ghost:[{n:1,x:-2,y:42.6,w:28,h:42}], scrawl:[{x:48,y:80,t:"不要回答",s:16}] },
+  { id:'mirror', art:'mirror2', cx:.4, wide:{candle:[.452,.545,.2]}, hs:[
+      {x:30.5,y:62.8,r:50,act:'shard',need:1,t:''},
+      {x:25,y:46,r:140,act:'mirror',t:'鏡子照得到牆壁和燭光。<br>可是照不到我。'},
+      {x:80.1,y:41.5,r:170,t:'',act:'news'},
+      {x:18.3,y:69.4,r:70,act:'cable',t:''}],
+    ghost:[{n:1,x:19,y:37,w:12,h:20,inMirror:1},{n:2,x:17.7,y:34,w:14.6,h:24,inMirror:1}], scrawl:[{x:58,y:36,t:'你　怎　麼　沒　有　來',s:12}] },
   // 第二章：溪邊三個點（_d 是天亮版）
   { id:'grass', river:1, cx:.42, wide:{day:1,mist:1}, hs:[
-      {x:23.7,y:52,r:210,act:'back',t:''},
+      {x:22.8,y:62,r:180,act:'back',t:''},
       {x:80,y:83,r:120,act:'bike',cls:'bkh',t:''}], ghost:[], scrawl:[] },
   { id:'cross', river:1, cx:.4, wide:{day:1,mist:.6}, hs:[
       {x:17.6,y:38,r:170,act:'sign',t:''},
       {x:68,y:20,r:100,act:'lamp',t:''},
-      {x:26,y:84,r:120,act:'bike',cls:'bkh',t:''}], ghost:[], scrawl:[] },
+      {x:26,y:84,r:120,act:'bike',cls:'bkh',t:''},
+      {x:47,y:83,r:120,act:'bell',cls:'blh',t:''}], ghost:[], scrawl:[] },
   { id:'bridge', river:1, wide:{day:1,mist:1}, hs:[
       {x:50,y:36,r:200,act:'mid',t:''},
       {x:80,y:84,r:120,act:'water',t:''},
-      {x:15,y:84,r:120,act:'bike',cls:'bkh',t:''}],
+      {x:15,y:84,r:120,act:'bike',cls:'bkh',t:''},
+      {x:-2,y:75,r:170,act:'yu',cls:'yuh',t:''}],
     ghost:[{n:1,x:41,y:20,w:20,h:27},{n:2,x:41,y:20,w:20,h:27}], scrawl:[] }
 ];
 const RIVER = 4; // WALLS 從第幾面開始是溪邊
@@ -320,16 +359,16 @@ const view = $('view');
 // 手電筒字的位置也能點：沒開手電筒只看得出有字
 WALLS.forEach(w => w.scrawl.forEach(c => w.hs.push({x:c.x, y:c.y, r:46, act:'scrawl', t:c.t.replace(/　/g, ''), k:c.k})));
 // 第二段結尾：鏡子裂開，掉一塊碎片在梳妝台上
-const WETL = `<img class="wetl" src="img/letter_wet.svg" alt="">`;
-const HB = `<div class="hbw"><img src="img/hongbao.svg" alt=""></div>`;
-const CRACK = `<img class="bg crk" src="img/room/mirror_crack.webp" alt=""><img class="shd" src="img/shard.png" alt="">`;
-const pic = w => w.id + (w.wide ? '_w' : ''); // 寬幅圖＝1.777 倍寬，中間那塊正方形沿用原本的百分比座標
+const WETL = `<img class="wetl" src="img/props/letter_wet.webp?v=1" alt="">`;
+const HB = `<div class="hbw"><img src="img/props/hongbao.webp?v=1" alt=""></div>`;
+const CRACK = `<img class="bg crk" src="img/room/mirror2_crack.webp" alt=""><img class="shd" src="img/shard.png" alt="">`;
+const pic = w => (w.art || w.id) + (w.wide ? '_w' : ''); // 寬幅圖＝1.777 倍寬，中間那塊正方形沿用原本的百分比座標
 const els = WALLS.map((w, i) => {
   const d = document.createElement('div'); d.className = 'wall w-' + w.id + (w.wide ? ' wide' : '') + (i ? ' hide' : '');
-  d.innerHTML = `<img class="bg" src="img/room/${pic(w)}.jpg" alt="">` + (w.id === 'mirror' ? CRACK : w.id === 'door' ? HB : w.id === 'desk' ? WETL : '') +
-    (w.river ? `<img class="day" src="img/room/${pic(w)}_d.jpg" alt=""><img class="bkw" alt="">` : '') + (w.id === 'bridge' ? '<img class="tkl" src="img/ticket1.svg" alt="">' : '') +
+  d.innerHTML = `<img class="bg" src="img/room/${pic(w)}.jpg" alt="">` + (w.id === 'mirror' ? CRACK : w.id === 'door' ? HB : w.id === 'desk' ? WETL : w.id === 'bridge' ? '<div class="walkbox"><div class="walker"><i></i></div></div>' : '') +
+    ({desk: '<img class="opn o-drw" src="img/room/desk2_drawer.webp" alt=""><img class="opn o-box" src="img/room/desk2_box.webp" alt=""><img class="opn o-vas" src="img/room/desk2_vase.webp" alt="">', bridge: '<img class="opn o-flw" src="img/room/flower_cut.webp" alt=""><img class="yu" src="img/room/bridge_yu.webp" alt="">', door: '<img class="opn o-brk" src="img/room/door2_brick.webp" alt="">'}[w.id] || '') + (w.id === 'bed' ? '<img class="rip" src="img/room/pillow_rip.webp" alt="">' : '') + (w.river ? `<img class="day" src="img/room/${pic(w)}_d.jpg" alt=""><img class="bkw" alt="">` : '') + (w.id === 'cross' ? '<img class="blw" src="img/bell.webp" alt="">' : '') + (w.id === 'bridge' ? '<img class="tkl" src="img/props/ticket1.webp?v=1" alt="">' : '') +
     w.ghost.map(g => `<div class="ghost n${g.n}${g.inMirror ? ' mir' : ''}" style="left:${g.x}%;top:${g.y}%;width:${g.w}%;height:${g.h}%"><img src="img/room/bride.jpg" alt=""></div>`).join('') +
-    (w.id === 'bed' ? '<div class="bedph" id="bedph"></div><img class="poster" src="img/room/rulesw.png?v=3" alt="">' : '') +
+    (w.id === 'bed' ? '<div class="bedph" id="bedph"></div><img class="poster" src="img/room/rulesw.png?v=7" alt="">' : '') +
     w.scrawl.map(s => `<div class="scrawl ${s.k || ''}" style="left:${s.x}%;top:${s.y}%;font-size:calc(${s.s} * .13cqw)">${s.t}</div>`).join('') +
     w.hs.map((h, j) => `<div class="hs${h.nodot ? ' nodot' : ''}${h.need ? ' need' : ''}${h.hbk ? ' hbk' : ''}${h.cls ? ' ' + h.cls : ''}" data-j="${j}" style="left:${h.x}%;top:${h.y}%;width:${h.r}px;height:${h.r}px"></div>`).join('');
   view.appendChild(d); return d;
@@ -347,7 +386,7 @@ function place() {
 }
 function center() { const c = WALLS[cur].cx; pan = c ? span() * c - view.clientWidth / 2 : maxPan() / 2; place(); } // cx：直式手機一進來先對著哪裡
 els.forEach((e, i) => { cur = i; center(); }); cur = 0; center(); addEventListener('resize', () => { const c = cur; els.forEach((e, i) => { if (i !== c) { cur = i; center(); } }); cur = c; place(); });
-WALLS.forEach((w, i) => { if (w.wide) liveWall(els[i], 'img/room/' + w.id, w.wide).catch(() => {}); });
+WALLS.forEach((w, i) => { if (w.wide) liveWall(els[i], 'img/room/' + (w.art || w.id), w.wide).catch(() => {}); });
 
 let slide = []; const stopSlide = () => { slide.forEach(a => a.cancel()); slide = []; };
 function turn(d) {
@@ -361,7 +400,7 @@ function goWall(i) {
   els[cur].classList.add('hide'); cur = i; els[cur].classList.remove('hide');
   document.body.classList.toggle('river', cur >= RIVER);
   if (R.f.bank) { R.f.at = cur >= RIVER ? WALLS[cur].id : ''; rsave(); }
-  center(); hideSay();
+  center(); hideSay(); if (R.f.dawn) seeYu(700);
 }
 $('tl').onclick = () => turn(-1); $('tr').onclick = () => turn(1);
 
@@ -375,7 +414,7 @@ addEventListener('pointermove', e => {
   if (mode !== 'torch') { if (moved > 4) stopSlide(); pan = down.p - dx; place(); }
 });
 addEventListener('pointerup', e => {
-  if (down && moved < 8) { const h = e.target.closest('.hs'); if (h && mode !== 'cam') { tapped = true; act(WALLS[cur].hs[h.dataset.j]); } else if (!h) hideSay(); }
+  if (down && moved < 8) { const h = e.target.closest('.hs'); if (h && mode !== 'cam') { tapped = true; sawHs(h.dataset.j); act(WALLS[cur].hs[h.dataset.j]); dotCls(); } else if (!h) hideSay(); }
   down = null;
 });
 // 手機點一下會先 pointerup 再 click：選項剛好跳在手指下面時，同一下不能算選了
@@ -398,15 +437,16 @@ function hideSay() { $('say').classList.remove('on', 'ask'); }
 /* ---------- 進度（每一晚） ---------- */
 const RK = 'picked-room-v1';
 // 試玩跳關：room.html?jump=photo → 木盒打開、拿到姊妹照之後（手機線也做完）
-// room.html?jump=river → 門剛打開，走出去就是溪邊；?jump=clock → 車票給了她，回房間撥時鐘
+// room.html?jump=river → 門剛打開，走出去就是溪邊；?jump=clock → 車票給了她，改手機時間
+// room.html?jump=slip → 看懂泡水信之後，站在門前塞信
 // room.html?jump=letter → 拿到小鑰匙，站在書桌前開抽屜
 // room.html?jump=pillow → 拿著鏡子碎片，站在床前割枕頭
 // room.html?jump=hb → 剛撿起鏡子碎片，站在門前看紅包推進來
 // room.html?jump=door → 怡安傳完訊息，點門就會有人敲門
-const JUMP = (location.search.match(/[?&]jump=(photo|door|mirror|hb|pillow|letter|river|clock)\b/) || [])[1];
+const JUMP = (location.search.match(/[?&]jump=(photo|door|mirror|hb|pillow|letter|slip|river|clock|dawn)\b/) || [])[1];
 if (JUMP) {
   try {
-    localStorage.setItem(RK, JSON.stringify({night: 2, f: {phone:1, shot:1, saidDead:1, rules:1, cable:1, charged:1, box:1, ...(JUMP === 'river' || JUMP === 'clock' ? {back:1, news:1, linked:1, vm:1, heard:1, saidVm:1, card:1, yian:1, ysent:1, yend:1, broke:1, shard:1, hb:1, key:1, letters:1, wet:1, truth:1, saidTruth:1, open:1, ...(JUMP === 'clock' ? {bank:1, water:1, flip:1, saidFlip:1, bell:1, glassp:1, belled:1, bike:'cross', rung:1, tix:1, gave:1} : {})} : JUMP === 'door' ? {back:1, news:1, linked:1, vm:1, heard:1, saidVm:1, card:1, yian:1, ysent:1} : JUMP === 'letter' ? {back:1, news:1, linked:1, vm:1, heard:1, saidVm:1, card:1, yian:1, ysent:1, yend:1, broke:1, shard:1, hb:1, key:1} : JUMP === 'pillow' ? {back:1, news:1, linked:1, vm:1, heard:1, saidVm:1, card:1, yian:1, ysent:1, yend:1, broke:1, shard:1, hb:1} : JUMP === 'hb' ? {back:1, news:1, linked:1, vm:1, heard:1, saidVm:1, card:1, yian:1, ysent:1, yend:1, broke:1, shard:1} : JUMP === 'mirror' ? {back:1, news:1, linked:1, vm:1, heard:1, saidVm:1, card:1, yian:1, ysent:1, yend:1} : {})}}));
+    localStorage.setItem(RK, JSON.stringify({night: 2, f: {phone:1, shot:1, saidDead:1, rules:1, cable:1, charged:1, box:1, ...(JUMP === 'river' || JUMP === 'clock' || JUMP === 'dawn' ? {back:1, news:1, linked:1, vm:1, heard:1, saidVm:1, card:1, yian:1, ysent:1, yend:1, broke:1, shard:1, hb:1, key:1, letters:1, wet:1, truth:1, saidTruth:1, open:1, ...(JUMP === 'clock' || JUMP === 'dawn' ? {bank:1, seen:1, bikeseen:1, bell:1, belled:1, bike:'cross', rung:1, told:1, tix:1, gave:1, ...(JUMP === 'dawn' ? {dawn:1} : {})} : {})} : JUMP === 'door' ? {back:1, news:1, linked:1, vm:1, heard:1, saidVm:1, card:1, yian:1, ysent:1} : JUMP === 'letter' || JUMP === 'slip' ? {...(JUMP === 'slip' ? {letters:1, truth:1} : {}), back:1, news:1, linked:1, vm:1, heard:1, saidVm:1, card:1, yian:1, ysent:1, yend:1, broke:1, shard:1, hb:1, key:1} : JUMP === 'pillow' ? {back:1, news:1, linked:1, vm:1, heard:1, saidVm:1, card:1, yian:1, ysent:1, yend:1, broke:1, shard:1, hb:1} : JUMP === 'hb' ? {back:1, news:1, linked:1, vm:1, heard:1, saidVm:1, card:1, yian:1, ysent:1, yend:1, broke:1, shard:1} : JUMP === 'mirror' ? {back:1, news:1, linked:1, vm:1, heard:1, saidVm:1, card:1, yian:1, ysent:1, yend:1} : {})}}));
     localStorage.setItem('picked-phone-v1', JSON.stringify({stage:3, notes:[], read:{intro:1}, sent:{}, tl:'12/12', hist:{}, cnt:{}, conv:{}, bat:60}));
     sessionStorage.setItem('pp-go', '1');
   } catch(e) {}
@@ -418,12 +458,13 @@ const nightCls = () => { document.body.classList.toggle('n1', R.night === 1); do
 nightCls();
 function act(h) {
   if (!R.f.phone && h.act !== 'pickup') return say('枕頭旁邊那支手機剛剛亮了一下。<br>先看看那是什麼。');
-  if (R.f.phone && !R.f.shot && !R.f.charged && h.act !== 'rules') return say('手機只剩 1% 的電，撐不了多久。<br>床後面那張紙寫滿了字，先拍下來再說。');
+  if (R.f.phone && !R.f.shot && !R.f.charged && h.act !== 'rules') return say('床頭那張紙好像寫了什麼。<br>先拍下來看看好了。');
   if (h.act === 'pickup') { if (R.f.phone) return say('被子上還有手機壓過的痕跡，摸起來是溫的。'); return pickup(); }
+  if (held && USE[held] && USE[held][h.act] && USE[held][h.act]() !== false) return drop(); // 對上了；沒對上就照原本的敘述
   if (h.act === 'cable') {
     if (R.f.cable) return say('抽屜已經空了，底部留著一圈水漬。');
     if (!R.f.shot) return say('梳妝台的抽屜沒有關緊。');
-    return showItem('img/pbank.png', '抽屜裡只有一顆舊行動電源，線還接在上面。<br>摸起來是濕的，有一股溪水的味道。', '拿走', () => { R.f.cable = 1; rsave(); inv(); say('不知道這顆行動電源還有沒有電。'); });
+    return showItem('img/props/pbank.webp?v=1', '抽屜裡只有一顆舊行動電源，線還接在上面。<br>摸起來是濕的，有一股溪水的味道。', '拿走', () => { R.f.cable = 1; rsave(); inv(); say('不知道這顆行動電源還有沒有電。'); });
   }
   if (h.act === 'outlet') {
     return say('牆上有一個很舊的插座，面板都黃了。<br>插孔裡塞滿灰塵，插頭插不進去。');
@@ -440,16 +481,17 @@ function act(h) {
   if (h.act === 'hb') return hbView();
   if (h.act === 'under') return under();
   if (h.act === 'clock') return clockView(h);
-  if (h.act === 'back') return R.f.dawn ? say('門還立在這裡。<br>推開來，後面只有草叢。') : say('喜房的門就立在草叢裡，後面沒有房子。', [['回房間', () => goWall(wi('door'))], ['先不要', () => {}]]);
+  if (h.act === 'back') return R.f.dawn ? say('我推開門看了一下。<br>裡面是空的，床跟桌子都不見了。') : say('我剛剛就是從這間老房子走出來的。', [['回房間', () => goWall(wi('door'))], ['先不要', () => {}]]);
   if (h.act === 'bike') return bikeView();
-  if (h.act === 'sign') return say(R.f.dawn ? '站牌下面的泥土上，有兩道很深的輪胎痕跡，還是濕的。' : '客運站牌，站名是「石橋」。<br>時刻表都糊掉了，只看得出早上有第一班車。');
-  if (h.act === 'lamp') return say(R.f.dawn ? '天亮了，路燈已經關了。' : '整條路只有這一盞燈。<br>從石橋那邊看過來，也看得到這裡。');
+  if (h.act === 'sign') return signView();
+  if (h.act === 'bell') return bellView();
+  if (h.act === 'lamp') return say(R.f.dawn ? '天亮了，路燈已經關了。' : '整條路就這一盞燈，其他地方黑到什麼都看不到。');
   if (h.act === 'water') return waterView();
   if (h.act === 'mid') return midView();
-  if (h.act === 'mirror' && R.f.bank && !R.f.dawn) return say(R.f.glassp ? '用眼睛看，鏡子裡還是這個房間。<br>照片裡那個人，牽著車站在路口的燈下面。' : '鏡子裂了，少了一塊。<br>裂縫裡面有一點黃黃的光，這個房間裡沒有那種顏色的燈。');
+  if (h.act === 'yu') return yuView();
+  if (h.act === 'mirror' && R.f.bank && !R.f.dawn) return say('鏡子裂了，少了一塊。<br>裡面只有我自己。');
   if (h.act === 'drawer' && R.f.letters) return say('抽屜已經空了。');
-  if (h.act === 'drawer' && R.f.key) return say('鑰匙插得進去。', [['打開', openDrawer], ['先不要', () => {}]]);
-  if (h.act === 'wetl') return wetView();
+  if (h.act === 'wetl') return say('桌上有燭光，適合閱讀。');
   if (h.act === 'brick') return brick();
   if (h.act === 'door' && R.f.letters) return slipView();
   if (h.act === 'door' && R.f.ysent && !R.f.yend && !hushed) return knocking ? showKnock() : knock();
@@ -459,30 +501,35 @@ function act(h) {
 function boxLock() {
   const v = R.f.wheel || [0, 0, 0, 0];
   hideSay(); const o = $('ov'); o.className = 'on';
-  o.innerHTML = `<div class="lockbox"><div class="lb-t">木盒上的鎖</div><div class="wheels">${v.map((n, i) => `<div class="wh" data-i="${i}"><button data-d="-1">▲</button><b>${n}</b><button data-d="1">▼</button></div>`).join('')}</div><div class="lb-h">四個轉輪，每一格是 0 到 9</div><button class="ovx">離開</button></div>`;
+  o.innerHTML = `<div class="lockbox"><div class="lb-t">木盒上的鎖</div><div class="lkp">${v.map((n, i) => `<div class="wh" data-i="${i}" style="left:${[24.7, 41.4, 58.3, 75.2][i]}%"><button data-d="-1" aria-label="往上轉">▲</button><b data-p="${(n + 9) % 10}" data-n="${(n + 1) % 10}">${n}</b><button data-d="1" aria-label="往下轉">▼</button></div>`).join('')}</div><div class="lb-h">四個轉輪，每一格是 0 到 9</div><button class="ovx">離開</button></div>`;
   o.querySelectorAll('.wh button').forEach(b => b.onclick = () => {
-    const i = +b.parentNode.dataset.i; v[i] = (v[i] + 10 - +b.dataset.d) % 10; b.parentNode.querySelector('b').textContent = v[i]; R.f.wheel = v; rsave();
-    if (v.join('') === '0417') setTimeout(() => { R.f.box = 1; rsave(); inv(); o.querySelector('.lockbox').classList.add('open'); setTimeout(showPhoto, 700); }, 250);
+    const i = +b.parentNode.dataset.i; v[i] = (v[i] + 10 - +b.dataset.d) % 10; const w = b.parentNode.querySelector('b'); w.textContent = v[i]; w.dataset.p = (v[i] + 9) % 10; w.dataset.n = (v[i] + 1) % 10; R.f.wheel = v; rsave();
+    if (v.join('') === '0417') setTimeout(() => { R.f.box = 1; rsave(); inv(); openCls(); o.querySelector('.lockbox').classList.add('open'); setTimeout(showPhoto, 700); }, 250);
   });
   o.querySelector('.ovx').onclick = closeOv;
 }
 function showPhoto() {
   hideSay(); const o = $('ov'); o.className = 'on';
-  o.innerHTML = `<div class="oldp" id="oldp"><div class="op-f"><img src="img/sisters.jpg" alt="兩姊妹的老照片"></div><div class="op-b"><p>秀琴　秀蓮</p><p>一九六六年春</p><p>石橋</p><p class="op-s">阿妹講，以後嫁出去<br>也要每年轉來這座橋</p></div></div><div class="op-tip">點照片翻面</div><button class="ovx">放回去</button>`;
+  o.innerHTML = `<div class="oldp" id="oldp"><div class="op-f"><img src="img/props/sisters.webp?v=1" alt="兩姊妹的老照片"></div><div class="op-b"><img src="img/props/sisters_back.webp?v=1" alt="照片背面寫著：秀琴、秀蓮，民國五十五年春，石橋。阿妹講，以後嫁出去也要每年轉來這座橋。"></div></div><div class="op-tip">點照片翻面</div><button class="ovx">放回去</button>`;
   $('oldp').onclick = () => { $('oldp').classList.toggle('flip'); if (!R.f.back) { R.f.back = 1; rsave(); } };
   o.querySelector('.ovx').onclick = () => { closeOv(); if (R.f.back) say(R.f.saidSis ? '照片裡是兩姊妹，秀琴和秀蓮。' : '照片背面寫著，姊姊叫秀琴，妹妹叫秀蓮。<br>秀琴這個名字，我好像在哪裡看過。'); R.f.saidSis = 1; rsave(); if (R.f.back && R.f.news && !R.f.linked) setTimeout(() => link('照片背面寫著秀蓮。<br>報紙上溺死的那個新娘，也叫陳秀蓮。'), 3800); };
 }
 // 窗戶上的舊報紙：新聞寫完整，關係不明講
+// 畫面是圖（tools/news.cjs 產），這裡的字只給讀螢幕的人用
+const NEWS = [
+  '民國五十七年十二月十日結婚啟事吳府長男文德陳府次女秀蓮謹訂於十二月十三日舉行婚禮',
+  '民國五十七年十二月十三日溪洲新娘婚前夜溺斃溪洲陳家次女陳秀蓮，十九歲，原定今日出嫁。十二日深夜，家人發現新房空無一人，床上的嫁衣疊得整整齊齊。今晨村人在石橋下的溪中尋獲遺體。附近居民說，當晚曾看到一名穿紅衣的女子站在溪邊，一直望著路口的方向，站了很久。陳家長女秀琴說，妹妹這陣子一直很安靜，沒有什麼異樣。',
+  '民國五十七年十二月十五日聲明小兒正雄十二日夜係騎車赴鎮上訪友，當晚即由家人接回，與他事無涉。外界傳言，請勿輕信。林家謹啟',
+  '民國五十八年一月八日結婚啟事林府長男正雄王府長女美玉謹訂於一月十二日舉行婚禮',
+  '民國六十一年八月三日石橋夜間勿近溪洲里長表示，近來常有村民反映，入夜後在石橋附近聽到女子叫人的聲音，叫的都是同一個名字。里長呼籲民眾夜間避免靠近，若聽見有人叫喚，切勿回應。',
+  '民國八十二年五月九日溪洲準新娘陳屍石橋下溪洲陳家長女陳淑芬，二十三歲，原定今日出嫁。家人今晨發現她不在房內，後來在石橋下的溪中尋獲遺體，身上穿著自己的白紗。鄰居說，她訂婚以後常常半夜一個人走到橋上，叫她也沒有反應。村裡老人表示，二十五年前，陳家也有一個女兒在出嫁前一晚死在同一座橋下。',
+  '民國八十六年十一月二十日路邊撿紅包騎士嚇壞溪洲路一名機車騎士日前在路邊撿到一個紅包，打開一看，裡面只有一撮頭髮、一張紙寫著生辰，還有一張女子穿舊式嫁衣的黑白照片。地方老人說這叫「討嫁」，撿到的人就要娶她。騎士連夜把紅包送到廟裡，廟方說，隔天早上紅包就不見了。',
+  '【鄉里閒談】老一輩講，女兒未嫁就走，入不了自家的神主牌，也進不了夫家的門，只能在外頭飄。要嘛有人肯娶她，要嘛就得等，等一個肯替她的人。'
+];
 function newsView() {
   hideSay(); const o = $('ov'); o.className = 'on';
   o.innerHTML = `<div class="clips">
-<div class="clip"><div class="cd">民國五十七年十二月十日</div><h5>結婚啟事</h5><p class="cc">吳府長男　文德<br>陳府次女　秀蓮<br>謹訂於十二月十三日<br>舉行婚禮</p></div>
-<div class="clip"><div class="cd">民國五十七年十二月十三日</div><h4>溪洲新娘婚前夜溺斃</h4><p>溪洲陳家次女陳秀蓮，十九歲，原定今日出嫁。十二日深夜，家人發現新房空無一人，床上的嫁衣疊得整整齊齊。今晨村人在石橋下的溪中尋獲遺體。</p><p>附近居民說，當晚曾看到一名穿紅衣的女子站在溪邊，一直望著路口的方向，站了很久。</p><p>陳家長女秀琴說，妹妹這陣子一直很安靜，沒有什麼異樣。</p></div>
-<div class="clip"><div class="cd">民國五十七年十二月十五日</div><h5>聲明</h5><p class="cc">小兒正雄十二日夜係騎車赴鎮上訪友，<br>當晚即由家人接回，與他事無涉。<br>外界傳言，請勿輕信。<br>林家　謹啟</p></div>
-<div class="clip"><div class="cd">民國五十八年一月八日</div><h5>結婚啟事</h5><p class="cc">林府長男　正雄<br>王府長女　美玉<br>謹訂於一月十二日舉行婚禮</p></div>
-<div class="clip"><div class="cd">民國六十一年八月三日</div><h5>石橋夜間勿近</h5><p>溪洲里長表示，近來常有村民反映，入夜後在石橋附近聽到女子叫人的聲音，叫的都是同一個名字。里長呼籲民眾夜間避免靠近，若聽見有人叫喚，切勿回應。</p></div>
-<div class="clip"><div class="cd">民國八十六年十一月二十日</div><h5>路邊撿紅包　騎士嚇壞</h5><p>溪洲路一名機車騎士日前在路邊撿到一個紅包，打開一看，裡面只有一撮頭髮、一張紙寫著生辰，還有一張女子穿舊式嫁衣的黑白照片。地方老人說這叫「討嫁」，撿到的人就要娶她。騎士連夜把紅包送到廟裡，廟方說，隔天早上紅包就不見了。</p></div>
-<div class="clip"><b>【鄉里閒談】</b>老一輩講，女兒未嫁就走，入不了自家的神主牌，也進不了夫家的門，只能在外頭飄。要嘛有人肯娶她，要嘛就得等，等一個肯替她的人。</div>
+${NEWS.map((t, i) => `<img class="clip" src="img/news/${i + 1}.webp?v=1" alt="${t}" draggable="false">`).join('')}
 </div><div class="cnav"><button id="cpv">‹</button><span id="cpg"></span><button id="cnx">›</button></div><button class="ovx">放下</button>`;
   const cl = o.querySelector('.clips'), n = cl.children.length;
   const upd = () => { const k = Math.min(n - 1, Math.round(cl.scrollLeft / (cl.children[1].offsetLeft - cl.children[0].offsetLeft))); $('cpg').textContent = (k + 1) + ' / ' + n; return k; };
@@ -519,31 +566,43 @@ function hbView() {
   say('門縫底下塞進來一個紅包，封口黏得很緊。<br>隔著紙摸得出來，裡面是一把鑰匙。', [['拆開', () => bad('hb')], ['不要碰', () => say('我把手縮了回來，沒有碰它。')]]);
 }
 // 抽屜裡兩封信說法相反：乾淨的是假的（報紙上林家聲明寫正雄那晚有騎車出門），泡水的要用手機拍下來、在相簿裡調亮才看得到
-const wetCls = () => document.body.classList.toggle('wetdesk', !!(R.f.letters && !R.f.truth));
-wetCls();
 function letter(src, text, btn, fn) { showItem(src, text, btn, fn || (() => {})); $('ov').querySelector('.item').classList.add('photo', 'letter'); }
-function openDrawer() {
-  letter('img/letter_fake.svg', '抽屜裡有兩封信。<br>第一封很乾淨，像是沒有人打開過。', '看另一封', () =>
-    letter('img/letter_wet.svg', '這一封泡過水，墨都暈開了。<br>只看得出「正雄」兩個字。', '攤在桌上', () => {
-      R.f.letters = 1; rsave(); inv(); wetCls(); say('兩封信的字，是同一個人寫的。');
+// 互動完場景真的會變：抽屜拉出來、木盒掀開、牆上少一塊磚
+const openCls = () => { const b = document.body.classList; b.toggle('drwon', !!R.f.letters); b.toggle('boxon', !!R.f.box); b.toggle('brkon', !!R.f.card); };
+openCls();
+function change(cls, sound, next) { hideSay(); document.body.classList.add(cls, 'sliding'); sound(); setTimeout(() => { document.body.classList.remove('sliding'); next(); }, 1200); }
+function noise(at, d, hz, v) { // 木頭、磚塊摩擦聲
+  try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); AC.resume(); const t = AC.currentTime + at, n = Math.ceil(AC.sampleRate * d), b = AC.createBuffer(1, n, AC.sampleRate), x = b.getChannelData(0); for (let j = 0; j < n; j++) x[j] = (Math.random() * 2 - 1) * Math.sin(Math.PI * Math.sqrt(j / n)); const q = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain(); q.buffer = b; f.type = 'lowpass'; f.frequency.value = hz; g.gain.value = v; q.connect(f).connect(g).connect(sfx()); q.start(t); } catch(e) {}
+}
+const openDrawer = () => change('drwon', () => { noise(0, .6, 700, .3); noise(.62, .09, 260, .7); }, readLetters);
+function readLetters() {
+  letter('img/props/letter_fake.webp?v=1', '抽屜裡有兩封信。<br>第一封很乾淨，像是沒有人打開過。', '看另一封', () =>
+    letter('img/props/letter_wet.webp?v=1', '這一封泡過水，墨都暈開了。<br>只看得出「正雄」兩個字。', '兩封都收起來', () => {
+      R.f.letters = 1; rsave(); inv(); Paper.load('sister').catch(() => {}); say('兩封信的字，是同一個人寫的。<br>泡過水的那封皺成一團，要攤平才看得清楚。');
       setTimeout(() => { if (!R.f.truth) say('門外有人小聲地問：<br>「他那天晚上，為什麼沒有來？」'); }, 6500);
     }));
 }
 function wetView() {
-  if (R.f.truth) return letter('img/letter_clear.svg', '照著手機裡那張照片，<br>每個字都認得出來了。', '收起來');
-  letter('img/letter_wet.svg', '屋子裡太暗，墨又暈開了。<br>用眼睛看，只看得出「正雄」兩個字。', '放回桌上');
+  if (R.f.truth) return letter('img/props/letter_clear.webp?v=1', '泡過水的那封信。', '收起來');
+  letter('img/props/letter_wet.webp?v=1', '墨都暈開了。<br>只看得出「正雄」兩個字。', '收起來');
+}
+// 攤在桌上 → 字看得出來 → 收起來 → 認出姊姊是誰
+function layWet() {
+  if (R.f.truth) return wetView();
+  hideSay(); document.body.classList.add('wetdesk', 'sliding'); noise(0, .3, 2400, .1);
+  setTimeout(() => { document.body.classList.remove('sliding'); letter('img/props/letter_clear.webp?v=1', '信攤平了，字一個一個看得出來。', '收起來', () => {
+    document.body.classList.remove('wetdesk'); R.f.truth = 1; rsave(); inv();
+    Paper.play('sister', () => say('語晴的阿嬤，害死了自己的妹妹。'), cueSnd);
+  }); }, 1200);
 }
 // 把信塞出門縫：假信＝壞結局，真信＝門開
 function slipView() {
-  if (R.f.open) return say(R.f.dawn ? '門縫底下，有光照了進來。' : R.f.bank ? '門後面是溪邊那條路。' : '門沒有鎖了。', [[R.f.bank ? '走出去' : '打開門', outside], ['先不要', () => {}]]);
-  say('「他那天晚上，為什麼沒有來？」<br>門縫底下，剛好塞得過一封信。', [
-    ['塞乾淨的信', () => bad('letter')],
-    ['塞泡過水的信', () => R.f.truth ? slipTrue() : say('這封信寫了什麼，我還沒看懂。<br>不能就這樣拿給她。')],
-    ['先不要', () => {}]]);
+  if (R.f.open) return say(R.f.dawn ? '門縫有光，外面天亮了。' : R.f.bank ? '門後面是溪邊那條路。' : '門沒有鎖了。', [[R.f.bank ? '走出去' : '打開門', outside], ['先不要', () => {}]]);
+  say('「他那天晚上，為什麼沒有來？」<br>門縫底下，剛好塞得過一封信。');
 }
 function slipTrue() {
   R.f.open = 1; rsave(); inv();
-  beat(['信塞到一半，另一頭有人接住，慢慢抽了出去。', '門外安靜了很久。', '「原來他有來。」', '門鎖自己轉了一下，開了。'], () => say('門沒有鎖了。'));
+  Paper.play('slip', () => say('門沒有鎖了。<br>我低頭看，手上那封乾淨的信，也不見了。'), cueSnd);
 }
 // 鏡子裂開：鏡頭轉到鏡子 → 先裂一小條 → 裂痕往外爬滿 → 掉一塊到梳妝台上
 function breakMirror() {
@@ -563,7 +622,17 @@ function breakMirror() {
   }, 7300);
 }
 // 玻璃聲：1 細細一聲、2 裂開、3 碎片落在木桌上（音量都壓低，不嚇人）
-let AC = null;
+let AC = null, SFX = null;
+const sfx = () => { if (!SFX) { SFX = AC.createGain(); SFX.connect(AC.destination); } return SFX; }; // 音效總開關：口白在講話時壓低
+// 動畫的口白：音檔先載好，到點播；跳過動畫就停
+const VOB = {}; let voNow = null;
+const duck = (v, at) => { const g = sfx().gain; g.cancelScheduledValues(at); g.setTargetAtTime(v, at, .12); };
+Paper.voice = {
+  buf: VOB, get now() { return voNow; },
+  load(k, n) { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); return Promise.all([...Array(n)].map((_, i) => { const u = `${k}-${i}`; return VOB[u] || (VOB[u] = fetch(`sound/vo/${u}.mp3?v=2`).then(r => r.arrayBuffer()).then(b => new Promise((ok, no) => AC.decodeAudioData(b, ok, no))).then(b => VOB[u].buf = b).catch(() => { delete VOB[u]; })); })); },
+  say(k, i, d) { try { const p = VOB[`${k}-${i}`]; if (!p || !p.buf) return; this.stop(); AC.resume(); voNow = AC.createBufferSource(); voNow.buffer = p.buf; voNow.connect(AC.destination); voNow.start(); duck(.35, AC.currentTime); sfx().gain.setTargetAtTime(1, AC.currentTime + d, .3); } catch(e) {} },
+  stop() { if (voNow) { try { voNow.stop(); } catch(e) {} voNow = null; duck(1, AC.currentTime); } }
+};
 function glass(k) {
   try {
     AC = AC || new (window.AudioContext || window.webkitAudioContext)(); AC.resume(); const t0 = AC.currentTime;
@@ -577,26 +646,61 @@ function glass(k) {
 // 枕頭：一開始就摸得到裡面有東西，要等鏡子碎片才割得開
 function pillow() {
   if (R.f.key) return say('枕頭被我割開了，棉花都露了出來。');
-  const t = '枕頭裡有一塊硬硬的東西。<br>可是縫線很密，用手扯不開。';
-  if (!R.f.shard) return say(t);
-  say('枕頭裡有一塊硬硬的東西，縫線很密。<br>鏡子碎片應該割得開。', [['割開', () => showItem('img/key.png', '棉花裡面包著一把小鑰匙，<br>上面綁著一截紅線。', '拿走', () => { R.f.key = 1; rsave(); inv(); hbCls(); say('這把鑰匙很小，不像是開門用的。'); })], ['先不要', () => {}]]);
+  if (R.f.torn) return pillowKey();
+  say('枕頭裡有一塊硬硬的東西。<br>可是縫線很密，用手扯不開。');
+}
+const tornCls = () => document.body.classList.toggle('torn', !!(R.f.torn || R.f.key));
+tornCls();
+function cutPillow() {
+  if (R.f.key) return false;
+  if (R.f.torn) return pillowKey();
+  R.f.torn = 1; rsave(); hideSay(); tornCls(); document.body.classList.add('tearing'); ripSnd();
+  setTimeout(() => { document.body.classList.remove('tearing'); pillowKey(); }, 1500);
+}
+// 布被割開：幾段沙沙的雜訊，一段比一段長
+function ripSnd() {
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)(); AC.resume(); const t0 = AC.currentTime;
+    [[0, .2], [.26, .5]].forEach(([at, d]) => { const n = Math.ceil(AC.sampleRate * d), b = AC.createBuffer(1, n, AC.sampleRate), x = b.getChannelData(0); for (let j = 0; j < n; j++) x[j] = (Math.random() * 2 - 1) * Math.sin(Math.PI * j / n) * (Math.random() < .35 ? 1 : .35); const q = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain(); q.buffer = b; f.type = 'bandpass'; f.Q.value = .7; f.frequency.setValueAtTime(1500, t0 + at); f.frequency.linearRampToValueAtTime(2900, t0 + at + d); g.gain.value = .16; q.connect(f).connect(g).connect(AC.destination); q.start(t0 + at); });
+  } catch(e) {}
+}
+function pillowKey() {
+  showItem('img/key.png', '棉花裡面包著一把小鑰匙，<br>上面綁著一截紅線。', '拿走', () => { R.f.key = 1; rsave(); inv(); hbCls(); say('這把鑰匙很小，不像是開門用的。'); });
+}
+/* ---------- 道具：點一下＝拿在手上，再點場景裡的東西才會用；再點一次道具＝細看 ---------- */
+let held = null;
+const drop = () => { held = null; inv(); };
+const USE = {
+  shard: {pillow: cutPillow, bike: () => R.f.tix ? false : cutBundle()},
+  key: {drawer: () => R.f.letters ? false : openDrawer()},
+  bell: {bike: () => { flag('belled'); say('車鈴裝回去，剛剛好。'); }},
+  lfake: {door: () => bad('letter')},
+  ltrue: {wetl: layWet, door: () => R.f.truth ? slipTrue() : say('這封信寫了什麼，我還沒看懂。<br>不能就這樣拿給她。')},
+  tix: {mid: () => R.f.told && !R.f.gave ? giveTix() : false},
+};
+function hold(k) {
+  const it = ITEMS.find(i => i.k === k); hideSay();
+  if (held === k) { it.use(); return drop(); }
+  held = k; inv();
 }
 const ITEMS = [
-  {k:'shard', on: () => R.f.shard && !R.f.dawn, img:'img/shard.png', use: () => say('鏡子的碎片，邊緣很利，可以割東西。')},
-  {k:'key', on: () => R.f.key && !R.f.dawn, img:'img/key.png', use: () => say(R.f.letters ? '從枕頭裡拿出來的小鑰匙，開過書桌的抽屜。<br>好像還有別的地方也用得到。' : '從枕頭裡拿出來的小鑰匙，不像是開門用的。')},
-  {k:'bell', on: () => R.f.bell && !R.f.belled, img:'img/bell.webp', use: () => showItem('img/bell.webp', '在床底下找到的車鈴，上面還在滴水。', '收起來', () => {})},
-  {k:'tix', on: () => R.f.tix && !R.f.gave, img:'img/tickets.svg', pic:1, use: () => showItem('img/tickets.svg', '兩張客運車票，石橋到臺北。<br>民國五十七年十二月十三日，<br>第一班。', '收起來', () => {})},
-  {k:'tk1', on: () => R.f.punched, img:'img/ticket1.svg', pic:1, use: () => showItem('img/ticket1.svg', '剪過的車票，民國五十七年十二月十三日。', '收起來', () => {})},
-  {k:'lfake', on: () => R.f.letters && !R.f.open, img:'img/letter_fake.svg', pic:1, use: () => letter('img/letter_fake.svg', '乾淨的那封信。', '收起來')},
-  {k:'ltrue', on: () => R.f.truth && !R.f.open, img:'img/letter_wet.svg', pic:1, use: () => wetView()},
-  {k:'cable', on: () => R.f.cable, img:'img/pbank.png', use: () => R.f.charged ? say('行動電源接在手機上，小燈一閃一閃。') : R.f.shot ? say('這是一顆舊的行動電源。', [['接上手機', charge], ['先不要', () => {}]]) : say('這是一顆舊的行動電源。')},
-  {k:'photo', on: () => R.f.box, img:'img/sisters.jpg', pic:1, use: () => showPhoto()},
-  {k:'id', on: () => true, img:'img/idcard.svg', pic:1, use: () => showItem('img/idcard.svg', '我的學生證。<br>林宥辰，中文系三年級。', '收起來', () => {})},
-  {k:'card', on: () => R.f.card, img:'img/card.png', pic:1, use: () => showItem('img/card.png', '民國五十七年十二月十三日，陳秀蓮的喜帖。<br>新郎的名字被人用筆塗掉了。', '收起來', () => {})},
+  {k:'shard', n:'鏡子碎片', on: () => R.f.shard && !R.f.dawn, img:'img/shard.png', use: () => showItem('img/shard.png', '從鏡子上掉下來的碎片，邊緣很利。', '收起來', () => {})},
+  {k:'key', n:'小鑰匙', on: () => R.f.key && !R.f.letters, img:'img/key.png', use: () => showItem('img/key.png', R.f.letters ? '從枕頭裡拿出來的小鑰匙，開過書桌的抽屜。' : '從枕頭裡拿出來的小鑰匙，不像是開門用的。', '收起來', () => {})},
+  {k:'bell', n:'車鈴', on: () => R.f.bell && !R.f.belled, img:'img/bell.webp', use: () => showItem('img/bell.webp', '在站牌下面找到的車鈴，上面都是泥土。', '收起來', () => {})},
+  {k:'tix', n:'兩張車票', on: () => R.f.tix && !R.f.gave, img:'img/props/tickets.webp?v=1', pic:1, use: () => showItem('img/props/tickets.webp?v=1', '兩張從石橋到台北的車票。<br>民國五十七年十二月十三日，第一班車。', '收起來', () => {})},
+  {k:'tk1', n:'剪過的車票', on: () => R.f.punched, img:'img/props/ticket1.webp?v=1', pic:1, use: () => showItem('img/props/ticket1.webp?v=1', '剪過的車票，民國五十七年十二月十三日。', '收起來', () => {})},
+  {k:'lfake', n:'乾淨的信', on: () => R.f.letters && !R.f.open, img:'img/props/letter_fake.webp?v=1', pic:1, use: () => letter('img/props/letter_fake.webp?v=1', '乾淨的那封信。', '收起來')},
+  {k:'ltrue', n:'泡過水的信', on: () => R.f.letters && !R.f.open, img:'img/props/letter_wet.webp?v=1', pic:1, use: () => wetView()},
+  {k:'cable', n:'行動電源', on: () => R.f.cable, img:'img/props/pbank.webp?v=1', use: () => showItem('img/props/pbank.webp?v=1', R.f.charged ? '行動電源接在手機上，小燈一閃一閃。' : '一顆舊的行動電源，線還接在上面。', '收起來', () => {})},
+  {k:'photo', n:'姊妹照', on: () => R.f.box, img:'img/props/sisters.webp?v=1', pic:1, use: () => showPhoto()},
+  {k:'id', n:'學生證', on: () => true, img:'img/props/idcard.webp?v=1', pic:1, use: () => showItem('img/props/idcard.webp?v=1', '我的學生證。<br>林宥辰，中文系三年級。', '收起來', () => {})},
+  {k:'card', n:'喜帖', on: () => R.f.card, img:'img/props/card.webp?v=1', pic:1, use: () => showItem('img/props/card.webp?v=1', '民國五十七年十二月十三日，陳秀蓮的喜帖。<br>新郎的名字被人用筆塗掉了。', '收起來', () => {})},
 ];
 function inv() {
-  const el = $('inv'); el.innerHTML = ITEMS.filter(i => i.on()).map(i => `<div class="it" data-k="${i.k}"><img ${i.pic ? 'class="pic" ' : ''}src="${i.img}" alt=""></div>`).join('');
-  el.querySelectorAll('.it').forEach(d => d.onclick = () => ITEMS.find(i => i.k === d.dataset.k).use());
+  if (held && !ITEMS.some(i => i.k === held && i.on())) held = null;
+  const it = ITEMS.find(i => i.k === held); document.body.classList.toggle('held', !!it); if (it) $('held').innerHTML = `${it.n}<small>再點一下細看</small>`;
+  const el = $('inv'), sx = el.scrollLeft; el.innerHTML = ITEMS.filter(i => i.on()).map(i => `<div class="it${i.k === held ? ' sel' : ''}" data-k="${i.k}"><img ${i.pic ? 'class="pic" ' : ''}src="${i.img}" alt=""></div>`).join('');
+  el.querySelectorAll('.it').forEach(d => d.onclick = () => hold(d.dataset.k)); el.scrollLeft = sx;
 }
 function charge() {
   R.f.charged = 1; rsave(); inv();
@@ -612,11 +716,11 @@ function sendYian() { if (R.f.yian || !R.f.card) return; R.f.yian = 1; rsave(); 
 function brick() {
   if (R.f.card) return say('磚後面的洞已經空了。');
   if (!R.f.heard) return say('門右邊的牆角也掉了一點皮，露出幾塊紅磚。');
-  say('牆角最下面那塊磚，四周有刮過的痕跡，好像是鬆的。', [['拿出來', () => showItem('img/card.png', '磚後面塞著一張摺起來的紅紙，是一張舊喜帖。<br>新郎的名字被人用筆塗掉了。', '收起來', () => {
+  say('牆角最下面那塊磚，四周有刮過的痕跡，好像是鬆的。', [['拿出來', () => change('brkon', () => { noise(0, .45, 1300, .22); noise(.6, .1, 320, .7); }, () => showItem('img/props/card.webp?v=1', '磚後面塞著一張摺起來的紅紙，是一張舊喜帖。<br>新郎的名字被人用筆塗掉了。', '收起來', () => {
     R.f.card = 1; rsave(); inv();
     say('十三號結婚……那她死的那天，是十二號。<br>等一下，語晴也是十二號不見的。');
     yianT = setTimeout(sendYian, 9000);
-  })], ['先不要', () => {}]]);
+  }))], ['先不要', () => {}]]);
 }
 function startNight() {
   if (R.f.back && R.f.news && !R.f.linked) { R.f.linked = 1; rsave(); } // 舊存檔
@@ -627,11 +731,11 @@ function startNight() {
 // 開場：醒來，枕頭旁邊有一支不是我的手機
 function pickup() {
   R.f.phone = 1; rsave(); document.body.classList.remove('nophone');
-  say('是一支紅色的手機，螢幕亮著，電量只剩 1%。<br>床後面的牆上，貼著一張寫滿字的紙。');
+  say('是一支紅色的手機，不是我的。<br>床頭好像貼了一張紙，先拍下來看看好了。');
 }
-// 拿著手機點規則紙：決定拍下來（用房間的相機畫面），拍完手機沒電
+// 拿著手機點規則紙：直接拍（用房間的相機畫面），拍完才發現沒電。前面不要先提電量（康寶）
 function shotSeq() {
-  say('字太多了，一時記不住。<br>先用這支手機拍下來。');
+  document.body.classList.add('autoshot');
   setTimeout(() => {
     hideSay(); document.body.classList.add('autoshot'); setMode('cam');
     const po = els[cur].querySelector('.poster').getBoundingClientRect(), vr = view.getBoundingClientRect();
@@ -652,24 +756,25 @@ function shotSeq() {
       setMode(''); document.body.classList.remove('autoshot');
       view.style.transition = 'none'; view.style.transform = ''; 
       const o = $('nt'); o.className = ''; o.innerHTML = '';
-      R.f.shot = 1; R.f.saidDead = 1; R.f.rules = 1; rsave();
+      R.f.shot = 1; R.f.saidDead = 1; R.f.rules = 1; rsave(); dotCls();
       phf.contentWindow.postMessage({pp:1, a:'shot'}, '*');
-      say('拍到了，螢幕就黑掉了。<br>手機沒電了，這個房間裡有沒有能充電的東西？');
+      say('欸？螢幕突然黑掉了。<br>手機沒電了，這裡有沒有東西可以充電？');
     }, 6200);
-  }, 2200);
+  }, 150);
 }
 function rulesView() {
+  if (R.f.phone && !R.f.shot && !R.f.charged) return document.body.classList.contains('autoshot') || shotSeq();
   hideSay(); const o = $('ov'); o.className = 'on';
-  o.innerHTML = `<img class="item photo rules" src="img/rules_full.png?v=3" alt=""><button class="ovx">放下</button>`;
+  o.innerHTML = `<img class="item photo rules" src="img/rules_full.png?v=7" alt=""><button class="ovx">放下</button>`;
   const x = o.querySelector('.ovx'); x.style.pointerEvents = 'none'; setTimeout(() => x.style.pointerEvents = '', 500);
   x.onclick = () => {
     closeOv();
-    if (R.f.phone && !R.f.shot && !R.f.charged) return setTimeout(shotSeq, 300);
     if (!R.f.phone) return say('這張紙的膠帶還是濕的，好像剛剛才有人貼上去。<br>上面的字好多，一時記不住。');
   };
 }
 function flowerView() {
-  say('瓶子裡插著一朵紅色的彼岸花，<br>花瓣細細長長地往外翻，上面還有水珠。', [['拿起來', pickFlower], ['放著', () => {}]]);
+  if (R.f.dawn) return say('花瓶空了。');
+  say('瓶子裡插著一朵紅花。<br>葉子都枯了，花卻開得很滿，上面還有水珠。', [['拿起來', pickFlower], ['放著', () => {}]]);
 }
 // 拿起紅花：手機自己拍了一張你拿著紅花的照片
 function pickFlower() {
@@ -683,11 +788,36 @@ function pickFlower() {
   }, 1800);
 }
 if (!R.f.phone) document.body.classList.add('nophone');
+// 片頭：剪紙動畫，點一下可以跳過
+const cueSnd = k => { if (k === 'bell') bellSnd(); else if (k === 'buzz') snd([[0, 155, .05, .32, 'triangle'], [.45, 155, .05, .32, 'triangle']]); else if (k === 'wind') noise(0, 4.5, 320, .14); else if (k === 'low') snd([[0, 52, .13, 2.2], [.05, 55, .1, 2.2]]); else if (k === 'turn') { noise(0, .18, 1800, .22); snd([[0, 49, .16, 1.2]]); } else if (k === 'bus') noise(0, 1.9, 170, .3); else if (k === 'horn') snd([[0, 233, .03, .7, 'triangle'], [0, 294, .024, .7, 'triangle']]); else if (k === 'step') noise(0, .16, 300, .5); else if (k === 'breath') noise(0, .6, 1500, .06); else if (k === 'tick') noise(0, .05, 2200, .3); else if (k === 'creak') { noise(0, 1.2, 420, .3); snd([[0, 98, .03, .9, 'triangle'], [.35, 112, .025, .8, 'triangle']]); } else if (k === 'paper') noise(0, .35, 2400, .1); else if (k === 'pull') noise(0, .3, 3200, .16); else if (k === 'bloom') { noise(0, 1.1, 900, .16); snd([[0, 62, .16, 1.6]]); } else snd([[0, 78, .14, .5]]); };
 function wake() {
   const o = $('nt'); o.className = 'on'; o.innerHTML = '<p class="nt1">……</p>';
   setTimeout(() => { o.className = ''; say('頭好痛。<br>這裡是哪裡？'); }, 2600);
-  setTimeout(() => { if (!R.f.phone) { const b = $('bedph'); b.classList.add('flash'); setTimeout(() => b.classList.remove('flash'), 1400); say('枕頭旁邊有東西亮了一下，然後又暗掉了。'); } }, 8000);
+  setTimeout(() => { if (!R.f.phone) { const b = $('bedph'); b.classList.add('flash'); setTimeout(() => b.classList.remove('flash'), 1400); say('枕頭旁邊有東西亮了一下。'); } }, 5200);
 }
+/* 白點：開場只亮手機和那張紙；之後平常不顯示，20 秒沒點到新東西才淡淡閃一下 */
+const ONCE = ['outlet', 'clock', 'sign', 'lamp', 'water']; // 純看的，看過就不再閃
+const GOT = {pickup:'phone', rules:'shot', cable:'cable', box:'back', news:'news', drawer:'letters', pillow:'key', brick:'card'}; // 該拿的拿到了就不再閃
+let idle = 0;
+const prog = () => Object.keys(R.f).length, hsId = j => WALLS[cur].id + j;
+function sawHs(j) {
+  const h = WALLS[cur].hs[j], v = !h.act || ONCE.includes(h.act) ? -1 : prog(), s = R.saw = R.saw || {}; // 能互動的：劇情有進展後可以再閃
+  if (s[hsId(j)] !== v) { s[hsId(j)] = v; idle = 0; rsave(); }
+}
+const starting = () => !R.f.shot && !R.f.charged;
+function dotCls() { els[0].querySelectorAll('.hs').forEach(e => { const a = WALLS[0].hs[e.dataset.j].act; e.classList.toggle('lit', starting() && a === (R.f.phone ? 'rules' : 'pickup')); }); }
+function wantDot(j) {
+  const h = WALLS[cur].hs[j], s = (R.saw || {})[hsId(j)];
+  if (h.act === 'brick') return !!R.f.heard && !R.f.card; // 聽過留言才閃牆角
+  return !h.nodot && !R.f[GOT[h.act]] && s !== -1 && s !== prog();
+}
+setInterval(() => {
+  const b = document.body.classList;
+  if (document.hidden || !begun || starting() || mode || b.contains('hold') || b.contains('autoshot') || $('paper') || $('ov').className || $('bad').className || $('nt').className || $('say').classList.contains('ask')) return;
+  if (++idle % 20) return;
+  els[cur].querySelectorAll('.hs').forEach(e => { if (wantDot(e.dataset.j)) { e.classList.add('wink'); setTimeout(() => e.classList.remove('wink'), 2900); } });
+}, 1000);
+dotCls();
 let endT = null, vmT = null;
 function check() {
   if (R.f.linked && !R.f.vm && !vmT) vmT = setTimeout(() => {
@@ -720,123 +850,118 @@ function silent() {
 const chCls = () => {
   const b = document.body.classList, f = R.f, at = f.dawn || !f.bank ? '' : f.bike || 'grass';
   ['grass', 'cross', 'bridge'].forEach(k => b.toggle('bk-' + k, at === k));
-  b.toggle('rung', !!f.rung); b.toggle('dawn', !!f.dawn); b.toggle('tkgot', !!f.punched);
+  b.toggle('rung', !!f.rung); b.toggle('dawn', !!f.dawn); b.toggle('tkgot', !!f.punched); b.toggle('yuon', !!(f.dawn && !f.done)); b.toggle('gaveph', !!f.done); b.toggle('blgot', !!(f.bell || f.dawn));
   els.forEach(e => { const k = e.querySelector('.bkw'); if (k) k.src = f.tix ? 'img/bike2.webp' : 'img/bike.webp'; });
 };
 chCls();
 const flag = k => { R.f[k] = 1; rsave(); inv(); chCls(); };
 function outside() {
   hideSay();
-  if (R.f.bank) { goWall(wi('grass')); if (R.f.dawn && !R.f.saidDawn) { flag('saidDawn'); say('天亮了。<br>草叢裡那台腳踏車不見了。'); } return; }
-  beat(['門後面不是走廊。', '是一條溪邊的路，遠遠的地方有一座石橋。'], () => {
-    R.f.ch1 = 1; flag('bank'); goWall(wi('grass'));
-    const o = $('nt'); o.className = 'on'; o.innerHTML = '<div class="che"><h2>第二章　溪邊</h2></div>';
-    setTimeout(() => { o.className = ''; o.innerHTML = ''; say('昨天晚上，我就是在這條路上撿到手機的。'); }, 3000);
-  });
+  if (R.f.bank) { goWall(wi('grass')); if (R.f.dawn && !R.f.saidDawn) { flag('saidDawn'); say('天亮了。<br>門口那台腳踏車不見了。'); } return; }
+  cueSnd('creak'); R.f.ch1 = 1; flag('bank'); goWall(wi('grass')); // 門一開直接就是溪邊，章名疊在場景上
+  const o = $('nt'); o.className = 'on'; o.style.background = 'rgba(0,0,0,.35)'; o.innerHTML = '<div class="che"><h2>第二章　溪邊</h2></div>';
+  setTimeout(() => { o.className = ''; o.style.background = ''; o.innerHTML = ''; say('原來我一直被關在溪邊的老房子裡。<br>昨天晚上，我就是在這條路上撿到手機的。'); tell('bank', 4000); }, 2600);
 }
-// 謎題一：溪水裡照出喜房 → 照片上下翻轉 → 床底下的車鈴
+// 溪邊每做完一步，手機就收到訊息推下一步（內容在 game.js 的 TELL）
+const tell = (k, d) => setTimeout(() => phf.contentWindow.postMessage({pp:1, a:'tell', k}, '*'), d || 2500);
 function waterView() {
   if (R.f.dawn) return say('溪水很清，看得到底下的石頭。');
-  say(R.f.water ? '用眼睛看，水裡只有一團紅紅的影子。' : '溪水很黑，可是水面上有一團紅紅的光。<br>我回頭看，岸上沒有紅色的燈。');
+  say('水面上有一個紅紅的倒影，像是有人站在橋上。<br>我抬頭看，橋上沒有人。');
 }
-function under() {
-  if (R.f.bell) return say('床底下已經沒有東西了。');
-  if (R.f.flip) return showItem('img/bell.webp', '我趴下去，把手伸進床底下，摸到一個冰冰的東西。<br>是腳踏車的車鈴，上面還在滴水。', '拿走', () => {
-    flag('bell'); setTimeout(() => { if (!R.f.glassp && WALLS[cur].id !== 'mirror') say('梳妝台那邊，傳來腳踏車鏈子轉動的聲音。'); }, 1200);
-  });
-  say(mode === 'torch' ? '手電筒照進去，光被黑色吃掉了，什麼都看不到。' : '床底下很黑，什麼都看不到。<br>我不敢直接把手伸進去。');
+function signView() {
+  if (R.f.dawn) return say('地上有輪胎印，還是濕的。<br>剛剛真的有車來過？');
+  say('客運站牌，站名是「石橋」。<br>時刻表都糊掉了，只看得出早上有第一班車。');
 }
-// 謎題二：鏡子裡是路口 → 車牽到路口按鈴，她才會回頭
-const PLACE = {grass: '草叢', cross: '路口', bridge: '石橋'};
+// 車鈴就躺在站牌旁的地上，路燈照得到，看得見就撿得到
+function bellView() {
+  showItem('img/bell.webp', '半埋在泥土裡，是腳踏車的車鈴。', '拿走', () => { flag('bell'); chCls(); say('那天晚上，阿公就是在這裡被攔下來的。'); });
+}
+const under = () => say(mode === 'torch' ? '手電筒照進去，床底下只有一層灰。' : '床底下很黑，什麼都看不到。');
+// 車鈴裝回去 → 照暗號按，在哪裡按都行，她就會回頭（車不用牽）
 function bikeView() {
-  const at = R.f.bike || 'grass', ch = [];
+  const ch = [];
   if (R.f.belled) ch.push(['按車鈴', ring]);
-  else if (R.f.bell) ch.push(['裝上車鈴', () => { flag('belled'); say('車鈴裝回去，剛剛好。'); }]);
   if (!R.f.tix) ch.push(['看後座的布包', bundle]);
-  if (R.f.belled) Object.keys(PLACE).filter(k => k !== at).forEach(k => ch.push([`牽到${PLACE[k]}`, () => { R.f.bike = k; rsave(); chCls(); goWall(wi(k)); say(`我把車牽到${PLACE[k]}。`); }]));
   ch.push(['先不要', () => {}]);
-  say(R.f.belled ? '阿公年輕時騎的，大概就是這種腳踏車。' : R.f.bell ? '一台很舊的腳踏車。<br>把手上空了一塊，大小跟車鈴一樣。' : '一台很舊的腳踏車，後座綁著一個布包。<br>把手上有鎖過東西的痕跡，車鈴不見了。', ch);
+  say(R.f.belled ? '阿公年輕時騎的，大概就是這種腳踏車。' : '一台很舊的腳踏車，後座綁著一個布包。<br>把手上有鎖過東西的痕跡，車鈴不見了。', ch);
+  if (!R.f.bikeseen) { flag('bikeseen'); }
 }
+// 按車鈴：照他跟她約好的節奏（語晴的 Keep筆記 早就記下來了）2－1－3，而且要在有燈的路口
 function ring() {
-  const at = R.f.bike || 'grass'; bellSnd();
-  if (R.f.rung) return say('叮鈴。<br>橋上的人一直看著這裡。');
-  if (at === 'grass') return say('叮鈴。<br>草叢把聲音蓋住了，橋那邊沒有動靜。');
-  if (at === 'bridge') return say('叮鈴。<br>聲音就在她旁邊，她還是看著路口。');
-  flag('rung'); say('叮鈴。');
-  setTimeout(() => say('石橋上，那個人慢慢把頭轉了過來。'), 2600);
+  if (R.f.rung) { bellSnd(); return say('叮鈴。<br>橋上的人一直看著這裡。'); }
+  hideSay(); const o = $('ov'); o.className = 'on'; let T = [], end = null, over = false;
+  o.innerHTML = '<div class="bellbox"><button id="bbell" aria-label="按車鈴"><img src="img/bell.webp" alt="" draggable="false"></button><div class="bdots" id="bdots"></div></div><button class="ovx">放開</button>';
+  const draw = () => { $('bdots').innerHTML = T.map((t, i) => (i && t - T[i - 1] > 450 ? '<s></s>' : '') + '<i></i>').join(''); };
+  // 不看絕對快慢，只看停頓：按六下，第二、三下中間和第三、四下中間停得比其他久就對
+  const good = () => { if (T.length !== 6) return false; const d = T.slice(1).map((t, i) => t - T[i]); return Math.min(d[1], d[2]) > 1.25 * Math.max(d[0], d[3], d[4]); };
+  const done = () => { if (over) return; over = true; clearTimeout(end); closeOv(); rang(good()); };
+  $('bbell').onpointerdown = e => { e.preventDefault(); if (over) return; clearTimeout(end); T.push(performance.now()); bellTap(); draw();
+    const b = $('bbell'); b.classList.remove('hit'); void b.offsetWidth; b.classList.add('hit');
+    end = setTimeout(done, T.length >= 6 ? 900 : 2200); };
+  o.querySelector('.ovx').onclick = () => { if (T.length) return done(); over = true; closeOv(); }; // 按過才放開＝照樣傳出去，不作廢
+}
+const bellTap = () => snd([[0, 2350, .05, .7], [0, 3720, .025, .45], [0, 5480, .012, .3]]);
+function rang(ok) {
+  if (!ok) { say('鈴聲傳過去了。<br>橋那邊一點動靜都沒有。'); return tell('other', 3000); }
+  flag('rung'); say(WALLS[cur].id === 'bridge' ? '石橋上，那個人慢慢把頭轉了過來。' : '鈴聲傳過去了。<br>石橋那邊的水聲，突然停了。'); tell('rung', 4500);
 }
 // 謎題三：布包裡的車票
-function bundle() {
-  say('布包的繩子泡過水，結縮得很緊，用手解不開。', [['用鏡子碎片割開', () => showItem('img/tickets.svg', '布包裡有兩件換洗的衣服，還有兩張客運車票。', '收起來', () => { flag('tix'); say('兩張。十二月十三號，第一班車。<br>……那天她本來要嫁人。'); })], ['先不要', () => {}]]);
-}
+const bundle = () => say('繩子綁死了，我摳半天摳不開。');
+function cutBundle() { showItem('img/props/tickets.webp?v=1', '幾件衣服，還有兩張車票。', '收起來', () => { flag('tix'); say('十二月十三號到台北的車票。<br>欸，這不就是喜帖上那天嗎？'); }); }
 function midView() {
-  if (R.f.dawn) return R.f.punched ? say('橋上沒有人了。') : showItem('img/ticket1.svg', '橋上沒有人了。<br>欄杆上放著一張車票，已經剪過了。', '收進口袋', () => { flag('punched'); finale(); });
-  if (R.f.gave) return say('她把兩張車票握在手裡，看著路口。<br>「可是車還沒有來。」');
+  if (R.f.dawn) return R.f.punched ? say('她不在了。<br>紅花還放在欄杆上。') : showItem('img/props/ticket1.webp?v=1', '她不在了。<br>欄杆上有那朵紅花，還有一張剪過的票。', '收進口袋', () => { flag('punched'); seeYu(900); });
+  if (R.f.gave) return say('「車一直沒來。」<br>「這裡一直都是四點四十四分。」');
   if (R.f.told) return giveView();
-  if (!R.f.rung) return say(R.f.seen ? '橋上看起來沒有人。<br>我小聲叫了一聲「秀蓮」，沒有人回答。' : '石橋的欄杆是濕的，上面有五根手指的印子。<br>橋上看起來沒有人。');
-  say('她站在橋中間，臉還是蓋著。<br>「你是正雄嗎？」', [['我是', () => bad('zx')], ['我是他的孫子', () => { flag('told'); say('她很久沒有說話。<br>「那他呢？」'); setTimeout(giveView, 3600); }]]);
+  if (!R.f.rung) return say(R.f.seen ? '用眼睛看，橋上沒有人。<br>可是欄杆上一直有水滴下來。' : '橋上看起來沒有人。<br>可是欄杆是濕的，上面有五根手指的印子。');
+  say('她站在橋中間，臉還是蓋著。<br>「你是正雄嗎？」', [['我是', () => bad('zx')], ['我是他的孫子', () => { flag('told'); say('她沒有馬上講話。<br>「那他人呢？」'); setTimeout(giveView, 3600); }]]);
 }
 function giveView() {
   if (WALLS[cur].id !== 'bridge') return;
-  if (!R.f.tix) return say('「他那天晚上，本來要帶我去哪裡？」<br>我答不出來。');
-  say('「他那天晚上，本來要帶我去哪裡？」', [['把車票給她', () => {
-    flag('gave'); say('她把兩張車票看了很久。<br>「他買了兩張。」');
-    setTimeout(() => say('她轉頭看著路口。<br>「可是車還沒有來。」'), 4500);
-  }], ['先不要', () => {}]]);
+  say('「他說行李都綁在車上了。」<br>「他那天晚上，本來要帶我去哪裡？」');
 }
-// 謎題四：小鑰匙打開時鐘背面，撥到第一班車的時間
+function giveTix() {
+  flag('gave'); Paper.load('dawn').catch(() => {}); say('她一直看那兩張票。<br>「他真的有買。」');
+  setTimeout(() => say('「可是車一直沒來。」<br>「這裡一直都是四點四十四分。」'), 4500); tell('gave', 8500);
+}
 function clockView(h) {
   if (R.f.dawn) return say('時鐘在走了。');
-  if (!R.f.bank) return say(h.t);
-  say('時鐘停在四點四十四分。<br>背面有一個很小的鑰匙孔。', [['用小鑰匙打開', dial], ['先不要', () => {}]]);
+  say(h.t);
 }
-function dial() {
-  let m = 4 * 60 + 44, busy = false; const o = $('ov'); hideSay(); o.className = 'on';
-  o.innerHTML = `<div class="lockbox"><div class="lb-t">時鐘背面的旋鈕</div><div class="wheels">${['時', '分'].map((n, i) => `<div class="wh"><button data-v="${i ? 1 : 60}" aria-label="${n}往前">▲</button><b></b><button data-v="${i ? -1 : -60}" aria-label="${n}往後">▼</button></div>`).join('')}</div><div class="lb-h" id="dlh">左邊是時，右邊是分</div><button class="ovx">離開</button></div>`;
-  const b = o.querySelectorAll('.wh b'), draw = () => { b[0].textContent = Math.floor(m / 60) || 12; b[1].textContent = String(m % 60).padStart(2, '0'); };
-  draw();
-  o.querySelectorAll('[data-v]').forEach(x => x.onclick = () => {
-    if (busy) return; m = (m + +x.dataset.v + 720) % 720; draw();
-    if (m !== 285) return;
-    busy = true;
-    setTimeout(() => {
-      if (!R.f.gave) { m = 284; draw(); busy = false; $('dlh').textContent = '指針抖了一下，自己退回四點四十四分。'; return; }
-      closeOv(); hornSnd();
-      beat(['秒針往前走了一格。', '四點四十五分。', '遠遠的地方，有客運按了一聲喇叭。'], () => { flag('dawn'); say('門縫底下，有光照了進來。'); });
-    }, 900);
-  });
-  o.querySelector('.ovx').onclick = () => { if (busy) return; closeOv(); if (m !== 284) say('我一放手，指針又自己轉回四點四十四分。'); };
+// 謎題四：手機「設定 → 日期與時間」改成 4:45（行事曆上車的時間），車就來了
+function dawnNow() {
+  if (!R.f.gave || R.f.dawn) return; flag('dawn'); lower();
+  Paper.play('dawn', () => { chCls(); say(WALLS[cur].river ? '天亮了。<br>橋上的人不見了。' : '門縫有光，外面天亮了。'); tell('dawn', 4000); seeYu(4200); }, cueSnd);
 }
-// 結局：手機開始有訊息，最後多一張照片；看完照片放下手機就結束
-function finale() {
-  say('口袋裡的手機震了一下。');
-  setTimeout(() => phf.contentWindow.postMessage({pp:1, a:'fin'}, '*'), 1500);
+// 結局：語晴做完阿嬤教的儀式就倒在橋下，天一亮就看得到。點她 → 動畫 wake（手機響、媽媽打來、她接）→ 片尾；先拿車票或先救她都可以。
+// 陌生號碼是誰不解釋（康寶：留白）
+function seeYu(ms) {
+  setTimeout(() => { if (!R.f.dawn || R.f.done || R.f.yusee || WALLS[cur].id !== 'bridge' || document.querySelector('#ov.on, #paper')) return;
+    flag('yusee'); lookYu(); say('橋下的草地上，好像躺著一個人。'); }, ms);
+}
+const lookYu = () => { if (WALLS[cur].id === 'bridge') { pan = span() * .2 - view.clientWidth / 2; place(); } }; // 直式手機要轉過去才看得到她
+let yuEnd = false;
+function yuView() { // 沒有謎題的地方就用動畫，不要一直點（康寶）
+  if (yuEnd) return; yuEnd = true; hideSay(); Paper.load('outro').catch(() => {});
+  Paper.play('wake', ending, cueSnd);
 }
 function ending() {
-  R.f.done = 1; rsave();
-  beat(['石橋上站著兩個人。', '阿公從來沒講過。<br>到走的那天都沒有。', '車票我還留著。<br>擦了好幾次，還是濕的。'], () => {
+  R.f.punched = 1; flag('done');
+  Paper.play('outro', () => {
     const o = $('nt'); o.className = 'on';
-    o.innerHTML = '<div class="che"><h2>撿到的手機　完</h2><p>謝謝你玩到最後</p><button class="ovx" id="ntx">回到溪邊</button><a class="ovx" href="https://17kuku.aiqkangber.com/">玩其他遊戲</a></div>';
+    o.innerHTML = '<div class="che"><h2>紅花　完</h2><p>謝謝你玩到最後</p><button class="ovx" id="ntx">回到溪邊</button><a class="ovx" href="https://17kuku.aiqkangber.com/">玩其他遊戲</a></div>';
     $('ntx').onclick = () => { o.className = ''; o.innerHTML = ''; };
-  });
+  }, cueSnd);
 }
 // 車鈴、客運喇叭：都壓低音量
 function snd(notes) {
   try {
     AC = AC || new (window.AudioContext || window.webkitAudioContext)(); AC.resume(); const t = AC.currentTime;
-    notes.forEach(([at, f, v, d, type]) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = type || 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0, t + at); g.gain.linearRampToValueAtTime(v, t + at + (type ? .12 : .004)); g.gain.exponentialRampToValueAtTime(.0001, t + at + d); o.connect(g).connect(AC.destination); o.start(t + at); o.stop(t + at + d + .05); });
+    notes.forEach(([at, f, v, d, type]) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = type || 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0, t + at); g.gain.linearRampToValueAtTime(v, t + at + (type ? .12 : .004)); g.gain.exponentialRampToValueAtTime(.0001, t + at + d); o.connect(g).connect(sfx()); o.start(t + at); o.stop(t + at + d + .05); });
   } catch(e) {}
 }
 const bellSnd = () => snd([0, .16].flatMap(a => [[a, 2350, .05, .9], [a, 3720, .025, .6], [a, 5480, .012, .35]]));
-const hornSnd = () => snd([[7.7, 233, .02, 1.3, 'triangle'], [7.7, 294, .016, 1.3, 'triangle']]);
 // 認出報紙上的新娘就是秀蓮 → 時鐘動、語音留言進來
 function link(t) { R.f.linked = 1; rsave(); say(t); check(); }
-// 黑畫面講幾句話，講完回到房間（不跳夜）
-function beat(lines, cb) {
-  const o = $('nt'); o.className = 'on'; let t = 0;
-  lines.forEach(l => { setTimeout(() => { o.innerHTML = `<p class="nt1">${l}</p>`; }, t); t += 3800; });
-  setTimeout(() => { o.className = ''; o.innerHTML = ''; (cb || (() => {}))(); }, t);
-}
 // 壞結局
 const BAD = {
   yian: ['你回了她的訊息。', '過了一下，她傳來最後一張照片：<br>是你坐在這張床上的背影。'],
@@ -858,33 +983,44 @@ function bad(k) {
 }
 
 // 手機：點角落 → 拿起來佔滿主畫面；點旁邊 → 放下
-const phf = $('phf');
+const fitPhone = () => { const c = $('case'), W = c.offsetWidth * .893, H = c.offsetHeight * .947, k = Math.min(1, W / 330); $('phf').style.cssText = k < 1 ? `width:${W / k}px;height:${H / k}px;transform:scale(${k});transform-origin:0 0` : ''; }; // 視窗矮的時候整支手機等比縮小，圖示才不會疊在一起
+fitPhone(); addEventListener('resize', fitPhone);
+const phf = $('phf'); phf.src = 'index.html?room=1&v=a37b2402'; // 存檔（含跳關）寫好才載入手機，不然會讀到舊的電量
 const raise = () => {
-  if (R.f.phone && !R.f.shot && !R.f.charged) return say('電量只剩 1%，螢幕一直跳出低電量警告。<br>要用的話得快一點。');
+  if (R.f.phone && !R.f.shot && !R.f.charged) return say('床頭那張紙好像寫了什麼。<br>先拍下來看看好了。');
+  if (R.f.cable && !R.f.charged) return say('手機沒電，按了沒反應。<br>剛剛拿到的行動電源，接上去試試看。');
   document.body.classList.add('hold'); hideSay();
+  if ($('ph').classList.contains('new')) { $('ph').classList.remove('new'); phf.contentWindow.postMessage({pp:1, a:'openlast'}, '*'); }
 };
+// 看過手機裡多出來的東西，放下手機時自言自語一句（每樣只講一次）
+const MURMUR = {
+  shot_yu: '相簿裡怎麼會有這張？<br>我剛剛有按到拍照嗎……',
+  shot_sweet: '這是她？笑得好開心。<br>可是我剛剛拍的，明明不是這個啊。',
+  cal: '1 分鐘後？<br>可是手機的時間根本沒有在動啊。'
+};
+let looked = null;
 const lower = () => {
   const was = document.body.classList.contains('hold'); document.body.classList.remove('hold');
+  if (was && looked) { const k = looked; looked = null; setTimeout(() => { if (document.body.classList.contains('hold') || document.body.classList.contains('cam')) { looked = looked || k; return; } R.f['mm_' + k] = 1; rsave(); say(MURMUR[k]); }, 450); }
   if (was && R.f.heard && !R.f.card && !R.f.saidVm) { R.f.saidVm = 1; rsave(); setTimeout(() => say('「角牆的邊右門在我」……這什麼東西。<br>那張紙好像有寫到語音留言。'), 400); }
-  if (was && R.f.flip && !R.f.saidFlip) { R.f.saidFlip = 1; rsave(); setTimeout(() => say('這是……剛剛那個房間。<br>床底下有東西，圓圓的。'), 400); }
-  if (was && R.f.truth && !R.f.saidTruth) { R.f.saidTruth = 1; rsave(); setTimeout(() => say('一封說他沒出門，一封說他有。<br>有人在騙她。'), 400); }
-  if (was && !R.f.charged && !R.f.saidDead) { R.f.saidDead = 1; rsave(); setTimeout(() => say('手機沒電了。<br>這個房間裡有沒有能充電的東西？'), 400); }
+  if (was && !R.f.charged && !R.f.saidDead) { R.f.saidDead = 1; rsave(); setTimeout(() => say('手機沒電了，這裡有沒有東西可以充電？'), 400); }
 };
-$('ph').onclick = raise;
+$('ph').onclick = () => { if (held === 'cable' && R.f.shot && !R.f.charged) { drop(); return charge(); } drop(); raise(); };
 $('hold').addEventListener('click', e => { if (e.target.id === 'hold' || e.target.id === 'down') lower(); });
 addEventListener('message', e => {
   const m = e.data; if (!m || !m.pp) return;
+  if (m.a === 'time45') dawnNow();
+  if (m.a === 'ding') bellSnd();
+  if (m.a === 'line') { noise(0, 7, 420, .12); noise(.4, 6, 1500, .035); } // 電話那頭：溪水和風，不配人聲
+  if (m.a === 'look' && MURMUR[m.k] && !R.f['mm_' + m.k]) looked = m.k;
   if (m.a === 'cam') { lower(); setTimeout(() => setMode('cam'), 350); }
-  if (m.a === 'seenme' && R.night === 1) { R.night = 2; rsave(); nightCls(); setTimeout(() => { lower(); beat(['照片裡的人彎著腰，伸手去撿地上一支紅色的手機。', '這個背影……是我。', '昨天晚上，溪邊那條路。', '這支手機，是我撿的。'], check); }, 600); }
-  if (m.a === 'truth' && !R.f.truth) { R.f.truth = 1; rsave(); inv(); wetCls(); }
-  if (m.a === 'flip' && !R.f.flip) { R.f.flip = 1; rsave(); }
-  if (m.a === 'endseen' && !R.f.done) setTimeout(() => { lower(); ending(); }, 500);
+  if (m.a === 'seenme' && R.night === 1) { R.night = 2; rsave(); nightCls(); Paper.load('found').catch(() => {}); setTimeout(() => { lower(); Paper.play('found', check, cueSnd); }, 600); }
   if (m.a === 'heard') { R.f.heard = 1; rsave(); }
-  if (m.a === 'ysent') { R.f.ysent = 1; rsave(); check(); }
-  if (m.a === 'yend' && !R.f.yend) { setTimeout(() => { lower(); beat(['「你怎麼沒有來」……<br>跟鏡子上的字一模一樣。', '手機一直震。<br>她在收回訊息。', '收完最後一則，時鐘停了。<br>4:44。'], () => { R.f.yend = 1; rsave(); crackCls(); setTimeout(() => say('梳妝台那邊，有人用指甲輕輕敲著玻璃。'), 600); }); }, 1500); }
+  if (m.a === 'ysent') { Paper.load('recall').catch(() => {}); R.f.ysent = 1; rsave(); check(); }
+  if (m.a === 'yend' && !R.f.yend) { setTimeout(() => { lower(); Paper.play('recall', () => { R.f.yend = 1; rsave(); crackCls(); setTimeout(() => say('梳妝台那邊，有人用指甲輕輕敲著玻璃。'), 600); }, cueSnd); }, 1500); }
   if (m.a === 'bad') { lower(); setTimeout(() => bad(m.k), 500); }
   if (m.a === 'notify' && !document.body.classList.contains('hold')) {
-    const t = $('toast'); t.innerHTML = `<b>${m.t}</b>${m.m}`; t.classList.add('on'); $('ph').classList.add('buzz');
+    const t = $('toast'); t.innerHTML = `<b>${m.t}</b>${m.m}`; t.classList.add('on'); $('ph').classList.add('buzz'); if (R.f.bank) { $('ph').classList.add('new'); cueSnd('buzz'); }
     try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch(e) {}
     clearTimeout(t._t); t._t = setTimeout(() => { t.classList.remove('on'); $('ph').classList.remove('buzz'); }, 4500);
   }
@@ -895,23 +1031,14 @@ function setMode(m) {
   mode = m; document.body.classList.toggle('cam', m === 'cam'); document.body.classList.toggle('torch', m === 'torch');
   if (m === 'cam') { hideSay(); phf.contentWindow.postMessage({pp:1, a:'torch', on:false}, '*'); }
 }
-$('camx').onclick = () => { setMode(''); if (WALLS[cur].river) { if (WALLS[cur].id === 'bridge' && !R.f.dawn) { if (!R.f.seen) { R.f.seen = 1; rsave(); } say(R.f.rung ? '她站在橋上，看著我這邊。' : '鏡頭裡，橋上站著一個穿紅嫁衣的人。<br>她背對著我，一直看著路口的方向。'); } return; } const g = WALLS[cur].ghost.find(x => x.n === R.night); if (g && !(g.inMirror && R.f.yend)) say(g.inMirror ? '剛剛鏡頭裡，鏡子中坐著一個穿紅衣服的人。<br>我放下手機看鏡子，裡面一個人都沒有。' : '我放下手機，那個位置沒有人。<br>可是被子上多了一個被人坐過的凹痕。'); };
+$('camx').onclick = () => { setMode(''); if (WALLS[cur].river) { if (WALLS[cur].id === 'bridge' && !R.f.dawn) { say(R.f.rung ? '她站在橋上，看著我這邊。' : '鏡頭裡，一個穿紅嫁衣的人從橋的這頭走到那頭。<br>我把手機放下，橋上沒有人。'); } return; } const g = WALLS[cur].ghost.find(x => x.n === R.night); if (g && !(g.inMirror && R.f.yend)) say(g.inMirror ? '剛剛鏡頭裡，鏡子中坐著一個穿紅衣服的人。<br>我放下手機看鏡子，裡面一個人都沒有。' : '我放下手機，那個位置沒有人。<br>可是被子上多了一個被人坐過的凹痕。'); };
+// 她有走進鏡頭才拍得到，沒對到就只是一張空的橋
+const inShot = () => { const e = document.querySelector('.w-bridge .walker'), b = e.getBoundingClientRect(), x = b.x + b.width / 2; return +getComputedStyle(e).opacity > .3 && x > 0 && x < innerWidth; };
 $('shut').onclick = () => {
   if (document.body.classList.contains('breaking')) return;
   if (R.f.yend && !broke() && WALLS[cur].id === 'mirror') setTimeout(breakMirror, 350);
   const f = $('flash'); f.style.transition = 'none'; f.style.opacity = .9; requestAnimationFrame(() => { f.style.transition = 'opacity .5s'; f.style.opacity = 0; });
-  if (R.f.letters && !R.f.truth && WALLS[cur].id === 'desk') {
-    if (!R.f.wet) { R.f.wet = 1; rsave(); phf.contentWindow.postMessage({pp:1, a:'wet'}, '*'); }
-    setTimeout(() => { setMode(''); say('桌上那封信拍下來了。<br>照片很暗，不過墨的痕跡好像還在。'); }, 900);
-  }
-  if (R.f.bank && !R.f.dawn) {
-    const k = {bridge: 'water', mirror: 'glassp'}[WALLS[cur].id];
-    if (k) {
-      if (k === 'water') R.f.seen = 1;
-      if (!R.f[k]) { R.f[k] = 1; rsave(); phf.contentWindow.postMessage({pp:1, a:k}, '*'); }
-      setTimeout(() => { setMode(''); say(k === 'water' ? '橋上站著一個穿紅嫁衣的人，一直看著路口。<br>底下的水面也拍到了，裡面好像有東西。' : '拍到了。<br>照片裡的鏡子，照到的不是這個房間。'); }, 900);
-    }
-  }
+  if (R.f.bank && !R.f.dawn && WALLS[cur].id === 'bridge' && (R.f.rung || inShot())) { if (!R.f.rung) document.body.classList.add('caught'); setTimeout(() => { $('camx').click(); document.body.classList.remove('caught'); if (R.f.rung) return; say('我明明是對著她拍的。<br>照片裡，怎麼是白天？'); if (!R.f.seen) { flag('seen'); tell('seen', 2600); } }, 900); }
   const ls = $('lastshot'); ls.style.backgroundImage = `url(img/room/${pic(WALLS[cur])}.jpg)`; ls.classList.add('has');
 };
 // 開場：只給一句，不給說明
@@ -925,7 +1052,7 @@ function label(r, ph) {
   if (!f.phone) return '剛醒來'; if (!f.shot && !f.charged) return '床後面的紙'; if (!f.charged) return '找行動電源';
   if ((ph.stage || 0) < 3 && r.night < 2) return STG[ph.stage || 0];
   if (!f.box || !f.back || !f.news) return '房間裡的線索';
-  return !f.heard ? '語音留言' : !f.card ? '門邊的牆' : !f.yend ? '怡安' : !(f.broke || f.shard || f.key) ? '敲玻璃的聲音' : !f.key ? '裂開的鏡子' : !f.letters ? '書桌的抽屜' : !f.truth ? '泡過水的信' : !f.open ? '門外的人' : !f.bank ? '門開了' : f.done ? '結局' : f.dawn ? '天亮了' : f.gave ? '還沒來的車' : f.rung ? '橋上的人' : f.bell ? '少了車鈴的腳踏車' : '溪邊';
+  return !f.heard ? '語音留言' : !f.card ? '門邊的牆' : !f.yend ? '怡安' : !(f.broke || f.shard || f.key) ? '敲玻璃的聲音' : !f.key ? '裂開的鏡子' : !f.letters ? '書桌的抽屜' : !f.truth ? '泡過水的信' : !f.open ? '門外的人' : !f.bank ? '門開了' : f.done ? '結局' : f.punched ? '橋下的人' : f.dawn ? '天亮了' : f.gave ? '還沒來的車' : f.rung ? '橋上的人' : f.seen || f.bell ? '少了車鈴的腳踏車' : '溪邊';
 }
 const hasSave = () => !!getJ(RK);
 let begun = false;
@@ -937,14 +1064,17 @@ function begin() {
     turn(-1); pan = 0; place(); setTimeout(() => say('梳妝台那邊，有人用指甲輕輕敲著玻璃。'), 700);
   }
   else if (JUMP === 'pillow') { goWall(wi('bed')); setTimeout(() => say('碎片拿在手上，邊緣很利。'), 700); }
+  else if (JUMP === 'slip') { goWall(wi('door')); setTimeout(() => say('門外有人小聲地問：<br>「他那天晚上，為什麼沒有來？」'), 700); }
   else if (JUMP === 'river') { goWall(wi('door')); setTimeout(() => say('門沒有鎖了。'), 700); }
-  else if (JUMP === 'clock') { goWall(wi('desk')); }
+  else if (JUMP === 'dawn') goWall(wi('bridge')); // 試玩：已經天亮，站在橋邊
+  else if (JUMP === 'clock') { goWall(wi('bridge')); setTimeout(() => say('「車一直沒來。」<br>「這裡一直都是四點四十四分。」'), 700); }
   else if (R.f.bank && R.f.at) { goWall(wi(R.f.at)); setTimeout(() => say('我還在溪邊。'), 700); }
   else setTimeout(() => say('我還在這個房間裡。'), 700);
-  if (R.f.punched && !R.f.done) finale();
   startNight(); inv();
 }
-function fresh() { try { localStorage.removeItem(RK); localStorage.removeItem(PK); sessionStorage.clear(); sessionStorage.setItem('pp-go', '1'); } catch(e) {} location.reload(); }
+// 先播片頭再重整：剛按過按鈕，聲音才放得出來
+function fresh() { Paper.play('intro', restart, cueSnd); }
+function restart() { try { localStorage.removeItem(RK); localStorage.removeItem(PK); sessionStorage.clear(); sessionStorage.setItem('pp-go', '1'); } catch(e) {} location.reload(); }
 function load(i) {
   const sl = slots()[i]; if (!sl) return;
   localStorage.setItem(RK, JSON.stringify(sl.room)); localStorage.setItem(PK, JSON.stringify(sl.phone));
@@ -980,9 +1110,10 @@ function confirmNew(back) {
   m.querySelector('[data-m=yes]').onclick = fresh; m.querySelector('[data-m=back]').onclick = back;
 }
 function titleScreen() {
+  Paper.load().catch(() => {}); // 先載好，按下去就能播
   const t = $('title'); t.className = 'on';
   const anySlot = slots().some(Boolean);
-  t.innerHTML = `<div class="tt"><h1>撿到的手機</h1><p>醒來的時候，枕頭旁邊有一支不是你的手機。</p></div><div class="tb">
+  t.innerHTML = `<div class="tt"><h1>紅花</h1><p>醒來的時候，枕頭旁邊有一支不是你的手機。</p></div><div class="tb">
     ${hasSave() ? `<button data-t="go">繼續遊戲<small>${label(R, getJ(PK))}</small></button>` : ''}
     <button data-t="new">新遊戲</button>${anySlot ? '<button data-t="load">讀取進度</button>' : ''}</div>`;
   t.querySelectorAll('[data-t]').forEach(b => b.onclick = () => {
@@ -992,7 +1123,11 @@ function titleScreen() {
   });
 }
 $('mbtn').onclick = menuMain;
-if (sessionStorage.getItem('pp-go')) begin(); else titleScreen();
+// 只看片頭片尾：room.html?intro，點一下播，不動存檔
+if (/[?&]intro\b/.test(location.search)) {
+  const o = $('nt'); o.style.zIndex = 55; o.className = 'on'; o.innerHTML = '<div class="che"><h2>紅花</h2><button class="ovx" id="pv">播放片頭</button><button class="ovx" id="pv3">播放姊姊那段</button><button class="ovx" id="pv4">塞信</button><button class="ovx" id="pv6">時鐘</button><button class="ovx" id="pv7">撿手機</button><button class="ovx" id="pv8">收回訊息</button><button class="ovx" id="pv9">橋下醒來</button><button class="ovx" id="pv2">播放片尾</button></div>'; Paper.load().catch(() => {}); Paper.load('outro').catch(() => {});
+  $('pv').onclick = () => Paper.play('intro', null, cueSnd); $('pv3').onclick = () => Paper.play('sister', null, cueSnd); [['slip', 4], ['dawn', 6], ['found', 7], ['recall', 8], ['wake', 9]].forEach(([k, i]) => $('pv' + i).onclick = () => Paper.play(k, null, cueSnd)); $('pv2').onclick = () => Paper.play('outro', null, cueSnd);
+} else if (sessionStorage.getItem('pp-go')) begin(); else titleScreen();
 })();
 </script>
 </body>

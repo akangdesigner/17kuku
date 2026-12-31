@@ -1,4 +1,4 @@
-/* 撿到的手機 — 第一段（第 1–3 關）
+/* 紅花（原名：撿到的手機）— 第一段（第 1–3 關）
    stage 0：還沒解鎖過
    stage 1：已解鎖，找她最後去了哪（第 2 關）
    stage 2：找到清溪宮，解籤詩密碼（第 3 關）
@@ -45,7 +45,7 @@ unk:'<span>?</span>'
 };
 
 /* ---------- 照片 ---------- */
-const RULES = `<ol><li>桌上的<span class="r">紅花</span>，是給要走的人的。</li><li>手上拿<span class="r">紅花</span>的人，說的話都是假的。</li><li>照片裡<span class="r">沒有影子</span>的人，不要回他訊息。</li><li>凌晨 <span class="r">4:44</span> 的語音留言，要倒著聽。</li><li>半夜有人<span class="r">叫你</span>，不要應。</li><li>籤詩要擲到<span class="r">聖筊</span>，才算數。</li><li>路邊的<span class="r">紅包</span>，不要撿。</li><li>出嫁前一晚，新床上要有人<span class="r">陪新娘睡</span>。</li></ol>`;
+const RULES = `<ol><li>桌上的<span class="r">紅花</span>是給要走的人的。</li><li>不要<span class="r">騙新娘</span>。</li><li>照片裡<span class="r">沒有影子</span>的人，不要回他訊息。</li><li>凌晨 <span class="r">4:44</span> 的語音留言要倒著聽。</li><li>半夜有人<span class="r">叫你</span>，不要應。</li><li>籤詩要擲到<span class="r">聖筊</span>才算數。</li><li>不要撿路邊的<span class="r">紅包</span>。</li></ol>`;
 
 function scene(kind, fig) {
   const sky = {cat:'#2a2430', market:'#1d1626', school:'#3d5a78', temple:'#120a0c', dorm:'#1b1e2e', street:'#16141c'}[kind] || '#111';
@@ -73,21 +73,19 @@ function scene(kind, fig) {
 const PHOTOS = [
   {id:'rules', paper:1, d:'11月18日 週三 23:47', loc:'未知地點', dev:'語晴的手機・相機'},
   {id:'cat', k:'cat', d:'11月16日 週一 21:03', loc:'宿舍', dev:'小饅頭'},
-  {id:'ama', k:'home', d:'10月4日 週日 19:12', loc:'溪洲・阿嬤家', dev:'阿嬤秀琴 80 歲生日快樂 🎂'},
+  {id:'ama', k:'home', d:'10月4日 週日 19:12', loc:'溪洲・阿嬤家', dev:'阿嬤秀琴 80 歲生日快樂 🎂 阿凱拍的'},
   {id:'sch', k:'school', d:'12月11日 週五 13:10', loc:'學校・文學院', dev:''},
   {id:'mk1', k:'market', d:'12月10日 週四 20:31', loc:'東門夜市', dev:''},
   {id:'mk2', k:'market', d:'12月12日 週六 21:44', loc:'東門夜市', dev:''},
   {id:'tmp', k:'temple', d:'12月12日 週六 23:58', loc:'清溪宮', dev:'夜間模式・3 秒'}
 ];
 const RULESHOT = {id:'rules', paper:1, d:'今天 04:44', loc:'', dev:'剛剛拍的'};
-const WETSHOT = {id:'wet', src:'img/letter_wet.svg', clear:'img/letter_clear.svg', d:'今天 04:44', loc:'', dev:'剛剛拍的'};
-// 第二章拍到的照片：水面要上下翻轉才看得懂
+// 第二章拍到的照片
 const RSHOT = {
-  water: {id:'shot_water', flip:1, d:'今天 04:44', loc:'', dev:'剛剛拍的'},
-  glassp: {id:'shot_mirror', d:'今天 04:44', loc:'', dev:'剛剛拍的'},
-  fin: {id:'end', d:'今天 04:45', loc:'', dev:''}
+  yu: {id:'shot_yu', d:'今天 04:44', loc:'石橋', dev:'夜間模式・3 秒'},
+  seen: {id:'shot_sweet', d:'1968年 秋天', loc:'石橋', dev:'剛剛拍的', live:'shot_sweet2'}
 };
-if (IN_ROOM) { PHOTOS.shift(); try { if ((JSON.parse(localStorage.getItem('picked-room-v1') || '{}').f || {}).shot) PHOTOS.push(RULESHOT); if ((JSON.parse(localStorage.getItem('picked-room-v1') || '{}').f || {}).wet) PHOTOS.push(WETSHOT); const rf = JSON.parse(localStorage.getItem('picked-room-v1') || '{}').f || {}; if (rf.water) PHOTOS.push(RSHOT.water); if (rf.glassp) PHOTOS.push(RSHOT.glassp); if (S.read.fin) PHOTOS.push(RSHOT.fin); } catch(e) {} } // 密室：規則紙要自己拍才進相簿
+if (IN_ROOM) { PHOTOS.shift(); try { if ((JSON.parse(localStorage.getItem('picked-room-v1') || '{}').f || {}).shot) PHOTOS.push(RULESHOT); const rf = JSON.parse(localStorage.getItem('picked-room-v1') || '{}').f || {}; if (rf.bank) PHOTOS.push(RSHOT.yu); if (rf.seen) PHOTOS.push(RSHOT.seen); } catch(e) {} } // 密室：規則紙要自己拍才進相簿
 const HIDDEN = [
   {id:'h1', k:'street', fig:0, d:'11月19日 週四 22:10', loc:'溪洲路'},
   {id:'h2', k:'dorm', fig:1, d:'11月20日 週五 23:02', loc:'宿舍'},
@@ -98,7 +96,7 @@ const HIDDEN = [
   {id:'h7', k:'street', fig:6, d:'昨天 23:51', loc:'溪洲路・溪邊'}
 ];
 const pic = (id, cls) => `<img class="${cls}" src="img/${id}.jpg" alt="" draggable="false">`;
-const thumb = p => p.clear ? `<img class="tim" src="${p.src}" alt="" draggable="false">` : p.paper ? `<div class="thumbp">${RULES}</div>` : pic(p.id, 'tim');
+const thumb = p => p.paper ? `<div class="thumbp">${RULES}</div>` : pic(p.id, 'tim');
 
 /* ---------- 聊聊（聊天 App）與簡訊 ---------- */
 // 訊息格式：[邊, 內容, 時間, 發話人(群組用)]；邊＝l 左、r 右、st 貼圖(左)、rst 貼圖(右)、ts 日期
@@ -114,16 +112,19 @@ const CHATS = [
     ['ts','12/13（日）'],['l','她從昨天就沒讀訊息','11:02','阿凱'],['l','有人聯絡得到她嗎','11:05','小芸']],
     reply:['？？？','語晴你終於出現了']},
   {id:'kai', n:'阿凱', av:AV.kai, c:'#4a6b8a', msgs:[
-    ['ts','12/11（五）'],['r','明天幫我點名','17:20'],['l','好啦 又要去哪','17:22'],['r','有點事','17:25'],['l','你最近怪怪的','17:26'],['l','上次說有人跟著你是真的假的','17:26'],['r','不要再問了','17:40'],
+    ['ts','10/5（一）'],['l','昨天在你家玩得很開心😂','12:10'],['l','阿嬤一直夾菜給我 我吃到快吐','12:10'],['r','她很喜歡你啊','12:14'],['l','可是你小姑姑叫我以後不要再去了欸','12:15'],['l','我是不是說錯什麼','12:15'],['r','沒有啦 她就那樣','12:21'],
+    ['ts','12/11（五）'],['r','明天電影先不看了','17:20'],['l','蛤 票都買了欸','17:22'],['l','你最近怪怪的','17:22'],['l','上次說有人跟著你是真的假的','17:23'],['r','如果我們先分手一陣子 你會生氣嗎','17:40'],['l','你在說什麼啦','17:40'],['r','沒事 當我沒說','17:52'],
     ['ts','12/12（六）'],['l','欸 你還好嗎','23:10'],['ts','12/13（日）'],['l','你傳的那張照片是哪裡','00:06'],['l','回一下啦','00:31']],
     reply:['……你不是語晴對吧','你是誰']},
   {id:'yun', n:'小芸', av:AV.yun, c:'#c98a9a', msgs:[
+    ['ts','12/11（五）'],['r','又來了','00:31'],['r','叮叮　叮　叮叮叮','00:31'],['r','很像腳踏車的鈴','00:32'],['l','半夜誰在騎車啦','00:40'],['l','早點睡','00:40'],
     ['ts','12/13（日）'],['l','語晴你到底在哪？？','14:20'],['l','我剛剛好像在學校後門看到你','14:21'],['l','你幹嘛不理我','14:30'],['st','😢','14:30']],
     reply:['你回我了！你在哪？','……你不是她']},
   {id:'cls', n:'中文系 113級 🎓', group:186, muted:1, av:AV.cls, c:'#c9a227', msgs:[
     ['ts','今天'],['l','有人知道期末考範圍嗎','16:48','陳品妤'],['l','@All 週五的課改線上，連結晚點貼記事本','16:52','班代 柏翰']]},
   {id:'keep', n:'Keep筆記', self:1, unread:0, av:'KEEPAV', c:'#06c755', msgs:[
     ['ts','12/10（四）'],['r','前言：本研究以問卷調查大學生的夜間通勤習慣…（草稿）','21:20'],
+    ['ts','12/11（五）'],['r','又來了','00:29'],['r','叮叮　叮　叮叮叮','00:29'],['r','每天晚上都一樣','00:30'],
     ['ts','12/14（一）'],['r','12/19 宿舍消毒 東西收好','10:05']]},
   {id:'oa_dorm', n:'溪洲大學 學生宿舍', official:1, unread:0, av:AV.dorm, c:'#2d5a46', msgs:[
     ['ts','12/14（一）'],['l','【宿舍公告】12/19（六）上午 9:00–12:00 全棟消毒，請同學將私人物品收妥，門窗保持關閉。','10:00']]},
@@ -131,14 +132,13 @@ const CHATS = [
     ['ts','12/1（二）'],['l','12 月限定！免費貼圖已上架，期限內下載就送。','12:00']]}
 ];
 const SMS = [
-  {id:'unk', n:'+886 9••• ••• 444', av:AV.unk, c:'#2a2a2e', msgs:[['ts','今天'],['l','真的真的很對不起……','04:44'],['l','我不是故意的……','04:45'],['l','我會盡量幫你的。','04:46']], reply:['不要怪我……','你遇到麻煩的話，就跟我說。我會幫你的。']},
+  {id:'unk', n:'+886 9••• ••• 444', av:AV.unk, c:'#2a2a2e', msgs:[['ts','今天'],['l','真的真的很對不起……','04:44'],['l','我不是故意的……','04:45']]},
   {id:'pkg', n:'店到店取件', av:'<span>📦</span>', c:'#ee4d2d', official:1, msgs:[['ts','12/13（日）'],['l','【店到店】您的包裹已送達 宿舍旁門市，請於 12/20 前取件，取件驗證碼 7724。','09:12']]},
   {id:'tel', n:'電信公司', av:'<span>📶</span>', c:'#0b5ea8', official:1, msgs:[['ts','12/05（六）'],['l','【電信】您 11 月帳單金額 $499，繳費期限 12/20。','10:00']]},
   {id:'otp', n:'網路銀行', av:'<span>🏦</span>', c:'#555', official:1, msgs:[['ts','12/12（六）'],['l','【網銀】您的驗證碼為 482913，請勿告知他人。','22:47']]}
 ];
 const LIVE = [ // 解鎖後陸續進來的訊息
-  {t:25, src:'chat', th:'yun', m:'語晴？？你開機了嗎', when:s=>s>=1},
-  {t:70, src:'sms', th:'unk', m:IN_ROOM ? '床後面牆上那張紙，你看過了嗎' : '相簿第一張，你看過了嗎', when:s=>s>=1}
+  {t:25, src:'chat', th:'yun', m:'語晴？？你開機了嗎', when:s=>s>=1}
 ];
 CHATS.push({id:'yian', n:'怡安', av:'<img class="avi" src="img/av_g4.jpg" alt="">', c:'#6b7a8a', ghost:1, msgs:[]});
 const listOf = src => (src === 'sms' ? SMS : CHATS).filter(t => !t.ghost || t.msgs.length);
@@ -157,19 +157,128 @@ const PLACES = {
 };
 
 /* ---------- 求籤 ---------- */
-const HINTS = {
-  1:[
-    {q:'她最後的位置，地圖上查得到嗎？', r:'笑筊', a:'地圖只記到 12/12 22:10，之後她把定位關掉了。'},
-    {q:'她關掉定位之後，還有拍照嗎？', r:'聖筊', a:'有。相簿裡有一張比 22:10 更晚的照片。'},
-    {q:'照片看得出是在哪裡拍的嗎？', r:'聖筊', a:'打開照片，點下面的 ⓘ 看拍攝資訊。'},
-    {q:'知道地點之後，要做什麼？', r:'聖筊', a:'到地圖搜尋那個地點。'}
-  ],
-  2:[
-    {q:'隱藏資料夾的密碼，跟籤詩有關嗎？', r:'聖筊', a:'有關。去「我的籤」看她求到的那首。'},
-    {q:'要先讀懂籤詩的意思嗎？', r:'笑筊', a:'不用懂意思，數一數字面就好。'},
-    {q:'答案藏在每一句的開頭嗎？', r:'聖筊', a:'每一句開頭都是一個數字，照順序連起來。'}
-  ],
-  3:[{q:'她為什麼要把照片藏起來？', r:'陰筊', a:'神明不答。'}]
+// 卡關提示都在這裡問（12/30 從陌生號碼搬過來）。每一題都從籤詩裡的一句問起，前面只解意思、最後一題才講要做什麼（康寶：不要像客服回答操作問題）。一次只露一題，擲過才出現下一題；key 對應 hintKey()
+const Y = '聖筊', L = '笑筊', N = '陰筊';
+const ASK = {
+  s1: [
+    ['「廟前燈火」，她那天晚上去了廟裡嗎？', Y, '她去過一間廟。'],
+    ['「留影」說的是照片嗎？', Y, '去看她那天晚上拍的最後一張。'],
+    ['看照片就知道是哪間廟嗎？', Y, '照片點開按 ⓘ，上面有廟名，再去地圖找。']],
+  s2: [
+    ['「四句籤詩」，說的是我手上這張嗎？', N, '是她那天晚上求到的那張。'],
+    ['「句頭一字」，要看每一句的第一個字嗎？', Y, '四句的第一個字，都是數字。'],
+    ['「順著排來」，排起來就是密碼嗎？', Y, '她的籤在「紀錄」裡，四個數字照順序，打開隱藏相簿。']],
+  s3: [
+    ['「藏起影中還有人」，她藏起來的照片裡有別人嗎？', Y, '最後一張，要看仔細。'],
+    ['「莫言此客不相識」，那個人我認識嗎？', Y, '昨天 23:51，你也在那條路上。'],
+    ['「細看衣裳」，要看他穿什麼嗎？', Y, '打開隱藏相簿最後一張，看那個人的背影。']],
+  box: [
+    ['「阿嬤年年記一天」，木盒的密碼是日期嗎？', Y, '四個數字，就是那一天。'],
+    ['「多盛白飯」，那碗飯是給她阿妹的嗎？', Y, '每年到了那一天，她都會多煮一碗。'],
+    ['「孫女」有把那一天寫下來嗎？', Y, '語晴寫在備忘錄，〈阿嬤說的話〉那一篇。']],
+  back: [
+    ['「正面看完未是真」，那張老照片我漏看了什麼嗎？', Y, '你只看了一面。'],
+    ['「言在後」，是照片背面有寫字嗎？', Y, '把照片拿出來，翻過來看。']],
+  news: [
+    ['「舊紙」說的是報紙嗎？', Y, '很多年前的報紙，還貼在這個房間裡。'],
+    ['「鏡邊有字」，就貼在鏡子旁邊嗎？', Y, '有鏡子的那面牆，去看窗戶。']],
+  vm: [
+    ['「一聲留在耳機旁」，是有人留言給我嗎？', Y, '打開手機的「電話」，看語音信箱。'],
+    ['「順聽不解」，照平常那樣聽就聽得懂嗎？', N, '聽不懂，那句話是反過來的。']],
+  brick: [
+    ['「倒讀留言」，那句話要從最後一個字念回來嗎？', Y, '「我在門右邊的牆角。」'],
+    ['「一塊鬆磚」，牆角的磚頭拿得下來嗎？', Y, '門右邊的牆角，最下面那塊。']],
+  yian: [
+    ['「門外呼名不是人」，說的是怡安嗎？', Y, '她不是人。'],
+    ['「一聲應了門難閉」，我可以回她嗎？', N, '不要回訊息，也不要出聲，等她走。']],
+  mcam: [
+    ['「不在窗」，敲玻璃的聲音是從鏡子來的嗎？', Y, '梳妝台那面鏡子。'],
+    ['「肉眼看來空一片」，我這樣看得到她嗎？', N, '用眼睛看，什麼都沒有。'],
+    ['「手中一照」，是用手機拍嗎？', Y, '站在鏡子前面，打開相機拍一張。']],
+  crack: [
+    ['「鏡難圓」，是鏡子破了嗎？', Y, '去梳妝台看，有一塊掉下來了。'],
+    ['「莫嫌破物」，碎片要留著嗎？', Y, '撿起來，它很利，等一下會用到。']],
+  pillow: [
+    ['「不容摸」，是阿嬤不准語晴碰的那個枕頭嗎？', Y, '就是床上那個。'],
+    ['「線縫之中藏一物」，枕頭裡面有東西嗎？', Y, '縫得很密，用手扯不開。'],
+    ['「鋒芒劃過」，是用鏡子的碎片割嗎？', Y, '拿著碎片，點床上的枕頭。']],
+  drawer: [
+    ['「小匙難開大門閂」，這把鑰匙開得了門嗎？', N, '太小了，不是開門的。'],
+    ['「燈下案」，說的是那張書桌嗎？', Y, '拿著鑰匙，點書桌的抽屜。']],
+  wet: [
+    ['「水浸多年」，泡過水的信還看得到字嗎？', Y, '照到光，就看得到。'],
+    ['「案頭」，是要放到書桌上嗎？', Y, '拿著那封泡過水的信，點書桌的桌面。']],
+  slip: [
+    ['「一真一假」，有一封信是假的嗎？', Y, '兩封說的不一樣，只能信一封。'],
+    ['「那夜何人曾出戶」，正雄那天晚上有出門嗎？', Y, '窗戶上的舊報紙有寫。'],
+    ['那泡過水的那封才是真的嗎？', Y, '拿著那封信，點門，從門縫底下塞出去給她。']],
+  out: [
+    ['「鎖開門啟」，門已經開了嗎？', Y, '去開門，走出去。']],
+  rsee: [
+    ['「橋上無人似有人」，橋上真的有人嗎？', Y, '她一直都在那裡。'],
+    ['「凡胎肉眼難相見」，我這樣看得到她嗎？', N, '你的眼睛看不到，手機看得到。'],
+    ['「鏡裡」，是說手機的鏡頭嗎？', Y, '走到石橋，打開相機拍。']],
+  rbike: [
+    ['「鐵馬」，是照片裡那台腳踏車嗎？', Y, '那是正雄的車。'],
+    ['「老屋門前」，車還停在老房子門口嗎？', Y, '還在，走回老房子門口看。']],
+  rfind: [
+    ['「少一鈴」，是車鈴掉了嗎？', Y, '那天晚上，掉在這條路上。'],
+    ['「唯有孤燈照得明」，掉在有燈的地方嗎？', Y, '路口站牌旁邊的地上。']],
+  bell: [
+    ['「當歸舊主」，車鈴要還給正雄的車嗎？', Y, '拿著車鈴，點那台腳踏車。']],
+  ring: [
+    ['「亂按千回她不聽」，是我按錯了嗎？', Y, '要照正雄當年的按法。'],
+    ['「同窗」說的是小芸嗎？', Y, '她跟你說過「叮叮　叮　叮叮叮」，照著按。']],
+  talk: [
+    ['「紅衣已轉身」，她聽到鈴聲了嗎？', Y, '她在石橋上等你過去。'],
+    ['「莫假舊時人」，我可以說我是正雄嗎？', N, '不行，要跟她說你是他的孫子。']],
+  tix: [
+    ['「車後行囊」，腳踏車後面那包是正雄的嗎？', Y, '他本來要帶去找她的。'],
+    ['「借取鋒芒」，是用鏡子的碎片割繩子嗎？', Y, '拿著碎片，點那台腳踏車。']],
+  give: [
+    ['「夜夜立寒更」，她還在橋上等嗎？', Y, '她還在等那班車。'],
+    ['「兩張舊票」，車票要拿給她嗎？', Y, '拿著車票，去石橋上給她。']],
+  clock: [
+    ['「四更四刻」，說的是手機上的 4:44 嗎？', Y, '時間一直停在這裡，可是車是 4:45 的。'],
+    ['「時刻行一步」，我可以自己把時間往前調嗎？', Y, '手機的「設定」，「日期與時間」。先關掉自動設定，再調到 4:45。']],
+  dawn: [
+    ['「車聲遠去不回頭」，她走了嗎？', Y, '她搭上那班車了。'],
+    ['「石橋尚有當年物」，橋上有留東西嗎？', Y, '去石橋，看欄杆上面。']],
+  yu: [
+    ['「猶有一息輕」，橋下那個人還活著嗎？', Y, '去橋下叫她。']],
+  wip: [
+    ['「時候未來」，我現在只能等嗎？', Y, '再等一下，會有動靜。']]
+};
+// 每一關一支籤（只有詩），白話在「解籤」那頁用 ASK 慢慢問。你的籤跟語晴那張用同一種籤紙（康寶要一樣的樣式），但沒有第幾籤；語晴的第十二籤放在「紀錄」
+const POEM = {
+  s1: ['夜半行人過水涯', '廟前燈火照歸家', '欲知此去何方路', '且看留影在誰家'],
+  s2: ['四句籤詩四道門', '句頭一字是原根', '不須細解其中意', '順著排來自有痕'],
+  s3: ['藏起影中還有人', '背燈獨立在溪濱', '莫言此客不相識', '細看衣裳是己身'],
+  box: ['阿嬤年年記一天', '多盛白飯在廳前', '欲開木盒尋何日', '孫女曾將筆記傳'],
+  back: ['盒中舊照已蒙塵', '正面看完未是真', '人影不言言在後', '翻來才見寫書人'],
+  news: ['窗上糊來舊紙黃', '多年舊事未曾藏', '鏡邊有字無人讀', '湊近燈前看幾行'],
+  vm: ['鈴響無人語半藏', '一聲留在耳機旁', '順聽不解其中意', '倒轉頭來話自長'],
+  brick: ['倒讀留言字字明', '門邊牆角有餘聲', '右手低頭尋一處', '一塊鬆磚叩便驚'],
+  yian: ['門外呼名不是人', '好言好語假相親', '一聲應了門難閉', '閉口天光自脫身'],
+  mcam: ['夜半輕敲不在窗', '鏡中有客立成雙', '肉眼看來空一片', '手中一照現紅妝'],
+  crack: ['一聲脆響鏡難圓', '碎片落在妝台邊', '莫嫌破物無用處', '留得鋒芒在眼前'],
+  pillow: ['床頭有枕不容摸', '阿嬤年年說莫挪', '線縫之中藏一物', '鋒芒劃過便知多'],
+  drawer: ['小匙難開大門閂', '莫向門前試幾番', '夜夜伏書燈下案', '其中一格鎖猶寒'],
+  wet: ['紙上淚痕字已沉', '水浸多年不可尋', '案頭自有光明處', '攤開一照見初心'],
+  slip: ['兩紙書來兩樣情', '一真一假不分明', '那夜何人曾出戶', '窗前舊紙有公評'],
+  out: ['一室關人到此休', '鎖開門啟莫回頭', '溪邊有路無燈火', '且順溪聲往下流'],
+  rsee: ['橋上無人似有人', '風來不見裙邊塵', '凡胎肉眼難相見', '鏡裡分明一女身'],
+  rbike: ['影中成對笑顏開', '身旁鐵馬載春來', '人去多年車尚在', '老屋門前長綠苔'],
+  rfind: ['鐵馬無聲少一鈴', '當年落地未曾停', '長街盡是昏昏處', '唯有孤燈照得明'],
+  bell: ['鈴已尋回莫久留', '當歸舊主舊龍頭', '物還原處方能響', '響過溪橋水自流'],
+  ring: ['亂按千回她不聽', '當年暗號有人銘', '同窗曾說深宵響', '數著叮叮到天明'],
+  talk: ['橋上紅衣已轉身', '千言莫假舊時人', '你非當日赴約客', '照實開口最為真'],
+  tix: ['車後行囊綁得牢', '當年心事未曾拋', '繩頭老結難開解', '借取鋒芒割一刀'],
+  give: ['橋頭夜夜立寒更', '車未來時燈自明', '莫問伊人何不去', '兩張舊票未同行'],
+  clock: ['票在手中車未來', '四更四刻鎖樓台', '若教時刻行一步', '天光一路向東開'],
+  dawn: ['一夜風停雨亦收', '車聲遠去不回頭', '石橋尚有當年物', '趁早前行莫久留'],
+  yu: ['橋下人眠夢未醒', '手寒猶有一息輕', '紅花放下曾回首', '喚她一句便天明'],
+  wip: ['時候未來莫強求', '船到橋邊自有舟', '今夜且將門戶閉', '一燈相伴莫行遊']
 };
 const QIAN = {no:'第十二籤', d:'12月12日 23:52・清溪宮', lines:['一盞孤燈照水濱','七夜紅花莫近身','三更有聲休應答','九泉舊約待歸人'], note:'解曰：路邊紅物，莫收莫拾。夜半喚名，不可應聲。舊約未了，七夜為期。'};
 
@@ -213,10 +322,14 @@ function go(id) {
 }
 $('bar').style.display = 'none';
 $('bar').onclick = () => { if (cur !== 'home') { renderHome(); go('home'); } };
+document.addEventListener('click', e => { if (e.target.closest('[data-home]')) $('bar').onclick(); }); // App 第一層左上角的返回鍵
 
 /* ---------- 時間、電量 ---------- */
+const roomR = () => { try { return JSON.parse(localStorage.getItem('picked-room-v1') || '{}'); } catch(e) { return {}; } };
+// 到了溪邊，手機的時間一直停在 4:44，天亮才走
+const nowHM = () => { const f = IN_ROOM && roomR().f || {}, d = new Date(); return f.bank && !f.done ? (f.dawn || f.gave && S.read.t45 ? '04:45' : '04:44') : pad2(d.getHours()) + ':' + pad2(d.getMinutes()); };
 function tick() {
-  const d = new Date(), t = pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  const d = new Date(), t = nowHM();
   $('clk').textContent = t; $('ltm').textContent = t;
   $('ldt').textContent = (d.getMonth()+1) + '月' + d.getDate() + '日 星期' + '日一二三四五六'[d.getDay()];
 }
@@ -224,7 +337,6 @@ tick(); setInterval(tick, 5000);
 let bat = 23;
 function drawBat() { $('pct').textContent = bat + '%'; $('bfill').style.width = bat + '%'; if (bat <= 10) { $('bfill').style.background = '#ff3b30'; $('dim').style.opacity = .22; } }
 // 密室：一開始沒電；接上行動電源後從 8% 邊帶著走邊充
-const roomR = () => { try { return JSON.parse(localStorage.getItem('picked-room-v1') || '{}'); } catch(e) { return {}; } };
 const powered = IN_ROOM && !!(roomR().f || {}).charged;
 let charging = powered;
 if (IN_ROOM) bat = powered ? (S.bat || 8) : 1;
@@ -260,6 +372,10 @@ $('lock').addEventListener('pointerup', e => { if (sy !== null && sy - e.clientY
 $('lock').addEventListener('click', e => { if (e.target.closest('.swipe')) go('pin'); });
 
 let code = '', wrong = 0;
+// 鎖定畫面還進不去求籤，提示放在密碼底下：錯 2 次或停 45 秒給一半，錯 4 次或停 2 分鐘講清楚
+function pinTip() { const s = S.pinT || 0, k = wrong >= 4 || s >= 120 ? 2 : wrong >= 2 || s >= 45 ? 1 : 0; $('lockhint').textContent = S.stage ? '' : ['', '密碼提示：小饅頭', '密碼提示：小饅頭的生日，月日四碼'][k]; }
+setInterval(() => { if (document.hidden || S.stage || cur !== 'pin' || $('dead')) return; S.pinT = (S.pinT || 0) + 5; save(); pinTip(); }, 5000);
+pinTip();
 const KEYS = ['1','2','3','4','5','6','7','8','9','','0','⌫'];
 $('pad').innerHTML = KEYS.map(k => k ? `<button type="button" class="${k==='⌫'?'x':''}" data-k="${k}">${k==='⌫'?'取消':k}</button>` : '<span></span>').join('');
 const drawDots = () => { [...$('dots').children].forEach((d,i) => d.classList.toggle('on', i < code.length)); const x = $('pad').querySelector('.x'); if (x) x.textContent = code.length ? '刪除' : '取消'; };
@@ -270,7 +386,7 @@ $('pad').onclick = e => {
   code += k; drawDots();
   if (code.length === 4) setTimeout(() => {
     if (code === '0312') { if (S.stage < 1) { S.stage = 1; save(); } unlocked(); }
-    else { wrong++; $('dots').classList.add('shake'); setTimeout(() => $('dots').classList.remove('shake'), 400);
+    else { wrong++; $('dots').classList.add('shake'); setTimeout(() => $('dots').classList.remove('shake'), 400); pinTip();
     }
     code = ''; drawDots();
   }, 160);
@@ -283,7 +399,7 @@ function startLive() {
   LIVE.filter(x => !x.key).forEach(x => setTimeout(() => pushLive(x), x.t * 1000));
 }
 function pushLive(x) {
-  if (!x.when(S.stage)) return;
+  if (!x.when(S.stage) || IN_ROOM && (roomR().f || {}).bank) return; // 到溪邊之後不再插播，免得蓋掉線索
   const id = 'live:' + x.m; if (S.read[id]) return;
   const th = listOf(x.src).find(t => t.id === x.th);
   if (th.msgs.some(m => m[5]) || S.sent[x.src + ':' + x.th]) return; // 玩家已經跟他聊過，就不再推「你開機了嗎」這種訊息
@@ -388,38 +504,32 @@ function viewer(list, i) {
   drawView();
 }
 function step(d) { const n = pidx + d; if (n < 0 || n >= plist.length) return; pidx = n; drawView(); }
+// 原況照片：打開會動一下、有聲音，點一下重播。合照那張是他按車鈴（只響一次，暗號的節奏留給 Keep筆記）
+function livePhoto(p) {
+  const box = $('stage').firstChild; box.classList.add('live');
+  box.innerHTML = `<div class="lvin">${pic(p.id,'sim')}<img class="lv2" src="img/${p.live}.jpg" alt=""></div><span class="lvb">◉ 原況</span>`;
+  let busy = 0;
+  const play = () => {
+    if (busy || !box.isConnected) return; busy = 1; box.classList.add('go');
+    setTimeout(() => { if (box.isConnected) toRoom({a:'ding'}); }, 900);
+    setTimeout(() => { box.classList.remove('go'); setTimeout(() => { busy = 0; }, 500); }, 3000);
+  };
+  $('stage').onclick = play; const im = box.querySelector('.lv2'), t = () => setTimeout(play, 700);
+  im.complete ? t() : im.onload = t;
+}
 function drawView() {
   const p = plist[pidx];
   const oldE = $('vedit'); if (oldE) oldE.remove();
-  $('stage').innerHTML = p.clear ? `<div class="wetp"><img src="${p.src}" alt="" draggable="false"><img id="wclr" src="${p.clear}" alt="" draggable="false"></div>` : p.paper ? `<div class="paper">${RULES}</div>` : `<div style="width:100%;aspect-ratio:3/4">${pic(p.id,'sim')}</div>`;
+  $('stage').innerHTML = p.paper ? `<div class="paper">${RULES}</div>` : `<div style="width:100%;aspect-ratio:3/4">${pic(p.id,'sim')}</div>`;
   zoom = 1; tx = 0; ty = 0;
+  $('stage').onclick = null; if (p.live) livePhoto(p);
   $('vtitle').innerHTML = esc(p.d.split(' ')[0]) + '<br><small style="color:#888">' + esc(p.d.split(' ').slice(1).join(' ')) + '</small>';
   const pk = p.loc && Object.keys(PLACES).find(k => p.loc.includes(k));
   $('vinfo').innerHTML = `<b>${esc(p.d)}</b>${p.loc ? (pk ? `<button class="vloc" id="vloc">📍 ${esc(p.loc)}<small>在地圖中顯示 ›</small></button>` : `<span>📍 ${esc(p.loc)}</span>`) : ''}${p.dev?`<span>${esc(p.dev)}</span>`:''}`;
   if (pk) $('vloc').onclick = e => { e.stopPropagation(); open('map'); search(pk); };
-  if (p.clear) brightBar();
-  if (p.flip) flipBar();
-  if (p.id === 'end') setTimeout(() => { if (plist[pidx] === p && $('view')) toRoom({a:'endseen'}); }, 3500);
+  if (IN_ROOM && (p.id === 'shot_yu' || p.id === 'shot_sweet')) toRoom({a:'look', k: p.id});
   if (p.id === 'tmp') { S.read.sawTemple = 1; save(); }
   if (p.id === 'h7' && IN_ROOM) setTimeout(() => toRoom({a:'seenme'}), 2500);
-}
-// 泡水的信：把亮度拉高，暈開的字才浮出來
-function brightBar() {
-  const e = document.createElement('div'); e.id = 'vedit'; e.className = 'vedit';
-  e.innerHTML = `<span>亮度</span><input id="vbr" type="range" min="0" max="100" value="${S.read.wetv || 0}" aria-label="亮度">`;
-  $('stage').after(e);
-  const set = () => { const v = +$('vbr').value; $('wclr').style.opacity = Math.max(0, (v - 25) / 65); S.read.wetv = v;
-    if (v >= 85) toRoom({a:'truth'}); };
-  $('vbr').oninput = set; $('vbr').onchange = save; set();
-}
-// 水面的照片：上下翻轉
-function flipBar() {
-  const e = document.createElement('div'); e.id = 'vedit'; e.className = 'vedit';
-  e.innerHTML = '<button id="vfl" class="vfl">⇅ 上下翻轉</button>';
-  $('stage').after(e);
-  const im = $('stage').querySelector('.sim'); im.style.transition = 'transform .5s';
-  const set = () => { im.style.transform = S.read.wflip ? 'scaleY(-1)' : ''; if (S.read.wflip) toRoom({a:'flip'}); };
-  $('vfl').onclick = () => { S.read.wflip = S.read.wflip ? 0 : 1; save(); set(); }; set();
 }
 let zoom = 1, tx = 0, ty = 0;
 function bindZoom(el) {
@@ -477,7 +587,7 @@ function fmtWhen(d, hm) {
 }
 const tsOf = t => { let d = ''; t.msgs.forEach(m => { if (m[0] === 'ts') d = m[1]; }); return d; };
 const lastMsg = t => { const m = t.msgs.filter(m => m[0] !== 'ts').slice(-1)[0] || ['','','']; const d = tsOf(t);
-  const txt = m[0] === 'sys' ? m[1] : m[0].includes('st') ? (m[0][0] === 'r' ? '你傳送了貼圖' : '傳送了貼圖') : (t.group && m[3] && m[0][0] !== 'r' ? m[3] + '：' : '') + m[1];
+  const txt = m[0] === 'sys' ? m[1] : m[0] === 'lp' ? '傳送了照片' : m[0].includes('st') ? (m[0][0] === 'r' ? '你傳送了貼圖' : '傳送了貼圖') : (t.group && m[3] && m[0][0] !== 'r' ? m[3] + '：' : '') + m[1];
   return [txt, fmtWhen(d, m[2])]; };
 const sortKey = t => { const d = tsOf(t), m = (t.msgs.filter(m => m[0] !== 'ts').slice(-1)[0] || [])[2] || '00:00';
   if (d === '今天') return 2e7 + +m.replace(':', ''); const [mo, da] = d.split('（')[0].split('/').map(Number); return (mo * 100 + da) * 1e4 + +m.replace(':', ''); };
@@ -488,7 +598,7 @@ function renderList(src) {
   const el = $(src === 'sms' ? 'msgs' : 'chatapp'), list = listOf(src);
   if (src === 'sms') {
     const rows = list.slice().sort((a, b) => sortKey(b) - sortKey(a));
-    el.innerHTML = navI('<span class="lk">編輯</span>', `<span class="lk">${IS.compose}</span>`) + '<div class="hd">訊息</div>' + searchI() + `<div class="body ilist sms">${rows.map(t => { const lm = t.msgs.filter(m => m[0] !== 'ts').slice(-1)[0]; const un = t.unread !== 0 && !t.official; return `<button data-t="${t.id}"><i class="${un ? 'ud' : ''}"></i><span class="av">${t.official ? iniAv(t.n) : PERSON}</span><span class="t"><b>${esc(t.n)}</b><span class="sub">${esc(lm[1])}</span></span><span class="when">${whenI(tsOf(t), lm[2])}${IS.chev}</span></button>`; }).join('')}</div>`;
+    el.innerHTML = navI('<span class="lk">編輯</span>', `<span class="lk">${IS.compose}</span>`) + '<div class="hd">訊息</div>' + searchI() + `<div class="body ilist sms">${rows.map(t => { const lm = t.msgs.filter(m => m[0] !== 'ts').slice(-1)[0]; const un = t.unread !== 0 && !t.official; return `<button data-t="${t.id}"><i class="${un ? 'ud' : ''}"></i><span class="av">${t.official ? iniAv(t.n) : PERSON}</span><span class="t"><b>${esc(t.n)}</b><span class="sub">${esc(lm[0] === 'lp' ? '傳送了照片' : lm[1])}</span></span><span class="when">${whenI(tsOf(t), lm[2])}${IS.chev}</span></button>`; }).join('')}</div>`;
     el.querySelectorAll('[data-t]').forEach(b => b.onclick = () => openChat(src, b.dataset.t));
     return;
   }
@@ -547,7 +657,7 @@ function bubble(m, t, cont) {
   if (m[0] === 'ts') return `<div class="ts">${csrc === 'sms' ? '<b>簡訊</b><br>' + esc(m[1] === '今天' ? '今天' : whenI(m[1], '')) : esc(m[1])}</div>`;
   const right = m[0][0] === 'r', st = m[0].includes('st'), line = csrc === 'chat';
   const time = m[2] ? `<span class="mt"${m[5] ? ` data-mid="${m[5]}"` : ''}>${readTxt(m, t)}${esc(m[2])}</span>` : '';
-  const body = m[0] === 'lp' ? `<div class="mpic"><img src="img/${esc(m[1])}" alt="" draggable="false"></div>` : st ? `<div class="stk">${m[1]}</div>` : `<div class="m ${right ? 'r' : 'l'}${cont ? '' : ' tail'}">${esc(m[1])}</div>`;
+  const body = m[0] === 'lp' ? `<div class="mpic"><img src="img/${esc(m[1])}" alt="" draggable="false"></div>` : st ? `<div class="stk">${m[1]}</div>` : `<div class="m ${right ? 'r' : 'l'}${cont ? '' : ' tail'}">${m[6] ? `<div class="qt"><b>語晴</b>${esc(m[6])}</div>` : ''}${esc(m[1])}</div>`;
   if (right) return `<div class="row-r${cont ? ' cont' : ''}">${time}${body}</div>`;
   if (!line) return `<div class="row-l"><div class="row-b">${body}${time}</div></div>`;
   const XAV = {'陳品妤':{av:AV.pin,c:'#ccc'}, '班代 柏翰':{av:AV.bo,c:'#ccc'}};
@@ -604,9 +714,9 @@ const TALK = {
   mom: {her: ['晴晴！！','你跑去哪裡了 為什麼都不接電話','你現在在哪 媽媽去接你'],
         steps: [['……你講話怎麼這樣','你不是晴晴 你是誰？？','為什麼拿著我女兒的手機'], ['她 12/12 晚上最後一次打給我','說她在一間廟裡','後來就再也打不通了'], ['我要去派出所了','不要再傳了']],
         off1: ['你在說什麼？？','我女兒失蹤了'], off2: ['我要報警了','不要再傳了']},
-  kai: {her: ['靠 語晴你終於回了','你到底跑去哪 大家都在找你'],
+  kai: {her: ['你終於回了！！','你到底跑去哪 我找你找好幾天了'],
         herNext: ['……你不是語晴對吧','她不會這樣打字','你是誰'],
-        steps: [['……你不是語晴對吧','你是誰'], ['她那天晚上傳了一張廟的照片給我','你去看她相簿 應該還在'], ['我要去找她室友了','先這樣']],
+        steps: [['……你不是語晴對吧','你是誰','我是她男朋友 她人呢'], ['她那天晚上傳了一張廟的照片給我','你去看她相簿 應該還在'], ['我要去找她室友了','先這樣']],
         off1: ['？？','你在鬧嗎'], off2: ['神經病']},
   yun: {her: ['你回我了！！','你在哪？我好擔心你'],
         steps: [['……等等 你不是她','你是誰啊'], ['語晴回阿嬤家了啦 她跟我說的','你把手機放回原處就好 不要亂翻'], ['ST:😤','你這個怪人！我不跟你說了']],
@@ -614,61 +724,31 @@ const TALK = {
   grp: {her: [['？？？','小芸'],['語晴你終於出現了','小芸'],['你在哪啦','阿凱']],
         steps: [[['……等等 這不是語晴吧','阿凱'],['你是誰','阿凱']], [['語晴 12/12 晚上說她要去「問神明」','阿凱'],['之後就沒消息了','阿凱']], [['好了 不要再亂傳','阿凱'],'SYS:阿凱已將你移出群組']],
         off1: [['這誰啊','阿凱']], off2: [['不要亂','阿凱'],'SYS:阿凱已將你移出群組']},
-  unk: {steps: [['不要怪我……','你遇到麻煩的話，就跟我說。我會幫你的。'], [IN_ROOM ? '床後面牆上那張紙，你看過了嗎' : '相簿第一張，你看過了嗎'], ['4:44 再說。']], silentOff: 1}
+  unk: {steps: [['不要怪我……']], silentOff: 1}
 };
-// 問陌生號碼要提示：第一次講一半，第二次講明白，再問就不耐煩
-const HINTQ = /怎麼辦|卡住|卡關|下一步|提示|要幹嘛|幹嘛|要做什麼|做什麼|怎麼做|幫我|幫幫|救|不知道|然後呢|接下來|help|hint/i;
-const UHINT = {
-  s1: ['她最後去的地方，可以從照片看出來。', '看相簿裡 12/12 半夜拍的那張照片，是她最後拍的。用地圖找那個地點。'],
-  s2: ['隱藏的相簿要密碼，答案在她那天晚上求到的籤裡。', '看第十二籤，每一句的第一個字都是數字。'],
-  s3: ['隱藏相簿的最後一張照片，你有仔細看嗎？', '打開「已隱藏」的最後一張，是昨天 23:51 拍的。看看照片裡的人是誰。'],
-  box: ['書桌上的木盒要密碼。阿嬤每年都會記得一個日子。', '去看備忘錄裡的〈阿嬤說的話〉。'],
-  back: ['那張老照片的背面，你還沒看。', '再打開木盒，把照片翻過來看背面。'],
-  news: ['窗戶上糊的舊報紙，你看過了嗎？', '在有鏡子的那面牆，窗戶上的報紙。'],
-  vm: ['剛剛手機是不是收到一則語音留言？', '打開電話的語音信箱看轉錄的字。床後面那張紙第四條寫了，要倒著聽。'],
-  brick: ['留言裡說的那個地方，你去找了嗎？', '把轉錄的字倒過來讀，是「我在門右邊的牆角」。'],
-  yian: ['是不是有人傳 LINE 給你？', '不要回她的訊息。'],
-  mcam: ['敲玻璃的聲音是從鏡子來的。', '站在鏡子前面，打開手機的相機拍它。'],
-  crack: ['剛剛是什麼東西裂開了？', '去看梳妝台，鏡子有一塊掉下來了。'],
-  pillow: ['有個東西，阿嬤從來不准我碰。', '床上的枕頭。用鏡子的碎片割開。'],
-  drawer: ['那把鑰匙不是開門的。', '書桌的抽屜，試試看。'],
-  wet: ['那封泡過水的信，用眼睛看不清楚。', '把信攤在書桌上，用手機的相機拍下來。'],
-  bright: ['你拍的照片太暗了。', '打開相簿最後一張，把下面的亮度往右拉到底。'],
-  slip: ['兩封信說的不一樣，有一封是假的。', '正雄那天晚上有沒有出門，窗戶上的報紙有寫。'],
-  out: ['門已經開了。', '打開門，走出去。'],
-  rwater: ['溪水裡面，照到的不是天空。', '到石橋那邊，用手機的相機拍水面。'],
-  rflip: ['你拍的那張水面，是反過來的。', '打開相簿裡那張照片，按下面的「上下翻轉」。'],
-  under: ['房間裡有一個地方，你一直沒有看。', '回房間，看床底下。'],
-  bell: ['那個東西是從車上掉下來的。', '草叢裡有一台腳踏車，把車鈴裝回去。'],
-  ring: ['她一直看著同一個地方。鏡子裡也照得到那裡。', '把腳踏車牽到路口，再按車鈴。'],
-  tix: ['腳踏車後座的布包，你打開了嗎？', '繩子解不開，就用鏡子的碎片割。'],
-  give: ['她在橋上等你回答。', '不要說你是正雄。說你是他的孫子，再把車票給她。'],
-  clock: ['車票上面有寫時間。', '書桌的時鐘背面可以用小鑰匙打開，撥到 4:45。'],
-  dawn: ['天亮了。', '去石橋上看看。'],
-  wip: ['還沒到那一步。', '還沒到那一步。']
-};
+// 玩家現在卡在哪一步（求籤 App 用這個決定可以問什麼）
 function hintKey() {
   const r = roomR(), f = r.f || {}, n = r.night || 1;
   if (n === 1 && !f.box) return ['s1', 's1', 's2', 's3'][S.stage] || 's3';
   if (!f.box) return 'box'; if (!f.back) return 'back'; if (!f.news) return 'news';
   if (!f.heard) return 'vm'; if (!f.card) return 'brick';
-  if (f.open) return !f.bank ? 'out' : f.dawn ? 'dawn' : f.gave ? 'clock' : f.rung ? (f.tix ? 'give' : 'tix') : f.belled ? 'ring' : f.bell ? 'bell' : f.flip ? 'under' : f.water ? 'rflip' : 'rwater';
-  if (f.yend) return f.truth ? 'slip' : f.wet ? 'bright' : f.letters ? 'wet' : f.key ? 'drawer' : f.shard ? 'pillow' : f.broke ? 'crack' : 'mcam';
+  if (f.open) return !f.bank ? 'out' : f.punched || f.yusee ? 'yu' : f.dawn ? 'dawn' : f.gave ? 'clock' : f.rung ? (!f.told ? 'talk' : f.tix ? 'give' : 'tix') : f.belled ? 'ring' : f.bell ? 'bell' : !f.seen ? 'rsee' : f.bikeseen ? 'rfind' : 'rbike';
+  if (f.yend) return f.truth ? 'slip' : f.letters ? 'wet' : f.key ? 'drawer' : f.shard ? 'pillow' : f.broke ? 'crack' : 'mcam';
   return f.yian ? 'yian' : 'wip';
 }
-function hintReply() {
-  const k = hintKey(), h = S.hint && S.hint.k === k ? S.hint : (S.hint = {k, n: 0});
-  const out = h.n === 0 ? [UHINT[k][0]] : h.n === 1 ? [UHINT[k][1]] : ['我說過了。', UHINT[k][1]];
-  h.n++; save(); return out;
-}
 const convOf = (src, t) => S.conv[src + ':' + t.id] = S.conv[src + ':' + t.id] || {n: 0, off: 0, done: 0};
+// 溪邊：小芸自己提起「半夜的聲音」之後，要接得住追問。只說她知道的：像腳踏車鈴、每天按的都一樣
+const SNDQ = /聲音|鈴|啥|什麼|甚麼|哪|怎|記|節奏|幾下|還有|有啊|一樣|[?？]/;
+function yunSound(v) {
+  const c = convOf('chat', {id:'yun'}), n = c.snd || 0, you = !c.n && !REVEAL.test(v) ? '你' : '她'; // 還以為是語晴就說「你」，起疑了就說「她」
+  if (!S.read['p:other'] || n > 2 || !SNDQ.test(v)) return null;
+  c.snd = n + 1; save();
+  return [[`就${you}說很像腳踏車鈴的那個啊`, '每天半夜都在按'], [`${you}說每天晚上按的都一樣`, '聽到都會背了'], ['我只知道這樣', '我又沒聽過']][n];
+}
 function pickReply(src, t, v) {
+  const snd = t.id === 'yun' && src === 'chat' && yunSound(v); if (snd) return snd;
   const T = TALK[t.id], c = convOf(src, t); if (!T) return null;
   let out;
-  if (t.id === 'unk' && IN_ROOM && HINTQ.test(v)) {
-    if (c.n === 0) { c.n = 1; save(); return T.steps[0].concat(hintReply()); }
-    return hintReply();
-  }
   if (c.done) return null;
   // 第一次回：對方以為是語晴本人；除非一開口就露餡（說撿到、說我是誰）
   if (T.her && !c.n && !c.her) { c.her = 1; save(); if (!REVEAL.test(v)) { c.her = 2; save(); return T.her; } }
@@ -684,7 +764,7 @@ function pickReply(src, t, v) {
 const kicked = t => t.group && (S.conv['chat:' + t.id] || {}).done;
 function send(t) {
   const v = $('txt').value.trim(); if (!v) return; $('txt').value = ''; if ($('txt').oninput) $('txt').oninput();
-  const d = new Date(), hm = pad2(d.getHours()) + ':' + pad2(d.getMinutes()), src = csrc;
+  const d = new Date(), hm = nowHM(), src = csrc;
   if (tsOf(t) !== '今天') { pushMsg(src, t, ['ts', '今天']); addMsg(['ts', '今天'], t); }
   const m = ['r', v, hm, undefined, 0, 'm' + Date.now()]; pushMsg(src, t, m); addMsg(m, t);
   if (t.self) return;
@@ -708,7 +788,7 @@ function respond(src, t, v, at) {
     const [r, who] = Array.isArray(r0) ? r0 : [r0, t.group ? '小芸' : undefined];
     if (k) at += rnd(0.8, 1.8) + r.length * 80;
     setTimeout(() => {
-      const now = new Date(), hm2 = pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+      const now = new Date(), hm2 = nowHM();
       const rm = r.startsWith('SYS:') ? ['sys', r.slice(4)] : r.startsWith('ST:') ? ['st', r.slice(3), hm2, who] : ['l', r, hm2, who];
       pushMsg(src, t, rm);
       if (rm[0] === 'sys' && ct === t && cur === 'chatl') { const f = $('form'); if (f) f.outerHTML = '<div class="inp s-chat lnno">你已不是此群組的成員</div>'; }
@@ -749,7 +829,7 @@ function search(q) {
   const key = Object.keys(PLACES).find(k => q.includes(k) || k.includes(q) && q.length >= 2 || (k === '清溪宮' && /清溪/.test(q)));
   if (!key) { $('sheet').innerHTML = `<div class="grab"></div><div class="empty" style="padding:24px">找不到「${esc(q)}」<br><small>試試其他地點名稱</small></div><button class="btn ghost" id="tlb" style="width:100%">回到時間軸</button>`; $('tlb').onclick = () => { mapPin = null; showTL(); }; return; }
   mapPin = key;
-  if (key === '清溪宮' && S.stage === 1) { S.stage = 2; save(); setTimeout(() => banner(IC.tem, '求籤', '已同步 1 則籤詩紀錄（清溪宮）', () => open('temple')), 9000); }
+  if (key === '清溪宮' && S.stage === 1) { S.stage = 2; save(); setTimeout(() => banner(IC.tem, '求籤', '已同步 1 則籤詩紀錄（清溪宮）', () => { ttab = 'mine'; open('temple'); }), 9000); }
   renderMap();
 }
 function showPlace(k) {
@@ -761,6 +841,7 @@ function showPlace(k) {
 
 /* ---------- 備忘錄 ---------- */
 const HERNOTES = [
+  {t:'小姑姑打來', d:'12/11', b:'小姑姑問我是不是帶阿凱回去過。\n\n她說她以前也會夢到那座橋，醒來的時候人就站在橋上。\n後來跟男朋友分手，就沒有再夢到了。\n大姑姑沒有分手。\n\n我去問阿嬤，阿嬤說不用分手，詛咒可以破。\n12/12 半夜，把一朵紅花跟自己的手機一起放在石橋下，放好就走，不要回頭。\n手機有人撿走，就算破了。\n\n我問她那撿到的人會怎樣，她叫我不要問。'},
   {t:'期末報告分工', d:'12/09', b:'我：前言＋第二章\n阿凱：問卷\n小芸：簡報\n\n12/18 交！！'},
   {t:'這個月要還的', d:'12/02', b:'- 阿凱 夜市 120\n- 小芸 飲料 65\n- 圖書館的書 12/20'},
   {t:'阿嬤說的話', d:'11/19', b:'阿嬤說，有事情想不通，就去廟裡問神明。\n問之前要先講清楚自己是誰、住哪裡。\n\n籤要擲到聖筊才算數。\n\n阿嬤每年 4/17 都會多煮一碗飯，擺在神明廳旁邊。\n問她給誰的，她只說：「阿妹的。」\n\n阿嬤每個月都會去打掃老家那間房間，床上的枕頭從來不准我碰。'}
@@ -768,10 +849,10 @@ const HERNOTES = [
 function renderNotes() {
   const mine = S.notes, total = mine.length + HERNOTES.length;
   const nrow = (n, attr, i) => `<button ${attr}="${i}"><b>${esc(n.t || '新增備忘錄')}</b><span><em>${esc(n.d)}</em>　${esc((n.b || '').split('\n').find(x => x.trim() && x !== n.t) || '沒有其他文字')}</span></button>`;
-  $('notes').innerHTML = navI(`<span class="lk yel">${IS.back}資料夾</span>`, `<span class="lk yel">${IS.more}</span>`) + `<div class="hd">備忘錄</div>${searchI()}<div class="body grp nl">
+  $('notes').innerHTML = navI(`<button class="lk yel" data-home>${IS.back}主畫面</button>`, `<span class="lk yel">${IS.more}</span>`) + `<div class="hd">備忘錄</div>${searchI()}<div class="body grp nl">
     ${mine.length ? `<div class="gh">你的筆記</div><div class="card">${mine.map((n, i) => nrow(n, 'data-m', i)).join('')}</div>` : '<div class="gh">你的筆記</div><div class="card"><div class="ntip">點右下角 ✎，把線索和想法記下來。</div></div>'}
-    <div class="gh">前 30 天</div><div class="card">${HERNOTES.slice(0, 2).map((n, i) => nrow(n, 'data-h', i)).join('')}</div>
-    <div class="gh">11月</div><div class="card">${nrow(HERNOTES[2], 'data-h', 2)}</div>
+    <div class="gh">前 30 天</div><div class="card">${HERNOTES.slice(0, 3).map((n, i) => nrow(n, 'data-h', i)).join('')}</div>
+    <div class="gh">11月</div><div class="card">${nrow(HERNOTES[3], 'data-h', 3)}</div>
   </div><nav class="ntool"><span></span><small>${total} 則備忘錄</small><button class="lk yel" id="newn" aria-label="新增筆記">${IS.compose}</button></nav>`;
   $('notes').querySelectorAll('[data-h]').forEach(b => b.onclick = () => readNote(HERNOTES[+b.dataset.h]));
   $('notes').querySelectorAll('[data-m]').forEach(b => b.onclick = () => editNote(+b.dataset.m));
@@ -796,30 +877,54 @@ function editNote(i) {
 }
 
 /* ---------- 求籤 ---------- */
-let ttab = 'toss', qsel = -1, streak = 0;
+let ttab = 'draw', qsel = -1, streak = 0;
 const blk = flat => flat
   ? '<path d="M30 4C12 4 4 30 6 50s11 42 24 42 22-22 24-42S48 4 30 4z" fill="#c4362c"/><path d="M30 12c-11 0-16 21-15 38s7 34 15 34" fill="none" stroke="#e8604f" stroke-width="3"/>'
   : '<path d="M30 4C12 4 4 30 6 50s11 42 24 42 22-22 24-42S48 4 30 4z" fill="#7e1717"/><path d="M30 4C12 4 4 30 6 50s11 42 24 42" fill="#9c2620"/>';
 function renderTemple() {
   if (S.stage === 2) { S.read.qian = 1; save(); }
-  $('temple').innerHTML = `<div class="hd">求籤</div><div class="tabs"><button data-t="toss" class="${ttab==='toss'?'on':''}">擲筊問事</button><button data-t="mine" class="${ttab==='mine'?'on':''}">我的籤</button></div><div class="tbody" id="tbody"></div>`;
+  $('temple').innerHTML = `<div class="hd">求籤</div><div class="tabs">${[['draw','求籤'],['toss','解籤'],['mine','紀錄']].map(([k, n]) => `<button data-t="${k}" class="${ttab===k?'on':''}">${n}</button>`).join('')}</div><div class="tbody" id="tbody"></div>`;
   $('temple').querySelectorAll('.tabs button').forEach(b => b.onclick = () => { ttab = b.dataset.t; renderTemple(); });
-  ttab === 'toss' ? tossView() : mineView();
+  ({draw: qianView, toss: tossView, mine: mineView})[ttab]();
+}
+// 這一關的籤：關卡往前就換一支。d＝求過了，n＝解籤問到第幾題
+function slip() { const k = hintKey(); if (!S.hint || S.hint.k !== k || S.hint.d === undefined) { S.hint = {k, n: 0, d: 0}; qsel = -1; save(); } return S.hint; }
+const goTab = t => { ttab = t; renderTemple(); };
+// 清溪宮的籤紙：head 右邊直排的籤頭、notes 左邊的解曰
+const slipHTML = (head, lines, notes) => `<div class="qp"><img src="img/qian.jpg" alt="籤詩">
+      <div class="qp-in">
+        <div class="qp-h">清溪宮　${head}</div>
+        <div class="qp-l">${lines.map(l => `<span>${l}</span>`).join('')}</div>
+        <div class="qp-n"><span>解曰</span>${notes}</div>
+        <div class="qp-seal">清溪<br>宮印</div>
+      </div></div>`;
+const paperHTML = k => `<div class="myq">${slipHTML('<b>神明賜籤</b>', POEM[k], '<span>詩意自參</span><span>不明再問</span>')}</div>`;
+function qianView() {
+  const h = slip(), b = $('tbody');
+  if (h.d) { b.innerHTML = paperHTML(h.k) + `<button class="toss" id="goask">解籤</button>`; $('goask').onclick = () => goTab('toss'); return; }
+  b.innerHTML = `<div class="tbt">心裡想著現在的處境，再求一支籤。</div><div class="tube" id="tube"><i></i><i></i><i></i><i></i><i></i></div><button class="toss" id="draw">求籤</button>`;
+  $('draw').onclick = () => { $('draw').disabled = true; $('tube').classList.add('go');
+    setTimeout(() => { const s = slip(); s.d = 1; save(); if ($('tube')) qianView(); }, 1500); };
 }
 function tossView() {
-  const qs = HINTS[Math.max(1, S.stage)] || HINTS[1];
-  $('tbody').innerHTML = `<div style="color:#d9c49a;font-size:14px;text-align:center;margin-bottom:6px">先選一件想問神明的事，再擲筊。</div>
+  const {k, d, n} = slip();
+  if (!d) { $('tbody').innerHTML = `<div class="empty">還沒有籤<br><small>先求一支籤，才能解籤。</small></div><button class="toss" id="godraw">去求籤</button>`; $('godraw').onclick = () => goTab('draw'); return; }
+  const qs = ASK[k].slice(0, n + 1).map(([q, r, a]) => ({q, r, a})); // 擲過才露下一題
+  $('tbody').innerHTML = `<div class="tbt">籤詩哪一句看不懂，就擲筊問神明。</div>
     <div class="qs">${qs.map((h,i) => `<button data-q="${i}" class="${i===qsel?'on':''}">${esc(h.q)}</button>`).join('')}</div>
     <div class="blocks"><svg class="blk" id="b1" viewBox="0 0 60 96">${blk(1)}</svg><svg class="blk" id="b2" viewBox="0 0 60 96">${blk(0)}</svg></div>
     <button class="toss" id="toss" ${qsel<0?'disabled':''}>擲筊</button><div class="res" id="res"></div>`;
   $('tbody').querySelectorAll('[data-q]').forEach(b => b.onclick = () => { qsel = +b.dataset.q; tossView(); });
-  $('toss').onclick = () => toss(qs[qsel]);
+  $('toss').onclick = () => { if (hintKey() !== k) return tossView(); toss(qs[qsel], k, qsel); };
 }
-function toss(h) {
-  $('toss').disabled = true; $('res').innerHTML = '';
+function toss(h, k, i) {
+  $('toss').disabled = true; $('tbody').querySelectorAll('[data-q]').forEach(b => b.disabled = true); $('res').innerHTML = '';
   $('b1').style.transform = `translateY(-90px) rotate(${380 + Math.random()*60}deg)`;
   $('b2').style.transform = `translateY(-100px) rotate(${-380 - Math.random()*60}deg)`;
   setTimeout(() => {
+    if (!$('b1') || !$('res')) return; // 擲到一半切走
+    if (S.hint.k === k && S.hint.n === i) { S.hint.n++; save(); tossView(); }
+    $('tbody').querySelectorAll('[data-q]').forEach(b => b.disabled = false);
     const f = {聖筊:[1,0], 笑筊:[1,1], 陰筊:[0,0]}[h.r];
     $('b1').innerHTML = blk(f[0]); $('b2').innerHTML = blk(f[1]);
     $('b1').style.transform = 'rotate(-10deg)'; $('b2').style.transform = 'rotate(12deg)';
@@ -830,14 +935,7 @@ function toss(h) {
 }
 function mineView() {
   if (S.stage < 2) { $('tbody').innerHTML = `<div class="empty">沒有紀錄<br><small>在廟宇打卡後，籤詩會自動同步到這裡。</small></div>`; return; }
-  $('tbody').innerHTML = `<div style="color:#d9c49a;font-size:13px;align-self:flex-start">${QIAN.d}</div>
-    <div class="qp"><img src="img/qian.jpg" alt="籤詩照片">
-      <div class="qp-in">
-        <div class="qp-h">清溪宮　<b>第十二籤</b>　<i>下下</i></div>
-        <div class="qp-l">${QIAN.lines.map(l => `<span>${l}</span>`).join('')}</div>
-        <div class="qp-n"><span>解曰</span><span>路邊紅物　莫收莫拾</span><span>夜半喚名　不可應聲</span><span>舊約未了　七夜為期</span><span class="qp-c">尋人在水邊　婚姻已許</span></div>
-        <div class="qp-seal">清溪<br>宮印</div>
-      </div></div>`;
+  $('tbody').innerHTML = `<div style="color:#d9c49a;font-size:13px;align-self:flex-start">${QIAN.d}</div>` + slipHTML('<b>第十二籤</b>　<i>下下</i>', QIAN.lines, '<span>路邊紅物　莫收莫拾</span><span>夜半喚名　不可應聲</span><span>舊約未了　七夜為期</span><span class="qp-c">尋人在水邊　婚姻已許</span>');
 }
 
 
@@ -931,7 +1029,7 @@ function renderPhone() {
 }
 
 /* ---------- 行事曆（照 iOS） ---------- */
-const EVENTS = {12:[['幫阿凱點名','上午8:10','#34c759']], 18:[['期末報告繳交','下午11:59','#ff3b30']], 25:[['社團交換禮物','下午7:00','#ff9500']]};
+const EVENTS = {12:[['跟阿凱看電影','下午2:00','#34c759']], 18:[['期末報告繳交','下午11:59','#ff3b30']], 25:[['社團交換禮物','下午7:00','#ff9500']]};
 let calSel = 0;
 function renderCal() {
   const first = new Date(2026, 11, 1).getDay(), now = new Date(), today = now.getMonth() === 11 && now.getFullYear() === 2026 ? now.getDate() : 16;
@@ -939,12 +1037,14 @@ function renderCal() {
   let cells = [];
   for (let i = 0; i < first; i++) cells.push('<span></span>');
   for (let d = 1; d <= 31; d++) { const wk = (first + d - 1) % 7; cells.push(`<button data-d="${d}" class="${d===today?'td':''} ${d===calSel?'sel':''} ${wk===0||wk===6?'we':''}"><b>${d}</b>${EVENTS[d]?'<i></i>':''}</button>`); }
+  if (IN_ROOM && calSel === 13 && EVENTS[13] && (roomR().f || {}).gave) toRoom({a:'look', k:'cal'});
   const ev = EVENTS[calSel] || [];
-  $('cal').innerHTML = navI(`<span class="lk red">${IS.back}2026年</span>`, `<span class="lk red">${IS.list}${SV.search}${IS.plus}</span>`) +
+  $('cal').innerHTML = navI(`<button class="lk red" data-home>${IS.back}主畫面</button>`, `<span class="lk red">${IS.list}${SV.search}${IS.plus}</span>`) +
     `<div class="calh">12月</div><div class="calw">${'日一二三四五六'.split('').map(w => `<span>${w}</span>`).join('')}</div><div class="calg">${cells.join('')}</div>
     <div class="cald">${'12月' + calSel + '日 星期' + WK[new Date(2026, 11, calSel).getDay()]}</div>
     <div class="body cale">${ev.length ? ev.map(e => `<div class="ev"><i style="background:${e[2]}"></i><b>${e[0]}</b><span>${e[1]}</span></div>`).join('') : '<div class="iempty sm">沒有活動</div>'}</div>
-    <nav class="ctool"><span>今天</span><span>行事曆</span><span>收件匣</span></nav>`;
+    <nav class="ctool"><button class="lk red" id="caltd">今天</button><span>行事曆</span><span>收件匣</span></nav>`;
+  $('caltd').onclick = () => { calSel = today; renderCal(); };
   $('cal').querySelectorAll('[data-d]').forEach(b => b.onclick = () => { calSel = +b.dataset.d; renderCal(); });
 }
 
@@ -959,11 +1059,12 @@ function renderCam() {
 
 /* ---------- 天氣（照 iOS；停在她失聯那晚的資料） ---------- */
 function renderWea() {
+  const sun = IN_ROOM && !!(roomR().f || {}).dawn;
   const hrs = [['現在','☁︎',17],['0時','☁︎',17],['1時','☁︎',16],['2時','☂︎',16],['3時','☂︎',15],['4時','☂︎',15],['5時','☁︎',15],['6時','☁︎',16]];
   const days = [['今天','☁︎',15,20],['星期四','☂︎',14,19],['星期五','☂︎',14,18],['星期六','☁︎',13,19],['星期日','☀︎',14,22],['星期一','☁︎',15,21]];
-  $('wea').innerHTML = `<div class="wx"><div class="wxw">⚠︎ 無法更新・上次更新 12/12 下午11:40</div>
-    <div class="wxc"><small>我的位置</small><b>溪洲</b><div class="wxt">17°</div><div>多雲</div><div>最高 20° 最低 15°</div></div>
-    <div class="wxcard"><div class="wxn">預計多雲天氣將持續至凌晨 2 時左右，隨後可能下雨。</div><div class="wxh">${hrs.map(h => `<span><small>${h[0]}</small><i>${h[1]}</i><b>${h[2]}°</b></span>`).join('')}</div></div>
+  $('wea').innerHTML = `<div class="wx"><div class="wxw">${sun ? '剛剛更新' : '⚠︎ 無法更新・上次更新 12/12 下午11:40'}</div>
+    <div class="wxc"><small>我的位置</small><b>溪洲</b><div class="wxt">17°</div><div>${sun ? '日出' : '多雲'}</div><div>最高 20° 最低 15°</div></div>
+    <div class="wxcard"><div class="wxn">${sun ? '雨停了。今天會是晴天。' : '預計多雲天氣將持續至凌晨 2 時左右，隨後可能下雨。'}</div><div class="wxh">${hrs.map(h => `<span><small>${h[0]}</small><i>${h[1]}</i><b>${h[2]}°</b></span>`).join('')}</div></div>
     <div class="wxcard"><div class="wxn">📅 10 日天氣預報</div>${days.map(d => `<div class="wxd"><span>${d[0]}</span><i>${d[1]}</i><small>${d[2]}°</small><span class="wbar"><em style="left:${(d[2]-12)*8}%;right:${(24-d[3])*8}%"></em></span><b>${d[3]}°</b></div>`).join('')}</div></div>`;
 }
 
@@ -971,12 +1072,12 @@ function renderWea() {
 const SETG = [
   [['#ff9500','✈︎','飛航模式','tg'],['#007aff','ᯤ','Wi‑Fi','未連線'],['#007aff','ᛒ','藍牙','開啟'],['#34c759','▮','行動服務','無 SIM 卡'],['#34c759','⌁','電池','']],
   [['#ff3b30','◉','通知',''],['#ff2d55','♪','聲音與觸覺回饋',''],['#5856d6','☾','專注模式',''],['#5856d6','⌛︎','螢幕使用時間','']],
-  [['#8e8e93','⚙︎','一般',''],['#8e8e93','◐','控制中心',''],['#007aff','☀︎','螢幕顯示與亮度',''],['#5856d6','▦','主畫面與 App 資料庫',''],['#32ade6','❀','背景圖片','']],
+  [['#8e8e93','⚙︎','一般',''],['#8e8e93','◐','控制中心',''],['#007aff','◷','日期與時間',''],['#007aff','☀︎','螢幕顯示與亮度',''],['#5856d6','▦','主畫面與 App 資料庫',''],['#32ade6','❀','背景圖片','']],
   [['#34c759','☺︎','面容 ID 與密碼',''],['#007aff','✋︎','隱私權與安全性','']]
 ];
 const DEV = /^(localhost|127\.|192\.168\.)/.test(location.hostname); // 跳關只在本機出現
 function renderSettings() {
-  const row = r => `<div class="srow"><span class="sic" style="background:${r[0]}">${r[1]}</span><span class="st">${r[2]}</span>${r[3] === 'tg' ? '<span class="tg"></span>' : `<span class="sv">${r[2] === '電池' ? bat + '%' : r[3]}</span>${IS.chev}`}</div>`;
+  const row = r => `<div class="srow"${r[2] === '日期與時間' ? ' id="setdt"' : ''}><span class="sic" style="background:${r[0]}">${r[1]}</span><span class="st">${r[2]}</span>${r[3] === 'tg' ? '<span class="tg"></span>' : `<span class="sv">${r[2] === '電池' ? bat + '%' : r[3]}</span>${IS.chev}`}</div>`;
   $('settings').innerHTML = `<div class="hd">設定</div>${searchI()}<div class="body grp">
     <div class="card"><div class="srow prof"><span class="av big">${iniAv('語')}</span><span class="st"><b>陳語晴</b><small>帳號、雲端、媒體與購買項目</small></span>${IS.chev}</div></div>
     ${SETG.map(g => `<div class="card">${g.map(row).join('')}</div>`).join('')}
@@ -986,11 +1087,36 @@ function renderSettings() {
   $('settings').querySelectorAll('[data-j]').forEach(b => b.onclick = () => { S.stage = +b.dataset.j; save(); banner(IC.set, '試玩跳關', '已跳到第 ' + (S.stage + 1) + ' 關', null); renderHome(); go('home'); });
   if (DEV) $('reset').onclick = () => { try { localStorage.removeItem(KEY); localStorage.removeItem('picked-room-v1'); sessionStorage.clear(); } catch(e) {} (IN_ROOM ? top : window).location.reload(); };
   const tg = $('settings').querySelector('.tg'); tg.onclick = () => tg.classList.toggle('on');
+  $('setdt').onclick = renderTime;
+}
+// 設定 → 日期與時間。到溪邊後手機一直停在 4:44；把車票給她之後改成 4:45，車就來了。其他時間、其他時候改都會自己跳回去
+let autoT = true;
+function renderTime() {
+  let [h, m] = nowHM().split(':').map(Number);
+  const canSet = () => IN_ROOM && (roomR().f || {}).bank && !(roomR().f || {}).dawn;
+  $('settings').innerHTML = `<div class="hd sm"><button class="back" id="dtb">‹ 設定</button><span>日期與時間</span><span class="r"></span></div><div class="body grp">
+    <div class="card"><div class="srow"><span class="st">24 小時制</span><span class="sv">開啟</span></div><button class="srow" id="dta"><span class="st">自動設定</span><span class="tg${autoT ? ' on' : ''}"></span></button></div>
+    <div class="card dtc${autoT ? ' off' : ''}"><div class="srow"><span class="st">時間</span><span class="sv" id="dtv"></span></div>
+      <div class="dtw">${[['h', '時', 60], ['m', '分', 1]].map(([k, n]) => `<div><button data-t="${k}" data-d="1" aria-label="${n}往前">▲</button><b id="dt${k}"></b><button data-t="${k}" data-d="-1" aria-label="${n}往後">▼</button></div>`).join('<i>:</i>')}</div></div>
+    <div class="gf" id="dtn"></div></div>`;
+  const draw = () => { $('dth').textContent = pad2(h); $('dtm').textContent = pad2(m); $('dtv').textContent = pad2(h) + ':' + pad2(m); }, note = t => { $('dtn').textContent = t; };
+  draw(); $('dtb').onclick = renderSettings; let bk = null, busy = false;
+  $('dta').onclick = () => { if (busy) return; if (!canSet()) return note('目前無法更改。'); autoT = !autoT; renderTime(); };
+  $('settings').querySelectorAll('[data-t]').forEach(b => b.onclick = () => {
+    if (autoT || busy) return; if (b.dataset.t === 'h') h = (h + +b.dataset.d + 24) % 24; else m = (m + +b.dataset.d + 60) % 60;
+    note(''); draw(); clearTimeout(bk);
+    bk = setTimeout(() => { // 停手才算數，不然一路按過去會誤觸
+      if ((roomR().f || {}).gave && h === 4 && m === 45) { busy = true; S.read.t45 = 1; save(); tick(); banner(IC.cal, '行事曆', '去台北，現在', null); setTimeout(() => toRoom({a:'time45'}), 2600); return; }
+      if (h === 4 && m === 44) return; h = 4; m = 44; draw(); note('時間自己跳回 04:44。');
+    }, 1300);
+  });
 }
 
 /* ---------- 通知橫幅 ---------- */
 let bt;
+let lastFn = null;
 function banner(icon, title, msg, fn) {
+  if (fn) lastFn = fn;
   const b = $('ban');
   b.innerHTML = `<span class="bi">${icon}</span><span class="bt"><small>現在</small><b>${esc(title)}</b>${esc(msg)}</span>`;
   b.classList.add('on'); if (IN_ROOM) toRoom({a:'notify', t: title, m: msg});
@@ -1036,8 +1162,8 @@ const NUDGE = {
   0: [{at: 120, who: 'yun', ask: '語晴～小饅頭生日那天的蛋糕照片傳我啦 🎂'}],
   1: [{at: 180, who: 'kai', ask: '語晴 你那天傳給我的那張廟的照片是哪裡？', known: '欸 撿到手機的 你看過她相簿裡 12/12 半夜那張了嗎？那是她傳給我的最後一張照片', sys: ['pho', '相簿', '回憶：12月12日 深夜', 'photos']},
       {at: 360, who: 'mom', ask: '晴晴 你那天打給我說在廟裡 是哪一間廟？', known: '你還在嗎 她最後一次打給我 說她在一間廟裡 照片上應該看得到地點', sys: ['map', '地圖', '12月12日的時間軸，有 1 個地點沒有顯示', 'map']}],
-  2: [{at: 180, who: 'kai', ask: '語晴 你上次說抽到的籤很怪 是寫什麼', known: '她那晚有去求籤 求籤 App 裡應該還有紀錄', sys: ['tem', '求籤', '你有 1 則籤詩尚未解籤', 'temple']},
-      {at: 360, who: 'mom', ask: '晴晴 阿嬤說你上次求的籤 每一句開頭都是數字 很少見', known: '她阿嬤說 她求的那支籤每一句開頭都是數字 很少見', sys: ['tem', '求籤', '解籤小提示：留意每一句的第一個字', 'temple']}]
+  2: [{at: 180, who: 'kai', ask: '語晴 你上次說抽到的籤很怪 是寫什麼', known: '她那晚有去求籤 求籤 App 裡應該還有紀錄', sys: ['tem', '求籤', '紀錄裡有 1 則籤詩還沒看', 'temple']},
+      {at: 360, who: 'mom', ask: '晴晴 阿嬤說你上次求的籤 每一句開頭都是數字 很少見', known: '她阿嬤說 她求的那支籤每一句開頭都是數字 很少見', sys: ['tem', '求籤', '籤詩小提示：留意每一句的第一個字', 'temple']}]
 };
 function knows(p) {
   const c = S.conv['chat:' + p], th = CHATS.find(t => t.id === p);
@@ -1046,7 +1172,7 @@ function knows(p) {
 }
 function nudge(h) {
   const k = knows(h.who);
-  if (k === 'done') { banner(IC[h.sys[0]], h.sys[1], h.sys[2], () => open(h.sys[3])); return; }
+  if (k === 'done') { banner(IC[h.sys[0]], h.sys[1], h.sys[2], () => { if (h.sys[3] === 'temple') ttab = 'mine'; open(h.sys[3]); }); return; }
   const th = CHATS.find(t => t.id === h.who), text = k === 'known' ? h.known : h.ask;
   const d = new Date(), hm = pad2(d.getHours()) + ':' + pad2(d.getMinutes());
   ensureToday(th); const m = ['l', text, hm]; pushMsg('chat', th, m);
@@ -1067,6 +1193,14 @@ setInterval(() => {
 // 把存下來的聊天紀錄接回去
 Object.entries(S.hist).forEach(([k, arr]) => { const [src, id] = k.split(':'); const th = listOf(src).find(t => t.id === id); if (th) arr.forEach(m => th.msgs.push(m)); });
 if (S.stage === 0 && !S.read.intro && !IN_ROOM) setTimeout(introCall, 1200);
+// 同一步卡了 200 秒：求籤 App 跳一次通知，每一步各一次（手機解鎖後都有）
+if (IN_ROOM) setInterval(() => {
+  if (document.hidden || S.stage < 1 || cur === 'temple' || (roomR().f || {}).done) return;
+  const k = hintKey(); if (k === 'wip' || S.read['tip:' + k]) return; S.stuck = S.stuck && S.stuck.k === k ? S.stuck : {k, t: 0}; S.stuck.t += 5;
+  if (S.stuck.t >= 200) { S.read['tip:' + k] = 1; banner(IC.tem, '求籤', '有事想不通，可以求一支籤', () => { ttab = 'draw'; open('temple'); }); }
+  save();
+}, 5000);
+
 /* ---------- 密室模式：控制中心（點右上角狀態列）＋鎖屏手電筒、相機 ---------- */
 if (IN_ROOM) {
   document.body.classList.add('inroom');
@@ -1088,9 +1222,8 @@ if (IN_ROOM) {
     if (m.a === 'torch') setT(m.on);
     if (m.a === 'power') powerOn();
     if (m.a === 'shot' && !PHOTOS.includes(RULESHOT)) PHOTOS.push(RULESHOT);
-    if (m.a === 'wet' && !PHOTOS.includes(WETSHOT)) { PHOTOS.push(WETSHOT); if (cur === 'photos') renderPhotos(); }
-    if (RSHOT[m.a] && m.a !== 'fin' && !PHOTOS.includes(RSHOT[m.a])) { PHOTOS.push(RSHOT[m.a]); if (cur === 'photos') renderPhotos(); }
-    if (m.a === 'fin') finMsgs();
+    if (m.a === 'tell') push(m.k);
+    if (m.a === 'openlast' && lastFn) lastFn(); // 有紅點時拿起手機，直接開到那一則
     if (m.a === 'vm') { S.vm = 1; save(); banner(IC.phn, '電話', '語音信箱：1 則新留言', () => { ptabP = 'vm'; open('phone'); }); if (cur === 'home') renderHome(); }
     if (m.a === 'yian2') yianEnd();
     if (m.a === 'yian') {
@@ -1098,6 +1231,8 @@ if (IN_ROOM) {
     }
   });
 }
+// 照片載完才有高度，再捲到底一次，最後一則才不會被擋
+document.addEventListener('load', e => { const c = $('chat'); if (c && c.contains(e.target)) c.scrollTop = 1e6; }, true);
 // 聊天裡的照片：點一下全螢幕看，再點一下關掉
 document.addEventListener('click', e => {
   const i = e.target.closest('.mpic img'); if (!i) return;
@@ -1119,27 +1254,43 @@ function yianMsg() {
   const L = ['正雄', '你被關在房間裡對不對', '我在外面 我幫你開門', 'PIC:yian_door.jpg', '你只要回我一個「好」'];
   L.forEach((t, k) => setTimeout(() => { yianPush(t); if (k === L.length - 1) toRoom({a:'ysent'}); }, k * 3500));
 }
-// 結局：語晴回來了，相簿多一張照片
-let finOn = false;
-function finMsgs() {
-  if (finOn) return; finOn = true;
-  const put = (src, list, id, text) => {
-    const th = list.find(t => t.id === id), d = new Date(), m = ['l', text, pad2(d.getHours()) + ':' + pad2(d.getMinutes())];
-    if (th.msgs.some(x => x[1] === text)) return;
-    ensureToday(th, src); pushMsg(src, th, m);
-    if (ct === th && (cur === 'chatl' || cur === 'chatv')) { addMsg(m, th); return; }
-    th.unread = 1; UNREAD[id] = (UNREAD[id] || 0) + 1;
-    banner(src === 'sms' ? IC.msg : IC.chat, src === 'sms' ? th.n : 'LINE', (src === 'sms' ? '' : th.n + '：') + text, () => { renderList(src); openChat(src, id); });
-    if (cur === 'home') renderHome();
-  };
-  put('chat', CHATS, 'kai', '語晴回來了！！');
-  ['你還在嗎', '我到家了 我媽一直哭', '那支手機是我丟的', '我那時候只想說 有人撿走就好 誰都好', '結果是你', '對不起'].forEach((t, k) => setTimeout(() => put('sms', SMS, 'unk', t), 4000 + k * 2000));
-  setTimeout(() => {
-    S.read.fin = 1; save(); if (!PHOTOS.includes(RSHOT.fin)) PHOTOS.push(RSHOT.fin);
-    if (cur === 'photos' && !$('view')) renderPhotos();
-    banner(IC.pho, '相簿', '新增了 1 張照片', () => { ptab = 'lib'; renderPhotos(); go('photos'); viewer(PHOTOS, PHOTOS.length - 1); });
-  }, 17500);
+// 收到一則訊息：已經有同一句就不重複
+const put = (src, list, id, text, quote) => {
+  const th = list.find(t => t.id === id), m = ['l', text, nowHM()]; if (quote) m[6] = quote; // 引用語晴以前傳的那句
+  if (th.msgs.some(x => x[1] === text)) return;
+  ensureToday(th, src); pushMsg(src, th, m);
+  if (ct === th && (cur === 'chatl' || cur === 'chatv')) { addMsg(m, th); return; }
+  th.unread = 1; UNREAD[id] = (UNREAD[id] || 0) + 1;
+  banner(src === 'sms' ? IC.msg : IC.chat, src === 'sms' ? th.n : 'LINE', (src === 'sms' ? '' : th.n + '：') + text, () => { renderList(src); openChat(src, id); });
+  if (cur === 'home') renderHome();
+};
+// 溪邊：每做完一步，換一個 app 跳通知（康寶：不要一直用簡訊）。只給事實或畫面，不能叫玩家做什麼
+const openPhoto = p => { ptab = 'lib'; renderPhotos(); go('photos'); viewer(PHOTOS, PHOTOS.indexOf(p)); };
+const addPhoto = p => { if (!PHOTOS.includes(p)) PHOTOS.push(p); if (cur === 'photos' && !$('view')) renderPhotos(); };
+const addTrip = () => { EVENTS[13] = [['去台北　第一班車', '上午4:45', '#8c1a1d']]; };
+const PUSH = {
+  bank: () => { addPhoto(RSHOT.yu); banner(IC.pho, '相簿', '你有一則新回憶：石橋', () => openPhoto(RSHOT.yu)); },
+  seen: () => { addPhoto(RSHOT.seen); banner(IC.pho, '相簿', '新增了 1 張照片', () => openPhoto(RSHOT.seen)); },
+  other: () => put('chat', CHATS, 'yun', '這個後來還有嗎', '叮叮　叮　叮叮叮'),
+  rung: () => banner(IC.phn, '電話', '未顯示號碼 來電中…', xlCall),
+  gave: () => { addTrip(); banner(IC.cal, '行事曆', '去台北，1 分鐘後', () => { calSel = 13; open('cal'); }); },
+  dawn: () => banner(IC.wea, '天氣', '溪洲：日出，雨停了', () => open('wea'))
+};
+function push(k) { S.read['p:' + k] = 1; save(); PUSH[k](); }
+// 她打來：接起來只有一句
+function xlCall() {
+  if ($('call')) return;
+  const c = document.createElement('div'); c.className = 'call'; c.id = 'call';
+  c.innerHTML = `<div class="cl-top"><small>行動電話</small><span class="cl-av" style="background:#2a2a2e"></span><b>未顯示號碼</b><small id="clst">來電中…</small></div>
+    <div class="cl-btns"><button id="cldec"><i class="r">✕</i>拒絕</button><button id="clacc"><i class="g">✆</i>接聽</button></div>`;
+  $('ph').appendChild(c); $('ph').classList.add('ring');
+  const end = t => { $('ph').classList.remove('ring'); $('clst').textContent = t; c.classList.add('end'); setTimeout(() => c.remove(), 1200); };
+  $('cldec').onclick = () => end('通話已結束');
+  $('clacc').onclick = () => { $('ph').classList.remove('ring'); c.classList.add('end'); $('clst').textContent = '00:01'; toRoom({a:'line'}); setTimeout(() => { $('clst').className = 'say'; $('clst').textContent = '「……正雄？」'; }, 1500); setTimeout(() => { $('clst').textContent = '「我還在橋上。」'; }, 4000); setTimeout(() => { $('clst').className = ''; end('通話已結束'); }, 7000); };
 }
+// 重新整理：之前加進手機的東西要還在，還沒跳的那一則補跳
+if (IN_ROOM) { const f = roomR().f || {}; if (f.gave) addTrip(); if (!TL[S.tl]) S.tl = '12/12';
+  setTimeout(() => { const f = roomR().f || {}, k = f.done ? null : f.dawn ? 'dawn' : f.gave ? 'gave' : f.rung ? (f.told ? null : 'rung') : f.seen ? null : f.bank ? 'bank' : null; if (k && !S.read['p:' + k]) push(k); }, 6000); }
 // 門外那一關過了：她傳的訊息全部收回
 function yianEnd() {
   const th = CHATS.find(t => t.id === 'yian');

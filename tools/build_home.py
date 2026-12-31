@@ -32,8 +32,8 @@ people+='<g transform="translate(-38 0)"><path d="M990 548v-40M1012 548v-40" str
 bat='M1342 262v-34h32v18h28v-18h32v18h32v-18h32v18h28v-18h32v34Z'
 def tower(x): return f'<rect x="{x}" y="212" width="76" height="288" fill="#8c6cf0"/><path d="M{x-12} 214L{x+38} 104 {x+88} 214Z" fill="#37277d"/><path d="M{x+38} 104V76h34l-9 10 9 10h-34" fill="#ffd23f"/><path d="M{x+26} 288v-26a12 12 0 0 1 24 0v26Z" fill="#ffd23f"/>'
 castle=f'<path d="{bat}" fill="#7455dd"/><rect x="1342" y="258" width="216" height="242" fill="#7455dd"/><path d="M1396 500v-66a54 54 0 0 1 108 0v66Z" fill="#1d1440"/><g class="peek" fill="#ffd23f" stroke="none"><path d="M1420 446l24 10-20 8ZM1480 446l-24 10 20 8Z"/></g>'+tower(1296)+tower(1528)+sign(1316,300,268,66,'夜影傭兵團',42,'#37277d','#ffd23f')+'<path d="M1384 270h22M1470 278h24M1376 400h-22M1540 420h-24" stroke="#4b34a5"/>'
-# 撿到的手機：封起來的老屋
-house='<g transform="rotate(-2 1730 500)"><path d="M1780 230v-50h26v72" fill="#5b1a24"/><rect x="1644" y="280" width="184" height="222" fill="#b23344"/><path d="M1624 290L1736 186 1848 290Z" fill="#4a2a3a"/><rect x="1710" y="236" width="50" height="38" fill="#ff4b4b" class="lit"/><rect x="1728" y="242" width="15" height="27" rx="3" fill="#2a2025" stroke-width="2"/><path d="M1700 500v-84h72v84" fill="#5b1a24"/><circle cx="1760" cy="462" r="4" fill="#ffd23f" stroke-width="2"/></g>'+sign(1640,322,196,56,'撿到的手機',34,'#fff',I,-5)
+# 紅花：封起來的老屋
+house='<g transform="rotate(-2 1730 500)"><path d="M1780 230v-50h26v72" fill="#5b1a24"/><rect x="1644" y="280" width="184" height="222" fill="#b23344"/><path d="M1624 290L1736 186 1848 290Z" fill="#4a2a3a"/><rect x="1710" y="236" width="50" height="38" fill="#ff4b4b" class="lit"/><rect x="1728" y="242" width="15" height="27" rx="3" fill="#2a2025" stroke-width="2"/><path d="M1700 500v-84h72v84" fill="#5b1a24"/><circle cx="1760" cy="462" r="4" fill="#ffd23f" stroke-width="2"/></g>'+sign(1660,314,156,68,'紅花',50,'#fff','#c2202c',-5)
 
 LOGO=open('tools/logo.svg').read()
 D=json.load(open(SRC)); S=D['streets']; G=[g for s in S for g in D['games'] if g['street']==s['id']] # 照街排

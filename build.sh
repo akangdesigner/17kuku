@@ -11,6 +11,7 @@ pull() { # 總站路徑 原資料夾 版本
   local tmp; tmp=$(mktemp -d)
   git -C "../$from" archive "$ref" | tar -x -C "$tmp"
   rm -f "$tmp"/{serve.py,PLAN.md,README.md,.gitignore,.nojekyll,CNAME}
+  [ "$to" != phone ] || rm -rf "$tmp/tools" # 紅花的製作腳本和原始素材，網頁用不到
   # 站內網址換成總站的
   find "$tmp" -type f \( -name '*.html' -o -name 'game.js' \) -print0 | xargs -0 perl -pi -e "
     s{https://akangdesigner\.github\.io/shopping-sim}{$SITE/shopping}g;
